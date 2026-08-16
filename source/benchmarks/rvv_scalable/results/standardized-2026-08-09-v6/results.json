@@ -1,0 +1,2742 @@
+[
+  {
+    "case": "masked_add_b64",
+    "variant": "upstream",
+    "function": "masked_add",
+    "unit": "block",
+    "logical_elements": 64,
+    "vlen_bits": 128,
+    "lanes_per_strip": 8,
+    "loop_trip_counts": {},
+    "resolved_loop_labels": {},
+    "static_instructions": 65,
+    "loop_static_instructions": {},
+    "dynamic_trace_instructions": 65,
+    "spill_stores": 3,
+    "spill_reloads": 3,
+    "vector_spill_stores": 3,
+    "vector_spill_reloads": 3,
+    "dynamic_spill_stores": 3,
+    "dynamic_spill_reloads": 3,
+    "dynamic_vector_spill_stores": 3,
+    "dynamic_vector_spill_reloads": 3,
+    "instruction_stream_sha256": "888bcd646fc63fade1e80e7a37202fb7d15da216e789e4f0304ea0118f45dbe1",
+    "mca": {
+      "iterations": 100,
+      "instructions": 6500,
+      "total_cycles": 5036,
+      "block_rthroughput": 42.0,
+      "cycles_per_iteration": 50.36
+    },
+    "commands": {
+      "triton_opt": [
+        "/local/clarence/triton-cpu-build-rvv-standard/bin/triton-opt",
+        "benchmarks/rvv_scalable/results/standardized-2026-08-09-v6/masked_add_b64/upstream/input.mlir",
+        "--triton-cpu-scalarize=skip-gather-scatter=true",
+        "--triton-cpu-convert-memory-ops=use-gather-scatter=true",
+        "--triton-cpu-convert-ptr-ops",
+        "--triton-cpu-convert-elementwise-ops",
+        "--triton-cpu-convert-elem-manip-ops",
+        "--triton-cpu-convert-dot-op",
+        "--triton-cpu-convert-histogram-op",
+        "--triton-cpu-convert-reduction=use-reduction-op=true",
+        "--triton-cpu-convert-scan",
+        "--triton-cpu-convert-control-flow-op",
+        "--triton-cpu-convert-atomic-ops",
+        "--triton-cpu-convert-debug-ops",
+        "--cse",
+        "--symbol-dce",
+        "--canonicalize",
+        "--expand-strided-metadata",
+        "--lower-affine",
+        "--convert-scf-to-cf",
+        "--convert-index-to-llvm",
+        "--triton-cpu-func-op-to-llvm",
+        "--triton-cpu-get-program-id-op-to-llvm",
+        "--triton-cpu-memory-op-to-llvm",
+        "--convert-math-to-llvm",
+        "--convert-math-to-libm",
+        "--convert-vector-to-llvm",
+        "--finalize-memref-to-llvm",
+        "--reconcile-unrealized-casts",
+        "--convert-arith-to-llvm",
+        "--convert-func-to-llvm",
+        "--convert-ub-to-llvm",
+        "--canonicalize",
+        "--cse",
+        "--symbol-dce",
+        "-o",
+        "benchmarks/rvv_scalable/results/standardized-2026-08-09-v6/masked_add_b64/upstream/lowered.mlir"
+      ],
+      "mlir_translate": [
+        "/local/clarence/.triton/llvm/llvm-62b7cf96-ubuntu-x64-2/bin/mlir-translate",
+        "--mlir-to-llvmir",
+        "benchmarks/rvv_scalable/results/standardized-2026-08-09-v6/masked_add_b64/upstream/lowered.mlir",
+        "-o",
+        "benchmarks/rvv_scalable/results/standardized-2026-08-09-v6/masked_add_b64/upstream/unoptimized.ll"
+      ],
+      "opt": [
+        "/local/clarence/llvm-upstream-build/bin/opt",
+        "-O3",
+        "-S",
+        "-mtriple=riscv64-unknown-linux-gnu",
+        "-mattr=+m,+v,+zbb",
+        "benchmarks/rvv_scalable/results/standardized-2026-08-09-v6/masked_add_b64/upstream/unoptimized.ll",
+        "-o",
+        "benchmarks/rvv_scalable/results/standardized-2026-08-09-v6/masked_add_b64/upstream/optimized.ll"
+      ],
+      "llc": [
+        "/local/clarence/llvm-upstream-build/bin/llc",
+        "-O3",
+        "-mtriple=riscv64-unknown-linux-gnu",
+        "-mattr=+m,+v,+zbb",
+        "benchmarks/rvv_scalable/results/standardized-2026-08-09-v6/masked_add_b64/upstream/optimized.ll",
+        "-o",
+        "benchmarks/rvv_scalable/results/standardized-2026-08-09-v6/masked_add_b64/upstream/kernel.s"
+      ],
+      "llvm_mca": [
+        "/local/clarence/llvm-upstream-build/bin/llvm-mca",
+        "-mtriple=riscv64",
+        "-mcpu=sifive-p670",
+        "--iterations=100",
+        "benchmarks/rvv_scalable/results/standardized-2026-08-09-v6/masked_add_b64/upstream/mca-trace.s"
+      ]
+    },
+    "artifacts": {
+      "input": "input.mlir",
+      "lowered_mlir": "lowered.mlir",
+      "llvm_ir": "unoptimized.ll",
+      "optimized_llvm_ir": "optimized.ll",
+      "assembly": "kernel.s",
+      "mca_trace": "mca-trace.s",
+      "mca_output": "mca.txt"
+    }
+  },
+  {
+    "case": "masked_add_b64",
+    "variant": "strip_only",
+    "function": "masked_add",
+    "unit": "block",
+    "logical_elements": 64,
+    "vlen_bits": 128,
+    "lanes_per_strip": 8,
+    "loop_trip_counts": {
+      "depth_1": 8
+    },
+    "resolved_loop_labels": {
+      ".LBB0_1": 8
+    },
+    "static_instructions": 33,
+    "loop_static_instructions": {
+      "depth_1": 19
+    },
+    "dynamic_trace_instructions": 166,
+    "spill_stores": 0,
+    "spill_reloads": 0,
+    "vector_spill_stores": 0,
+    "vector_spill_reloads": 0,
+    "dynamic_spill_stores": 0,
+    "dynamic_spill_reloads": 0,
+    "dynamic_vector_spill_stores": 0,
+    "dynamic_vector_spill_reloads": 0,
+    "instruction_stream_sha256": "4b2af40df3cce1e982b9fe26781f17e62bf65c6b2706492c0d92a37a0acad6e2",
+    "mca": {
+      "iterations": 100,
+      "instructions": 16600,
+      "total_cycles": 5830,
+      "block_rthroughput": 50.0,
+      "cycles_per_iteration": 58.3
+    },
+    "commands": {
+      "triton_opt": [
+        "/local/clarence/triton-cpu-build-rvv-standard/bin/triton-opt",
+        "benchmarks/rvv_scalable/results/standardized-2026-08-09-v6/masked_add_b64/strip_only/input.mlir",
+        "--triton-cpu-scalable-vectorize=min-elements=4 fold-prefix-mask=false",
+        "--canonicalize",
+        "--expand-strided-metadata",
+        "--lower-affine",
+        "--convert-scf-to-cf",
+        "--convert-index-to-llvm",
+        "--triton-cpu-func-op-to-llvm",
+        "--triton-cpu-get-program-id-op-to-llvm",
+        "--triton-cpu-memory-op-to-llvm",
+        "--convert-math-to-llvm",
+        "--convert-math-to-libm",
+        "--convert-vector-to-llvm",
+        "--finalize-memref-to-llvm",
+        "--reconcile-unrealized-casts",
+        "--convert-arith-to-llvm",
+        "--convert-func-to-llvm",
+        "--convert-ub-to-llvm",
+        "--canonicalize",
+        "--cse",
+        "--symbol-dce",
+        "-o",
+        "benchmarks/rvv_scalable/results/standardized-2026-08-09-v6/masked_add_b64/strip_only/lowered.mlir"
+      ],
+      "mlir_translate": [
+        "/local/clarence/.triton/llvm/llvm-62b7cf96-ubuntu-x64-2/bin/mlir-translate",
+        "--mlir-to-llvmir",
+        "benchmarks/rvv_scalable/results/standardized-2026-08-09-v6/masked_add_b64/strip_only/lowered.mlir",
+        "-o",
+        "benchmarks/rvv_scalable/results/standardized-2026-08-09-v6/masked_add_b64/strip_only/unoptimized.ll"
+      ],
+      "opt": [
+        "/local/clarence/llvm-upstream-build/bin/opt",
+        "-O3",
+        "-S",
+        "-mtriple=riscv64-unknown-linux-gnu",
+        "-mattr=+m,+v,+zbb",
+        "benchmarks/rvv_scalable/results/standardized-2026-08-09-v6/masked_add_b64/strip_only/unoptimized.ll",
+        "-o",
+        "benchmarks/rvv_scalable/results/standardized-2026-08-09-v6/masked_add_b64/strip_only/optimized.ll"
+      ],
+      "llc": [
+        "/local/clarence/llvm-upstream-build/bin/llc",
+        "-O3",
+        "-mtriple=riscv64-unknown-linux-gnu",
+        "-mattr=+m,+v,+zbb",
+        "benchmarks/rvv_scalable/results/standardized-2026-08-09-v6/masked_add_b64/strip_only/optimized.ll",
+        "-o",
+        "benchmarks/rvv_scalable/results/standardized-2026-08-09-v6/masked_add_b64/strip_only/kernel.s"
+      ],
+      "llvm_mca": [
+        "/local/clarence/llvm-upstream-build/bin/llvm-mca",
+        "-mtriple=riscv64",
+        "-mcpu=sifive-p670",
+        "--iterations=100",
+        "benchmarks/rvv_scalable/results/standardized-2026-08-09-v6/masked_add_b64/strip_only/mca-trace.s"
+      ]
+    },
+    "artifacts": {
+      "input": "input.mlir",
+      "lowered_mlir": "lowered.mlir",
+      "llvm_ir": "unoptimized.ll",
+      "optimized_llvm_ir": "optimized.ll",
+      "assembly": "kernel.s",
+      "mca_trace": "mca-trace.s",
+      "mca_output": "mca.txt"
+    }
+  },
+  {
+    "case": "masked_add_b64",
+    "variant": "folded",
+    "function": "masked_add",
+    "unit": "block",
+    "logical_elements": 64,
+    "vlen_bits": 128,
+    "lanes_per_strip": 8,
+    "loop_trip_counts": {
+      "depth_1": 8
+    },
+    "resolved_loop_labels": {
+      ".LBB0_2": 8
+    },
+    "static_instructions": 30,
+    "loop_static_instructions": {
+      "depth_1": 12
+    },
+    "dynamic_trace_instructions": 114,
+    "spill_stores": 0,
+    "spill_reloads": 0,
+    "vector_spill_stores": 0,
+    "vector_spill_reloads": 0,
+    "dynamic_spill_stores": 0,
+    "dynamic_spill_reloads": 0,
+    "dynamic_vector_spill_stores": 0,
+    "dynamic_vector_spill_reloads": 0,
+    "instruction_stream_sha256": "ca49624618b3b45891738cff5255c13463960c18b87314d5dab3f0036abeb936",
+    "mca": {
+      "iterations": 100,
+      "instructions": 11400,
+      "total_cycles": 3230,
+      "block_rthroughput": 32.0,
+      "cycles_per_iteration": 32.3
+    },
+    "commands": {
+      "triton_opt": [
+        "/local/clarence/triton-cpu-build-rvv-standard/bin/triton-opt",
+        "benchmarks/rvv_scalable/results/standardized-2026-08-09-v6/masked_add_b64/folded/input.mlir",
+        "--triton-cpu-scalable-vectorize=min-elements=4",
+        "--canonicalize",
+        "--expand-strided-metadata",
+        "--lower-affine",
+        "--convert-scf-to-cf",
+        "--convert-index-to-llvm",
+        "--triton-cpu-func-op-to-llvm",
+        "--triton-cpu-get-program-id-op-to-llvm",
+        "--triton-cpu-memory-op-to-llvm",
+        "--convert-math-to-llvm",
+        "--convert-math-to-libm",
+        "--convert-vector-to-llvm",
+        "--finalize-memref-to-llvm",
+        "--reconcile-unrealized-casts",
+        "--convert-arith-to-llvm",
+        "--convert-func-to-llvm",
+        "--convert-ub-to-llvm",
+        "--canonicalize",
+        "--cse",
+        "--symbol-dce",
+        "-o",
+        "benchmarks/rvv_scalable/results/standardized-2026-08-09-v6/masked_add_b64/folded/lowered.mlir"
+      ],
+      "mlir_translate": [
+        "/local/clarence/.triton/llvm/llvm-62b7cf96-ubuntu-x64-2/bin/mlir-translate",
+        "--mlir-to-llvmir",
+        "benchmarks/rvv_scalable/results/standardized-2026-08-09-v6/masked_add_b64/folded/lowered.mlir",
+        "-o",
+        "benchmarks/rvv_scalable/results/standardized-2026-08-09-v6/masked_add_b64/folded/unoptimized.ll"
+      ],
+      "opt": [
+        "/local/clarence/llvm-upstream-build/bin/opt",
+        "-O3",
+        "-S",
+        "-mtriple=riscv64-unknown-linux-gnu",
+        "-mattr=+m,+v,+zbb",
+        "benchmarks/rvv_scalable/results/standardized-2026-08-09-v6/masked_add_b64/folded/unoptimized.ll",
+        "-o",
+        "benchmarks/rvv_scalable/results/standardized-2026-08-09-v6/masked_add_b64/folded/optimized.ll"
+      ],
+      "llc": [
+        "/local/clarence/llvm-upstream-build/bin/llc",
+        "-O3",
+        "-mtriple=riscv64-unknown-linux-gnu",
+        "-mattr=+m,+v,+zbb",
+        "benchmarks/rvv_scalable/results/standardized-2026-08-09-v6/masked_add_b64/folded/optimized.ll",
+        "-o",
+        "benchmarks/rvv_scalable/results/standardized-2026-08-09-v6/masked_add_b64/folded/kernel.s"
+      ],
+      "llvm_mca": [
+        "/local/clarence/llvm-upstream-build/bin/llvm-mca",
+        "-mtriple=riscv64",
+        "-mcpu=sifive-p670",
+        "--iterations=100",
+        "benchmarks/rvv_scalable/results/standardized-2026-08-09-v6/masked_add_b64/folded/mca-trace.s"
+      ]
+    },
+    "artifacts": {
+      "input": "input.mlir",
+      "lowered_mlir": "lowered.mlir",
+      "llvm_ir": "unoptimized.ll",
+      "optimized_llvm_ir": "optimized.ll",
+      "assembly": "kernel.s",
+      "mca_trace": "mca-trace.s",
+      "mca_output": "mca.txt"
+    }
+  },
+  {
+    "case": "masked_add_b128",
+    "variant": "upstream",
+    "function": "masked_add",
+    "unit": "block",
+    "logical_elements": 128,
+    "vlen_bits": 128,
+    "lanes_per_strip": 8,
+    "loop_trip_counts": {},
+    "resolved_loop_labels": {},
+    "static_instructions": 181,
+    "loop_static_instructions": {},
+    "dynamic_trace_instructions": 181,
+    "spill_stores": 10,
+    "spill_reloads": 10,
+    "vector_spill_stores": 10,
+    "vector_spill_reloads": 10,
+    "dynamic_spill_stores": 10,
+    "dynamic_spill_reloads": 10,
+    "dynamic_vector_spill_stores": 10,
+    "dynamic_vector_spill_reloads": 10,
+    "instruction_stream_sha256": "d127778ee4a8865608c3b3cbb424425c6b1e38ac685e3d3624ee9014061e8bc1",
+    "mca": {
+      "iterations": 100,
+      "instructions": 18100,
+      "total_cycles": 11650,
+      "block_rthroughput": 116.0,
+      "cycles_per_iteration": 116.5
+    },
+    "commands": {
+      "triton_opt": [
+        "/local/clarence/triton-cpu-build-rvv-standard/bin/triton-opt",
+        "benchmarks/rvv_scalable/results/standardized-2026-08-09-v6/masked_add_b128/upstream/input.mlir",
+        "--triton-cpu-scalarize=skip-gather-scatter=true",
+        "--triton-cpu-convert-memory-ops=use-gather-scatter=true",
+        "--triton-cpu-convert-ptr-ops",
+        "--triton-cpu-convert-elementwise-ops",
+        "--triton-cpu-convert-elem-manip-ops",
+        "--triton-cpu-convert-dot-op",
+        "--triton-cpu-convert-histogram-op",
+        "--triton-cpu-convert-reduction=use-reduction-op=true",
+        "--triton-cpu-convert-scan",
+        "--triton-cpu-convert-control-flow-op",
+        "--triton-cpu-convert-atomic-ops",
+        "--triton-cpu-convert-debug-ops",
+        "--cse",
+        "--symbol-dce",
+        "--canonicalize",
+        "--expand-strided-metadata",
+        "--lower-affine",
+        "--convert-scf-to-cf",
+        "--convert-index-to-llvm",
+        "--triton-cpu-func-op-to-llvm",
+        "--triton-cpu-get-program-id-op-to-llvm",
+        "--triton-cpu-memory-op-to-llvm",
+        "--convert-math-to-llvm",
+        "--convert-math-to-libm",
+        "--convert-vector-to-llvm",
+        "--finalize-memref-to-llvm",
+        "--reconcile-unrealized-casts",
+        "--convert-arith-to-llvm",
+        "--convert-func-to-llvm",
+        "--convert-ub-to-llvm",
+        "--canonicalize",
+        "--cse",
+        "--symbol-dce",
+        "-o",
+        "benchmarks/rvv_scalable/results/standardized-2026-08-09-v6/masked_add_b128/upstream/lowered.mlir"
+      ],
+      "mlir_translate": [
+        "/local/clarence/.triton/llvm/llvm-62b7cf96-ubuntu-x64-2/bin/mlir-translate",
+        "--mlir-to-llvmir",
+        "benchmarks/rvv_scalable/results/standardized-2026-08-09-v6/masked_add_b128/upstream/lowered.mlir",
+        "-o",
+        "benchmarks/rvv_scalable/results/standardized-2026-08-09-v6/masked_add_b128/upstream/unoptimized.ll"
+      ],
+      "opt": [
+        "/local/clarence/llvm-upstream-build/bin/opt",
+        "-O3",
+        "-S",
+        "-mtriple=riscv64-unknown-linux-gnu",
+        "-mattr=+m,+v,+zbb",
+        "benchmarks/rvv_scalable/results/standardized-2026-08-09-v6/masked_add_b128/upstream/unoptimized.ll",
+        "-o",
+        "benchmarks/rvv_scalable/results/standardized-2026-08-09-v6/masked_add_b128/upstream/optimized.ll"
+      ],
+      "llc": [
+        "/local/clarence/llvm-upstream-build/bin/llc",
+        "-O3",
+        "-mtriple=riscv64-unknown-linux-gnu",
+        "-mattr=+m,+v,+zbb",
+        "benchmarks/rvv_scalable/results/standardized-2026-08-09-v6/masked_add_b128/upstream/optimized.ll",
+        "-o",
+        "benchmarks/rvv_scalable/results/standardized-2026-08-09-v6/masked_add_b128/upstream/kernel.s"
+      ],
+      "llvm_mca": [
+        "/local/clarence/llvm-upstream-build/bin/llvm-mca",
+        "-mtriple=riscv64",
+        "-mcpu=sifive-p670",
+        "--iterations=100",
+        "benchmarks/rvv_scalable/results/standardized-2026-08-09-v6/masked_add_b128/upstream/mca-trace.s"
+      ]
+    },
+    "artifacts": {
+      "input": "input.mlir",
+      "lowered_mlir": "lowered.mlir",
+      "llvm_ir": "unoptimized.ll",
+      "optimized_llvm_ir": "optimized.ll",
+      "assembly": "kernel.s",
+      "mca_trace": "mca-trace.s",
+      "mca_output": "mca.txt"
+    }
+  },
+  {
+    "case": "masked_add_b128",
+    "variant": "strip_only",
+    "function": "masked_add",
+    "unit": "block",
+    "logical_elements": 128,
+    "vlen_bits": 128,
+    "lanes_per_strip": 8,
+    "loop_trip_counts": {
+      "depth_1": 16
+    },
+    "resolved_loop_labels": {
+      ".LBB0_1": 16
+    },
+    "static_instructions": 33,
+    "loop_static_instructions": {
+      "depth_1": 19
+    },
+    "dynamic_trace_instructions": 318,
+    "spill_stores": 0,
+    "spill_reloads": 0,
+    "vector_spill_stores": 0,
+    "vector_spill_reloads": 0,
+    "dynamic_spill_stores": 0,
+    "dynamic_spill_reloads": 0,
+    "dynamic_vector_spill_stores": 0,
+    "dynamic_vector_spill_reloads": 0,
+    "instruction_stream_sha256": "be43138b09f71076fb1d9058e0478842ae2a8a158907f1ab2f88ae9d89d569ab",
+    "mca": {
+      "iterations": 100,
+      "instructions": 31800,
+      "total_cycles": 11430,
+      "block_rthroughput": 98.0,
+      "cycles_per_iteration": 114.3
+    },
+    "commands": {
+      "triton_opt": [
+        "/local/clarence/triton-cpu-build-rvv-standard/bin/triton-opt",
+        "benchmarks/rvv_scalable/results/standardized-2026-08-09-v6/masked_add_b128/strip_only/input.mlir",
+        "--triton-cpu-scalable-vectorize=min-elements=4 fold-prefix-mask=false",
+        "--canonicalize",
+        "--expand-strided-metadata",
+        "--lower-affine",
+        "--convert-scf-to-cf",
+        "--convert-index-to-llvm",
+        "--triton-cpu-func-op-to-llvm",
+        "--triton-cpu-get-program-id-op-to-llvm",
+        "--triton-cpu-memory-op-to-llvm",
+        "--convert-math-to-llvm",
+        "--convert-math-to-libm",
+        "--convert-vector-to-llvm",
+        "--finalize-memref-to-llvm",
+        "--reconcile-unrealized-casts",
+        "--convert-arith-to-llvm",
+        "--convert-func-to-llvm",
+        "--convert-ub-to-llvm",
+        "--canonicalize",
+        "--cse",
+        "--symbol-dce",
+        "-o",
+        "benchmarks/rvv_scalable/results/standardized-2026-08-09-v6/masked_add_b128/strip_only/lowered.mlir"
+      ],
+      "mlir_translate": [
+        "/local/clarence/.triton/llvm/llvm-62b7cf96-ubuntu-x64-2/bin/mlir-translate",
+        "--mlir-to-llvmir",
+        "benchmarks/rvv_scalable/results/standardized-2026-08-09-v6/masked_add_b128/strip_only/lowered.mlir",
+        "-o",
+        "benchmarks/rvv_scalable/results/standardized-2026-08-09-v6/masked_add_b128/strip_only/unoptimized.ll"
+      ],
+      "opt": [
+        "/local/clarence/llvm-upstream-build/bin/opt",
+        "-O3",
+        "-S",
+        "-mtriple=riscv64-unknown-linux-gnu",
+        "-mattr=+m,+v,+zbb",
+        "benchmarks/rvv_scalable/results/standardized-2026-08-09-v6/masked_add_b128/strip_only/unoptimized.ll",
+        "-o",
+        "benchmarks/rvv_scalable/results/standardized-2026-08-09-v6/masked_add_b128/strip_only/optimized.ll"
+      ],
+      "llc": [
+        "/local/clarence/llvm-upstream-build/bin/llc",
+        "-O3",
+        "-mtriple=riscv64-unknown-linux-gnu",
+        "-mattr=+m,+v,+zbb",
+        "benchmarks/rvv_scalable/results/standardized-2026-08-09-v6/masked_add_b128/strip_only/optimized.ll",
+        "-o",
+        "benchmarks/rvv_scalable/results/standardized-2026-08-09-v6/masked_add_b128/strip_only/kernel.s"
+      ],
+      "llvm_mca": [
+        "/local/clarence/llvm-upstream-build/bin/llvm-mca",
+        "-mtriple=riscv64",
+        "-mcpu=sifive-p670",
+        "--iterations=100",
+        "benchmarks/rvv_scalable/results/standardized-2026-08-09-v6/masked_add_b128/strip_only/mca-trace.s"
+      ]
+    },
+    "artifacts": {
+      "input": "input.mlir",
+      "lowered_mlir": "lowered.mlir",
+      "llvm_ir": "unoptimized.ll",
+      "optimized_llvm_ir": "optimized.ll",
+      "assembly": "kernel.s",
+      "mca_trace": "mca-trace.s",
+      "mca_output": "mca.txt"
+    }
+  },
+  {
+    "case": "masked_add_b128",
+    "variant": "folded",
+    "function": "masked_add",
+    "unit": "block",
+    "logical_elements": 128,
+    "vlen_bits": 128,
+    "lanes_per_strip": 8,
+    "loop_trip_counts": {
+      "depth_1": 16
+    },
+    "resolved_loop_labels": {
+      ".LBB0_2": 16
+    },
+    "static_instructions": 30,
+    "loop_static_instructions": {
+      "depth_1": 12
+    },
+    "dynamic_trace_instructions": 210,
+    "spill_stores": 0,
+    "spill_reloads": 0,
+    "vector_spill_stores": 0,
+    "vector_spill_reloads": 0,
+    "dynamic_spill_stores": 0,
+    "dynamic_spill_reloads": 0,
+    "dynamic_vector_spill_stores": 0,
+    "dynamic_vector_spill_reloads": 0,
+    "instruction_stream_sha256": "e54eb7699a387d6e81bb4eefdd78e922de9e6e9d47afc8a950122358bb75baba",
+    "mca": {
+      "iterations": 100,
+      "instructions": 21000,
+      "total_cycles": 6430,
+      "block_rthroughput": 64.0,
+      "cycles_per_iteration": 64.3
+    },
+    "commands": {
+      "triton_opt": [
+        "/local/clarence/triton-cpu-build-rvv-standard/bin/triton-opt",
+        "benchmarks/rvv_scalable/results/standardized-2026-08-09-v6/masked_add_b128/folded/input.mlir",
+        "--triton-cpu-scalable-vectorize=min-elements=4",
+        "--canonicalize",
+        "--expand-strided-metadata",
+        "--lower-affine",
+        "--convert-scf-to-cf",
+        "--convert-index-to-llvm",
+        "--triton-cpu-func-op-to-llvm",
+        "--triton-cpu-get-program-id-op-to-llvm",
+        "--triton-cpu-memory-op-to-llvm",
+        "--convert-math-to-llvm",
+        "--convert-math-to-libm",
+        "--convert-vector-to-llvm",
+        "--finalize-memref-to-llvm",
+        "--reconcile-unrealized-casts",
+        "--convert-arith-to-llvm",
+        "--convert-func-to-llvm",
+        "--convert-ub-to-llvm",
+        "--canonicalize",
+        "--cse",
+        "--symbol-dce",
+        "-o",
+        "benchmarks/rvv_scalable/results/standardized-2026-08-09-v6/masked_add_b128/folded/lowered.mlir"
+      ],
+      "mlir_translate": [
+        "/local/clarence/.triton/llvm/llvm-62b7cf96-ubuntu-x64-2/bin/mlir-translate",
+        "--mlir-to-llvmir",
+        "benchmarks/rvv_scalable/results/standardized-2026-08-09-v6/masked_add_b128/folded/lowered.mlir",
+        "-o",
+        "benchmarks/rvv_scalable/results/standardized-2026-08-09-v6/masked_add_b128/folded/unoptimized.ll"
+      ],
+      "opt": [
+        "/local/clarence/llvm-upstream-build/bin/opt",
+        "-O3",
+        "-S",
+        "-mtriple=riscv64-unknown-linux-gnu",
+        "-mattr=+m,+v,+zbb",
+        "benchmarks/rvv_scalable/results/standardized-2026-08-09-v6/masked_add_b128/folded/unoptimized.ll",
+        "-o",
+        "benchmarks/rvv_scalable/results/standardized-2026-08-09-v6/masked_add_b128/folded/optimized.ll"
+      ],
+      "llc": [
+        "/local/clarence/llvm-upstream-build/bin/llc",
+        "-O3",
+        "-mtriple=riscv64-unknown-linux-gnu",
+        "-mattr=+m,+v,+zbb",
+        "benchmarks/rvv_scalable/results/standardized-2026-08-09-v6/masked_add_b128/folded/optimized.ll",
+        "-o",
+        "benchmarks/rvv_scalable/results/standardized-2026-08-09-v6/masked_add_b128/folded/kernel.s"
+      ],
+      "llvm_mca": [
+        "/local/clarence/llvm-upstream-build/bin/llvm-mca",
+        "-mtriple=riscv64",
+        "-mcpu=sifive-p670",
+        "--iterations=100",
+        "benchmarks/rvv_scalable/results/standardized-2026-08-09-v6/masked_add_b128/folded/mca-trace.s"
+      ]
+    },
+    "artifacts": {
+      "input": "input.mlir",
+      "lowered_mlir": "lowered.mlir",
+      "llvm_ir": "unoptimized.ll",
+      "optimized_llvm_ir": "optimized.ll",
+      "assembly": "kernel.s",
+      "mca_trace": "mca-trace.s",
+      "mca_output": "mca.txt"
+    }
+  },
+  {
+    "case": "masked_add_b256",
+    "variant": "upstream",
+    "function": "masked_add",
+    "unit": "block",
+    "logical_elements": 256,
+    "vlen_bits": 128,
+    "lanes_per_strip": 8,
+    "loop_trip_counts": {},
+    "resolved_loop_labels": {},
+    "static_instructions": 394,
+    "loop_static_instructions": {},
+    "dynamic_trace_instructions": 394,
+    "spill_stores": 22,
+    "spill_reloads": 23,
+    "vector_spill_stores": 22,
+    "vector_spill_reloads": 23,
+    "dynamic_spill_stores": 22,
+    "dynamic_spill_reloads": 23,
+    "dynamic_vector_spill_stores": 22,
+    "dynamic_vector_spill_reloads": 23,
+    "instruction_stream_sha256": "fc4ddd187ea89d2c2ef789ef8a7fa85b1bcefcaceb22b53f8f6b2a830eed94c8",
+    "mca": {
+      "iterations": 100,
+      "instructions": 39400,
+      "total_cycles": 25006,
+      "block_rthroughput": 249.0,
+      "cycles_per_iteration": 250.06
+    },
+    "commands": {
+      "triton_opt": [
+        "/local/clarence/triton-cpu-build-rvv-standard/bin/triton-opt",
+        "benchmarks/rvv_scalable/results/standardized-2026-08-09-v6/masked_add_b256/upstream/input.mlir",
+        "--triton-cpu-scalarize=skip-gather-scatter=true",
+        "--triton-cpu-convert-memory-ops=use-gather-scatter=true",
+        "--triton-cpu-convert-ptr-ops",
+        "--triton-cpu-convert-elementwise-ops",
+        "--triton-cpu-convert-elem-manip-ops",
+        "--triton-cpu-convert-dot-op",
+        "--triton-cpu-convert-histogram-op",
+        "--triton-cpu-convert-reduction=use-reduction-op=true",
+        "--triton-cpu-convert-scan",
+        "--triton-cpu-convert-control-flow-op",
+        "--triton-cpu-convert-atomic-ops",
+        "--triton-cpu-convert-debug-ops",
+        "--cse",
+        "--symbol-dce",
+        "--canonicalize",
+        "--expand-strided-metadata",
+        "--lower-affine",
+        "--convert-scf-to-cf",
+        "--convert-index-to-llvm",
+        "--triton-cpu-func-op-to-llvm",
+        "--triton-cpu-get-program-id-op-to-llvm",
+        "--triton-cpu-memory-op-to-llvm",
+        "--convert-math-to-llvm",
+        "--convert-math-to-libm",
+        "--convert-vector-to-llvm",
+        "--finalize-memref-to-llvm",
+        "--reconcile-unrealized-casts",
+        "--convert-arith-to-llvm",
+        "--convert-func-to-llvm",
+        "--convert-ub-to-llvm",
+        "--canonicalize",
+        "--cse",
+        "--symbol-dce",
+        "-o",
+        "benchmarks/rvv_scalable/results/standardized-2026-08-09-v6/masked_add_b256/upstream/lowered.mlir"
+      ],
+      "mlir_translate": [
+        "/local/clarence/.triton/llvm/llvm-62b7cf96-ubuntu-x64-2/bin/mlir-translate",
+        "--mlir-to-llvmir",
+        "benchmarks/rvv_scalable/results/standardized-2026-08-09-v6/masked_add_b256/upstream/lowered.mlir",
+        "-o",
+        "benchmarks/rvv_scalable/results/standardized-2026-08-09-v6/masked_add_b256/upstream/unoptimized.ll"
+      ],
+      "opt": [
+        "/local/clarence/llvm-upstream-build/bin/opt",
+        "-O3",
+        "-S",
+        "-mtriple=riscv64-unknown-linux-gnu",
+        "-mattr=+m,+v,+zbb",
+        "benchmarks/rvv_scalable/results/standardized-2026-08-09-v6/masked_add_b256/upstream/unoptimized.ll",
+        "-o",
+        "benchmarks/rvv_scalable/results/standardized-2026-08-09-v6/masked_add_b256/upstream/optimized.ll"
+      ],
+      "llc": [
+        "/local/clarence/llvm-upstream-build/bin/llc",
+        "-O3",
+        "-mtriple=riscv64-unknown-linux-gnu",
+        "-mattr=+m,+v,+zbb",
+        "benchmarks/rvv_scalable/results/standardized-2026-08-09-v6/masked_add_b256/upstream/optimized.ll",
+        "-o",
+        "benchmarks/rvv_scalable/results/standardized-2026-08-09-v6/masked_add_b256/upstream/kernel.s"
+      ],
+      "llvm_mca": [
+        "/local/clarence/llvm-upstream-build/bin/llvm-mca",
+        "-mtriple=riscv64",
+        "-mcpu=sifive-p670",
+        "--iterations=100",
+        "benchmarks/rvv_scalable/results/standardized-2026-08-09-v6/masked_add_b256/upstream/mca-trace.s"
+      ]
+    },
+    "artifacts": {
+      "input": "input.mlir",
+      "lowered_mlir": "lowered.mlir",
+      "llvm_ir": "unoptimized.ll",
+      "optimized_llvm_ir": "optimized.ll",
+      "assembly": "kernel.s",
+      "mca_trace": "mca-trace.s",
+      "mca_output": "mca.txt"
+    }
+  },
+  {
+    "case": "masked_add_b256",
+    "variant": "strip_only",
+    "function": "masked_add",
+    "unit": "block",
+    "logical_elements": 256,
+    "vlen_bits": 128,
+    "lanes_per_strip": 8,
+    "loop_trip_counts": {
+      "depth_1": 32
+    },
+    "resolved_loop_labels": {
+      ".LBB0_1": 32
+    },
+    "static_instructions": 33,
+    "loop_static_instructions": {
+      "depth_1": 19
+    },
+    "dynamic_trace_instructions": 622,
+    "spill_stores": 0,
+    "spill_reloads": 0,
+    "vector_spill_stores": 0,
+    "vector_spill_reloads": 0,
+    "dynamic_spill_stores": 0,
+    "dynamic_spill_reloads": 0,
+    "dynamic_vector_spill_stores": 0,
+    "dynamic_vector_spill_reloads": 0,
+    "instruction_stream_sha256": "fca9c03f15e07bacb16ad15bc513677c8303fa4c4bc91715331df62cd9e2709d",
+    "mca": {
+      "iterations": 100,
+      "instructions": 62200,
+      "total_cycles": 22630,
+      "block_rthroughput": 194.0,
+      "cycles_per_iteration": 226.3
+    },
+    "commands": {
+      "triton_opt": [
+        "/local/clarence/triton-cpu-build-rvv-standard/bin/triton-opt",
+        "benchmarks/rvv_scalable/results/standardized-2026-08-09-v6/masked_add_b256/strip_only/input.mlir",
+        "--triton-cpu-scalable-vectorize=min-elements=4 fold-prefix-mask=false",
+        "--canonicalize",
+        "--expand-strided-metadata",
+        "--lower-affine",
+        "--convert-scf-to-cf",
+        "--convert-index-to-llvm",
+        "--triton-cpu-func-op-to-llvm",
+        "--triton-cpu-get-program-id-op-to-llvm",
+        "--triton-cpu-memory-op-to-llvm",
+        "--convert-math-to-llvm",
+        "--convert-math-to-libm",
+        "--convert-vector-to-llvm",
+        "--finalize-memref-to-llvm",
+        "--reconcile-unrealized-casts",
+        "--convert-arith-to-llvm",
+        "--convert-func-to-llvm",
+        "--convert-ub-to-llvm",
+        "--canonicalize",
+        "--cse",
+        "--symbol-dce",
+        "-o",
+        "benchmarks/rvv_scalable/results/standardized-2026-08-09-v6/masked_add_b256/strip_only/lowered.mlir"
+      ],
+      "mlir_translate": [
+        "/local/clarence/.triton/llvm/llvm-62b7cf96-ubuntu-x64-2/bin/mlir-translate",
+        "--mlir-to-llvmir",
+        "benchmarks/rvv_scalable/results/standardized-2026-08-09-v6/masked_add_b256/strip_only/lowered.mlir",
+        "-o",
+        "benchmarks/rvv_scalable/results/standardized-2026-08-09-v6/masked_add_b256/strip_only/unoptimized.ll"
+      ],
+      "opt": [
+        "/local/clarence/llvm-upstream-build/bin/opt",
+        "-O3",
+        "-S",
+        "-mtriple=riscv64-unknown-linux-gnu",
+        "-mattr=+m,+v,+zbb",
+        "benchmarks/rvv_scalable/results/standardized-2026-08-09-v6/masked_add_b256/strip_only/unoptimized.ll",
+        "-o",
+        "benchmarks/rvv_scalable/results/standardized-2026-08-09-v6/masked_add_b256/strip_only/optimized.ll"
+      ],
+      "llc": [
+        "/local/clarence/llvm-upstream-build/bin/llc",
+        "-O3",
+        "-mtriple=riscv64-unknown-linux-gnu",
+        "-mattr=+m,+v,+zbb",
+        "benchmarks/rvv_scalable/results/standardized-2026-08-09-v6/masked_add_b256/strip_only/optimized.ll",
+        "-o",
+        "benchmarks/rvv_scalable/results/standardized-2026-08-09-v6/masked_add_b256/strip_only/kernel.s"
+      ],
+      "llvm_mca": [
+        "/local/clarence/llvm-upstream-build/bin/llvm-mca",
+        "-mtriple=riscv64",
+        "-mcpu=sifive-p670",
+        "--iterations=100",
+        "benchmarks/rvv_scalable/results/standardized-2026-08-09-v6/masked_add_b256/strip_only/mca-trace.s"
+      ]
+    },
+    "artifacts": {
+      "input": "input.mlir",
+      "lowered_mlir": "lowered.mlir",
+      "llvm_ir": "unoptimized.ll",
+      "optimized_llvm_ir": "optimized.ll",
+      "assembly": "kernel.s",
+      "mca_trace": "mca-trace.s",
+      "mca_output": "mca.txt"
+    }
+  },
+  {
+    "case": "masked_add_b256",
+    "variant": "folded",
+    "function": "masked_add",
+    "unit": "block",
+    "logical_elements": 256,
+    "vlen_bits": 128,
+    "lanes_per_strip": 8,
+    "loop_trip_counts": {
+      "depth_1": 32
+    },
+    "resolved_loop_labels": {
+      ".LBB0_2": 32
+    },
+    "static_instructions": 30,
+    "loop_static_instructions": {
+      "depth_1": 12
+    },
+    "dynamic_trace_instructions": 402,
+    "spill_stores": 0,
+    "spill_reloads": 0,
+    "vector_spill_stores": 0,
+    "vector_spill_reloads": 0,
+    "dynamic_spill_stores": 0,
+    "dynamic_spill_reloads": 0,
+    "dynamic_vector_spill_stores": 0,
+    "dynamic_vector_spill_reloads": 0,
+    "instruction_stream_sha256": "3d967634da150e91b4681c352c19af8b4cfe1001cde02bb5e213ac54dc1ae2fc",
+    "mca": {
+      "iterations": 100,
+      "instructions": 40200,
+      "total_cycles": 12830,
+      "block_rthroughput": 128.0,
+      "cycles_per_iteration": 128.3
+    },
+    "commands": {
+      "triton_opt": [
+        "/local/clarence/triton-cpu-build-rvv-standard/bin/triton-opt",
+        "benchmarks/rvv_scalable/results/standardized-2026-08-09-v6/masked_add_b256/folded/input.mlir",
+        "--triton-cpu-scalable-vectorize=min-elements=4",
+        "--canonicalize",
+        "--expand-strided-metadata",
+        "--lower-affine",
+        "--convert-scf-to-cf",
+        "--convert-index-to-llvm",
+        "--triton-cpu-func-op-to-llvm",
+        "--triton-cpu-get-program-id-op-to-llvm",
+        "--triton-cpu-memory-op-to-llvm",
+        "--convert-math-to-llvm",
+        "--convert-math-to-libm",
+        "--convert-vector-to-llvm",
+        "--finalize-memref-to-llvm",
+        "--reconcile-unrealized-casts",
+        "--convert-arith-to-llvm",
+        "--convert-func-to-llvm",
+        "--convert-ub-to-llvm",
+        "--canonicalize",
+        "--cse",
+        "--symbol-dce",
+        "-o",
+        "benchmarks/rvv_scalable/results/standardized-2026-08-09-v6/masked_add_b256/folded/lowered.mlir"
+      ],
+      "mlir_translate": [
+        "/local/clarence/.triton/llvm/llvm-62b7cf96-ubuntu-x64-2/bin/mlir-translate",
+        "--mlir-to-llvmir",
+        "benchmarks/rvv_scalable/results/standardized-2026-08-09-v6/masked_add_b256/folded/lowered.mlir",
+        "-o",
+        "benchmarks/rvv_scalable/results/standardized-2026-08-09-v6/masked_add_b256/folded/unoptimized.ll"
+      ],
+      "opt": [
+        "/local/clarence/llvm-upstream-build/bin/opt",
+        "-O3",
+        "-S",
+        "-mtriple=riscv64-unknown-linux-gnu",
+        "-mattr=+m,+v,+zbb",
+        "benchmarks/rvv_scalable/results/standardized-2026-08-09-v6/masked_add_b256/folded/unoptimized.ll",
+        "-o",
+        "benchmarks/rvv_scalable/results/standardized-2026-08-09-v6/masked_add_b256/folded/optimized.ll"
+      ],
+      "llc": [
+        "/local/clarence/llvm-upstream-build/bin/llc",
+        "-O3",
+        "-mtriple=riscv64-unknown-linux-gnu",
+        "-mattr=+m,+v,+zbb",
+        "benchmarks/rvv_scalable/results/standardized-2026-08-09-v6/masked_add_b256/folded/optimized.ll",
+        "-o",
+        "benchmarks/rvv_scalable/results/standardized-2026-08-09-v6/masked_add_b256/folded/kernel.s"
+      ],
+      "llvm_mca": [
+        "/local/clarence/llvm-upstream-build/bin/llvm-mca",
+        "-mtriple=riscv64",
+        "-mcpu=sifive-p670",
+        "--iterations=100",
+        "benchmarks/rvv_scalable/results/standardized-2026-08-09-v6/masked_add_b256/folded/mca-trace.s"
+      ]
+    },
+    "artifacts": {
+      "input": "input.mlir",
+      "lowered_mlir": "lowered.mlir",
+      "llvm_ir": "unoptimized.ll",
+      "optimized_llvm_ir": "optimized.ll",
+      "assembly": "kernel.s",
+      "mca_trace": "mca-trace.s",
+      "mca_output": "mca.txt"
+    }
+  },
+  {
+    "case": "masked_add_b1024",
+    "variant": "upstream",
+    "function": "masked_add",
+    "unit": "block",
+    "logical_elements": 1024,
+    "vlen_bits": 128,
+    "lanes_per_strip": 8,
+    "loop_trip_counts": {},
+    "resolved_loop_labels": {},
+    "static_instructions": 1908,
+    "loop_static_instructions": {},
+    "dynamic_trace_instructions": 1908,
+    "spill_stores": 104,
+    "spill_reloads": 152,
+    "vector_spill_stores": 94,
+    "vector_spill_reloads": 142,
+    "dynamic_spill_stores": 104,
+    "dynamic_spill_reloads": 152,
+    "dynamic_vector_spill_stores": 94,
+    "dynamic_vector_spill_reloads": 142,
+    "instruction_stream_sha256": "4f2cabc30537012029f428eb3732e77540452fffb7fcb744b21e4ffa392cc3b5",
+    "mca": {
+      "iterations": 100,
+      "instructions": 190800,
+      "total_cycles": 128708,
+      "block_rthroughput": 1088.0,
+      "cycles_per_iteration": 1287.08
+    },
+    "commands": {
+      "triton_opt": [
+        "/local/clarence/triton-cpu-build-rvv-standard/bin/triton-opt",
+        "benchmarks/rvv_scalable/results/standardized-2026-08-09-v6/masked_add_b1024/upstream/input.mlir",
+        "--triton-cpu-scalarize=skip-gather-scatter=true",
+        "--triton-cpu-convert-memory-ops=use-gather-scatter=true",
+        "--triton-cpu-convert-ptr-ops",
+        "--triton-cpu-convert-elementwise-ops",
+        "--triton-cpu-convert-elem-manip-ops",
+        "--triton-cpu-convert-dot-op",
+        "--triton-cpu-convert-histogram-op",
+        "--triton-cpu-convert-reduction=use-reduction-op=true",
+        "--triton-cpu-convert-scan",
+        "--triton-cpu-convert-control-flow-op",
+        "--triton-cpu-convert-atomic-ops",
+        "--triton-cpu-convert-debug-ops",
+        "--cse",
+        "--symbol-dce",
+        "--canonicalize",
+        "--expand-strided-metadata",
+        "--lower-affine",
+        "--convert-scf-to-cf",
+        "--convert-index-to-llvm",
+        "--triton-cpu-func-op-to-llvm",
+        "--triton-cpu-get-program-id-op-to-llvm",
+        "--triton-cpu-memory-op-to-llvm",
+        "--convert-math-to-llvm",
+        "--convert-math-to-libm",
+        "--convert-vector-to-llvm",
+        "--finalize-memref-to-llvm",
+        "--reconcile-unrealized-casts",
+        "--convert-arith-to-llvm",
+        "--convert-func-to-llvm",
+        "--convert-ub-to-llvm",
+        "--canonicalize",
+        "--cse",
+        "--symbol-dce",
+        "-o",
+        "benchmarks/rvv_scalable/results/standardized-2026-08-09-v6/masked_add_b1024/upstream/lowered.mlir"
+      ],
+      "mlir_translate": [
+        "/local/clarence/.triton/llvm/llvm-62b7cf96-ubuntu-x64-2/bin/mlir-translate",
+        "--mlir-to-llvmir",
+        "benchmarks/rvv_scalable/results/standardized-2026-08-09-v6/masked_add_b1024/upstream/lowered.mlir",
+        "-o",
+        "benchmarks/rvv_scalable/results/standardized-2026-08-09-v6/masked_add_b1024/upstream/unoptimized.ll"
+      ],
+      "opt": [
+        "/local/clarence/llvm-upstream-build/bin/opt",
+        "-O3",
+        "-S",
+        "-mtriple=riscv64-unknown-linux-gnu",
+        "-mattr=+m,+v,+zbb",
+        "benchmarks/rvv_scalable/results/standardized-2026-08-09-v6/masked_add_b1024/upstream/unoptimized.ll",
+        "-o",
+        "benchmarks/rvv_scalable/results/standardized-2026-08-09-v6/masked_add_b1024/upstream/optimized.ll"
+      ],
+      "llc": [
+        "/local/clarence/llvm-upstream-build/bin/llc",
+        "-O3",
+        "-mtriple=riscv64-unknown-linux-gnu",
+        "-mattr=+m,+v,+zbb",
+        "benchmarks/rvv_scalable/results/standardized-2026-08-09-v6/masked_add_b1024/upstream/optimized.ll",
+        "-o",
+        "benchmarks/rvv_scalable/results/standardized-2026-08-09-v6/masked_add_b1024/upstream/kernel.s"
+      ],
+      "llvm_mca": [
+        "/local/clarence/llvm-upstream-build/bin/llvm-mca",
+        "-mtriple=riscv64",
+        "-mcpu=sifive-p670",
+        "--iterations=100",
+        "benchmarks/rvv_scalable/results/standardized-2026-08-09-v6/masked_add_b1024/upstream/mca-trace.s"
+      ]
+    },
+    "artifacts": {
+      "input": "input.mlir",
+      "lowered_mlir": "lowered.mlir",
+      "llvm_ir": "unoptimized.ll",
+      "optimized_llvm_ir": "optimized.ll",
+      "assembly": "kernel.s",
+      "mca_trace": "mca-trace.s",
+      "mca_output": "mca.txt"
+    },
+    "vlen_codegen": {
+      "zvl128b": {
+        "static_instructions": 1908,
+        "instruction_stream_sha256": "4f2cabc30537012029f428eb3732e77540452fffb7fcb744b21e4ffa392cc3b5",
+        "assembly": "kernel-zvl128b.s",
+        "command": [
+          "/local/clarence/llvm-upstream-build/bin/llc",
+          "-O3",
+          "-mtriple=riscv64-unknown-linux-gnu",
+          "-mattr=+m,+v,+zbb,+zvl128b",
+          "benchmarks/rvv_scalable/results/standardized-2026-08-09-v6/masked_add_b1024/upstream/optimized.ll",
+          "-o",
+          "benchmarks/rvv_scalable/results/standardized-2026-08-09-v6/masked_add_b1024/upstream/kernel-zvl128b.s"
+        ]
+      },
+      "zvl256b": {
+        "static_instructions": 881,
+        "instruction_stream_sha256": "070cade6d2843e40b717b0518dc8066e4144d82b357bd2205d5081c23ab81474",
+        "assembly": "kernel-zvl256b.s",
+        "command": [
+          "/local/clarence/llvm-upstream-build/bin/llc",
+          "-O3",
+          "-mtriple=riscv64-unknown-linux-gnu",
+          "-mattr=+m,+v,+zbb,+zvl256b",
+          "benchmarks/rvv_scalable/results/standardized-2026-08-09-v6/masked_add_b1024/upstream/optimized.ll",
+          "-o",
+          "benchmarks/rvv_scalable/results/standardized-2026-08-09-v6/masked_add_b1024/upstream/kernel-zvl256b.s"
+        ]
+      },
+      "zvl512b": {
+        "static_instructions": 401,
+        "instruction_stream_sha256": "a3abbd0b338392b6b69c37d1c8bfbec4dc0c8a77bf22f35d9774eacb84c5a833",
+        "assembly": "kernel-zvl512b.s",
+        "command": [
+          "/local/clarence/llvm-upstream-build/bin/llc",
+          "-O3",
+          "-mtriple=riscv64-unknown-linux-gnu",
+          "-mattr=+m,+v,+zbb,+zvl512b",
+          "benchmarks/rvv_scalable/results/standardized-2026-08-09-v6/masked_add_b1024/upstream/optimized.ll",
+          "-o",
+          "benchmarks/rvv_scalable/results/standardized-2026-08-09-v6/masked_add_b1024/upstream/kernel-zvl512b.s"
+        ]
+      },
+      "zvl1024b": {
+        "static_instructions": 226,
+        "instruction_stream_sha256": "ebf8c771207549589df15e26cdfdf5ecc91a281683e5f2c00bb5df59385598a0",
+        "assembly": "kernel-zvl1024b.s",
+        "command": [
+          "/local/clarence/llvm-upstream-build/bin/llc",
+          "-O3",
+          "-mtriple=riscv64-unknown-linux-gnu",
+          "-mattr=+m,+v,+zbb,+zvl1024b",
+          "benchmarks/rvv_scalable/results/standardized-2026-08-09-v6/masked_add_b1024/upstream/optimized.ll",
+          "-o",
+          "benchmarks/rvv_scalable/results/standardized-2026-08-09-v6/masked_add_b1024/upstream/kernel-zvl1024b.s"
+        ]
+      }
+    }
+  },
+  {
+    "case": "masked_add_b1024",
+    "variant": "strip_only",
+    "function": "masked_add",
+    "unit": "block",
+    "logical_elements": 1024,
+    "vlen_bits": 128,
+    "lanes_per_strip": 8,
+    "loop_trip_counts": {
+      "depth_1": 128
+    },
+    "resolved_loop_labels": {
+      ".LBB0_1": 128
+    },
+    "static_instructions": 33,
+    "loop_static_instructions": {
+      "depth_1": 19
+    },
+    "dynamic_trace_instructions": 2446,
+    "spill_stores": 0,
+    "spill_reloads": 0,
+    "vector_spill_stores": 0,
+    "vector_spill_reloads": 0,
+    "dynamic_spill_stores": 0,
+    "dynamic_spill_reloads": 0,
+    "dynamic_vector_spill_stores": 0,
+    "dynamic_vector_spill_reloads": 0,
+    "instruction_stream_sha256": "a2d93c299fd9ed5ae80d36dfa9e8c4796fb52e82e8c19aa71dfcadda49b80e82",
+    "mca": {
+      "iterations": 100,
+      "instructions": 244600,
+      "total_cycles": 89830,
+      "block_rthroughput": 770.0,
+      "cycles_per_iteration": 898.3
+    },
+    "commands": {
+      "triton_opt": [
+        "/local/clarence/triton-cpu-build-rvv-standard/bin/triton-opt",
+        "benchmarks/rvv_scalable/results/standardized-2026-08-09-v6/masked_add_b1024/strip_only/input.mlir",
+        "--triton-cpu-scalable-vectorize=min-elements=4 fold-prefix-mask=false",
+        "--canonicalize",
+        "--expand-strided-metadata",
+        "--lower-affine",
+        "--convert-scf-to-cf",
+        "--convert-index-to-llvm",
+        "--triton-cpu-func-op-to-llvm",
+        "--triton-cpu-get-program-id-op-to-llvm",
+        "--triton-cpu-memory-op-to-llvm",
+        "--convert-math-to-llvm",
+        "--convert-math-to-libm",
+        "--convert-vector-to-llvm",
+        "--finalize-memref-to-llvm",
+        "--reconcile-unrealized-casts",
+        "--convert-arith-to-llvm",
+        "--convert-func-to-llvm",
+        "--convert-ub-to-llvm",
+        "--canonicalize",
+        "--cse",
+        "--symbol-dce",
+        "-o",
+        "benchmarks/rvv_scalable/results/standardized-2026-08-09-v6/masked_add_b1024/strip_only/lowered.mlir"
+      ],
+      "mlir_translate": [
+        "/local/clarence/.triton/llvm/llvm-62b7cf96-ubuntu-x64-2/bin/mlir-translate",
+        "--mlir-to-llvmir",
+        "benchmarks/rvv_scalable/results/standardized-2026-08-09-v6/masked_add_b1024/strip_only/lowered.mlir",
+        "-o",
+        "benchmarks/rvv_scalable/results/standardized-2026-08-09-v6/masked_add_b1024/strip_only/unoptimized.ll"
+      ],
+      "opt": [
+        "/local/clarence/llvm-upstream-build/bin/opt",
+        "-O3",
+        "-S",
+        "-mtriple=riscv64-unknown-linux-gnu",
+        "-mattr=+m,+v,+zbb",
+        "benchmarks/rvv_scalable/results/standardized-2026-08-09-v6/masked_add_b1024/strip_only/unoptimized.ll",
+        "-o",
+        "benchmarks/rvv_scalable/results/standardized-2026-08-09-v6/masked_add_b1024/strip_only/optimized.ll"
+      ],
+      "llc": [
+        "/local/clarence/llvm-upstream-build/bin/llc",
+        "-O3",
+        "-mtriple=riscv64-unknown-linux-gnu",
+        "-mattr=+m,+v,+zbb",
+        "benchmarks/rvv_scalable/results/standardized-2026-08-09-v6/masked_add_b1024/strip_only/optimized.ll",
+        "-o",
+        "benchmarks/rvv_scalable/results/standardized-2026-08-09-v6/masked_add_b1024/strip_only/kernel.s"
+      ],
+      "llvm_mca": [
+        "/local/clarence/llvm-upstream-build/bin/llvm-mca",
+        "-mtriple=riscv64",
+        "-mcpu=sifive-p670",
+        "--iterations=100",
+        "benchmarks/rvv_scalable/results/standardized-2026-08-09-v6/masked_add_b1024/strip_only/mca-trace.s"
+      ]
+    },
+    "artifacts": {
+      "input": "input.mlir",
+      "lowered_mlir": "lowered.mlir",
+      "llvm_ir": "unoptimized.ll",
+      "optimized_llvm_ir": "optimized.ll",
+      "assembly": "kernel.s",
+      "mca_trace": "mca-trace.s",
+      "mca_output": "mca.txt"
+    }
+  },
+  {
+    "case": "masked_add_b1024",
+    "variant": "folded",
+    "function": "masked_add",
+    "unit": "block",
+    "logical_elements": 1024,
+    "vlen_bits": 128,
+    "lanes_per_strip": 8,
+    "loop_trip_counts": {
+      "depth_1": 128
+    },
+    "resolved_loop_labels": {
+      ".LBB0_2": 128
+    },
+    "static_instructions": 30,
+    "loop_static_instructions": {
+      "depth_1": 12
+    },
+    "dynamic_trace_instructions": 1554,
+    "spill_stores": 0,
+    "spill_reloads": 0,
+    "vector_spill_stores": 0,
+    "vector_spill_reloads": 0,
+    "dynamic_spill_stores": 0,
+    "dynamic_spill_reloads": 0,
+    "dynamic_vector_spill_stores": 0,
+    "dynamic_vector_spill_reloads": 0,
+    "instruction_stream_sha256": "ce4cd10b07d7f424e6243a8574a6f7c008ce039566484cbf352f8aff6630ed62",
+    "mca": {
+      "iterations": 100,
+      "instructions": 155400,
+      "total_cycles": 51230,
+      "block_rthroughput": 512.0,
+      "cycles_per_iteration": 512.3
+    },
+    "commands": {
+      "triton_opt": [
+        "/local/clarence/triton-cpu-build-rvv-standard/bin/triton-opt",
+        "benchmarks/rvv_scalable/results/standardized-2026-08-09-v6/masked_add_b1024/folded/input.mlir",
+        "--triton-cpu-scalable-vectorize=min-elements=4",
+        "--canonicalize",
+        "--expand-strided-metadata",
+        "--lower-affine",
+        "--convert-scf-to-cf",
+        "--convert-index-to-llvm",
+        "--triton-cpu-func-op-to-llvm",
+        "--triton-cpu-get-program-id-op-to-llvm",
+        "--triton-cpu-memory-op-to-llvm",
+        "--convert-math-to-llvm",
+        "--convert-math-to-libm",
+        "--convert-vector-to-llvm",
+        "--finalize-memref-to-llvm",
+        "--reconcile-unrealized-casts",
+        "--convert-arith-to-llvm",
+        "--convert-func-to-llvm",
+        "--convert-ub-to-llvm",
+        "--canonicalize",
+        "--cse",
+        "--symbol-dce",
+        "-o",
+        "benchmarks/rvv_scalable/results/standardized-2026-08-09-v6/masked_add_b1024/folded/lowered.mlir"
+      ],
+      "mlir_translate": [
+        "/local/clarence/.triton/llvm/llvm-62b7cf96-ubuntu-x64-2/bin/mlir-translate",
+        "--mlir-to-llvmir",
+        "benchmarks/rvv_scalable/results/standardized-2026-08-09-v6/masked_add_b1024/folded/lowered.mlir",
+        "-o",
+        "benchmarks/rvv_scalable/results/standardized-2026-08-09-v6/masked_add_b1024/folded/unoptimized.ll"
+      ],
+      "opt": [
+        "/local/clarence/llvm-upstream-build/bin/opt",
+        "-O3",
+        "-S",
+        "-mtriple=riscv64-unknown-linux-gnu",
+        "-mattr=+m,+v,+zbb",
+        "benchmarks/rvv_scalable/results/standardized-2026-08-09-v6/masked_add_b1024/folded/unoptimized.ll",
+        "-o",
+        "benchmarks/rvv_scalable/results/standardized-2026-08-09-v6/masked_add_b1024/folded/optimized.ll"
+      ],
+      "llc": [
+        "/local/clarence/llvm-upstream-build/bin/llc",
+        "-O3",
+        "-mtriple=riscv64-unknown-linux-gnu",
+        "-mattr=+m,+v,+zbb",
+        "benchmarks/rvv_scalable/results/standardized-2026-08-09-v6/masked_add_b1024/folded/optimized.ll",
+        "-o",
+        "benchmarks/rvv_scalable/results/standardized-2026-08-09-v6/masked_add_b1024/folded/kernel.s"
+      ],
+      "llvm_mca": [
+        "/local/clarence/llvm-upstream-build/bin/llvm-mca",
+        "-mtriple=riscv64",
+        "-mcpu=sifive-p670",
+        "--iterations=100",
+        "benchmarks/rvv_scalable/results/standardized-2026-08-09-v6/masked_add_b1024/folded/mca-trace.s"
+      ]
+    },
+    "artifacts": {
+      "input": "input.mlir",
+      "lowered_mlir": "lowered.mlir",
+      "llvm_ir": "unoptimized.ll",
+      "optimized_llvm_ir": "optimized.ll",
+      "assembly": "kernel.s",
+      "mca_trace": "mca-trace.s",
+      "mca_output": "mca.txt"
+    },
+    "vlen_codegen": {
+      "zvl128b": {
+        "static_instructions": 30,
+        "instruction_stream_sha256": "ce4cd10b07d7f424e6243a8574a6f7c008ce039566484cbf352f8aff6630ed62",
+        "assembly": "kernel-zvl128b.s",
+        "command": [
+          "/local/clarence/llvm-upstream-build/bin/llc",
+          "-O3",
+          "-mtriple=riscv64-unknown-linux-gnu",
+          "-mattr=+m,+v,+zbb,+zvl128b",
+          "benchmarks/rvv_scalable/results/standardized-2026-08-09-v6/masked_add_b1024/folded/optimized.ll",
+          "-o",
+          "benchmarks/rvv_scalable/results/standardized-2026-08-09-v6/masked_add_b1024/folded/kernel-zvl128b.s"
+        ]
+      },
+      "zvl256b": {
+        "static_instructions": 30,
+        "instruction_stream_sha256": "ce4cd10b07d7f424e6243a8574a6f7c008ce039566484cbf352f8aff6630ed62",
+        "assembly": "kernel-zvl256b.s",
+        "command": [
+          "/local/clarence/llvm-upstream-build/bin/llc",
+          "-O3",
+          "-mtriple=riscv64-unknown-linux-gnu",
+          "-mattr=+m,+v,+zbb,+zvl256b",
+          "benchmarks/rvv_scalable/results/standardized-2026-08-09-v6/masked_add_b1024/folded/optimized.ll",
+          "-o",
+          "benchmarks/rvv_scalable/results/standardized-2026-08-09-v6/masked_add_b1024/folded/kernel-zvl256b.s"
+        ]
+      },
+      "zvl512b": {
+        "static_instructions": 30,
+        "instruction_stream_sha256": "ce4cd10b07d7f424e6243a8574a6f7c008ce039566484cbf352f8aff6630ed62",
+        "assembly": "kernel-zvl512b.s",
+        "command": [
+          "/local/clarence/llvm-upstream-build/bin/llc",
+          "-O3",
+          "-mtriple=riscv64-unknown-linux-gnu",
+          "-mattr=+m,+v,+zbb,+zvl512b",
+          "benchmarks/rvv_scalable/results/standardized-2026-08-09-v6/masked_add_b1024/folded/optimized.ll",
+          "-o",
+          "benchmarks/rvv_scalable/results/standardized-2026-08-09-v6/masked_add_b1024/folded/kernel-zvl512b.s"
+        ]
+      },
+      "zvl1024b": {
+        "static_instructions": 30,
+        "instruction_stream_sha256": "ce4cd10b07d7f424e6243a8574a6f7c008ce039566484cbf352f8aff6630ed62",
+        "assembly": "kernel-zvl1024b.s",
+        "command": [
+          "/local/clarence/llvm-upstream-build/bin/llc",
+          "-O3",
+          "-mtriple=riscv64-unknown-linux-gnu",
+          "-mattr=+m,+v,+zbb,+zvl1024b",
+          "benchmarks/rvv_scalable/results/standardized-2026-08-09-v6/masked_add_b1024/folded/optimized.ll",
+          "-o",
+          "benchmarks/rvv_scalable/results/standardized-2026-08-09-v6/masked_add_b1024/folded/kernel-zvl1024b.s"
+        ]
+      }
+    }
+  },
+  {
+    "case": "saxpy_b256",
+    "variant": "upstream",
+    "function": "saxpy",
+    "unit": "block",
+    "logical_elements": 256,
+    "vlen_bits": 128,
+    "lanes_per_strip": 8,
+    "loop_trip_counts": {},
+    "resolved_loop_labels": {},
+    "static_instructions": 326,
+    "loop_static_instructions": {},
+    "dynamic_trace_instructions": 326,
+    "spill_stores": 16,
+    "spill_reloads": 16,
+    "vector_spill_stores": 16,
+    "vector_spill_reloads": 16,
+    "dynamic_spill_stores": 16,
+    "dynamic_spill_reloads": 16,
+    "dynamic_vector_spill_stores": 16,
+    "dynamic_vector_spill_reloads": 16,
+    "instruction_stream_sha256": "c95af117a8bef5cd4499c1fe2459e6726fd8385f2fadb46e22080f0290a2be87",
+    "mca": {
+      "iterations": 100,
+      "instructions": 32600,
+      "total_cycles": 24546,
+      "block_rthroughput": 242.0,
+      "cycles_per_iteration": 245.46
+    },
+    "commands": {
+      "triton_opt": [
+        "/local/clarence/triton-cpu-build-rvv-standard/bin/triton-opt",
+        "benchmarks/rvv_scalable/results/standardized-2026-08-09-v6/saxpy_b256/upstream/input.mlir",
+        "--triton-cpu-scalarize=skip-gather-scatter=true",
+        "--triton-cpu-convert-memory-ops=use-gather-scatter=true",
+        "--triton-cpu-convert-ptr-ops",
+        "--triton-cpu-convert-elementwise-ops",
+        "--triton-cpu-convert-elem-manip-ops",
+        "--triton-cpu-convert-dot-op",
+        "--triton-cpu-convert-histogram-op",
+        "--triton-cpu-convert-reduction=use-reduction-op=true",
+        "--triton-cpu-convert-scan",
+        "--triton-cpu-convert-control-flow-op",
+        "--triton-cpu-convert-atomic-ops",
+        "--triton-cpu-convert-debug-ops",
+        "--cse",
+        "--symbol-dce",
+        "--canonicalize",
+        "--expand-strided-metadata",
+        "--lower-affine",
+        "--convert-scf-to-cf",
+        "--convert-index-to-llvm",
+        "--triton-cpu-func-op-to-llvm",
+        "--triton-cpu-get-program-id-op-to-llvm",
+        "--triton-cpu-memory-op-to-llvm",
+        "--convert-math-to-llvm",
+        "--convert-math-to-libm",
+        "--convert-vector-to-llvm",
+        "--finalize-memref-to-llvm",
+        "--reconcile-unrealized-casts",
+        "--convert-arith-to-llvm",
+        "--convert-func-to-llvm",
+        "--convert-ub-to-llvm",
+        "--canonicalize",
+        "--cse",
+        "--symbol-dce",
+        "-o",
+        "benchmarks/rvv_scalable/results/standardized-2026-08-09-v6/saxpy_b256/upstream/lowered.mlir"
+      ],
+      "mlir_translate": [
+        "/local/clarence/.triton/llvm/llvm-62b7cf96-ubuntu-x64-2/bin/mlir-translate",
+        "--mlir-to-llvmir",
+        "benchmarks/rvv_scalable/results/standardized-2026-08-09-v6/saxpy_b256/upstream/lowered.mlir",
+        "-o",
+        "benchmarks/rvv_scalable/results/standardized-2026-08-09-v6/saxpy_b256/upstream/unoptimized.ll"
+      ],
+      "opt": [
+        "/local/clarence/llvm-upstream-build/bin/opt",
+        "-O3",
+        "-S",
+        "-mtriple=riscv64-unknown-linux-gnu",
+        "-mattr=+m,+v,+zbb",
+        "benchmarks/rvv_scalable/results/standardized-2026-08-09-v6/saxpy_b256/upstream/unoptimized.ll",
+        "-o",
+        "benchmarks/rvv_scalable/results/standardized-2026-08-09-v6/saxpy_b256/upstream/optimized.ll"
+      ],
+      "llc": [
+        "/local/clarence/llvm-upstream-build/bin/llc",
+        "-O3",
+        "-mtriple=riscv64-unknown-linux-gnu",
+        "-mattr=+m,+v,+zbb",
+        "benchmarks/rvv_scalable/results/standardized-2026-08-09-v6/saxpy_b256/upstream/optimized.ll",
+        "-o",
+        "benchmarks/rvv_scalable/results/standardized-2026-08-09-v6/saxpy_b256/upstream/kernel.s"
+      ],
+      "llvm_mca": [
+        "/local/clarence/llvm-upstream-build/bin/llvm-mca",
+        "-mtriple=riscv64",
+        "-mcpu=sifive-p670",
+        "--iterations=100",
+        "benchmarks/rvv_scalable/results/standardized-2026-08-09-v6/saxpy_b256/upstream/mca-trace.s"
+      ]
+    },
+    "artifacts": {
+      "input": "input.mlir",
+      "lowered_mlir": "lowered.mlir",
+      "llvm_ir": "unoptimized.ll",
+      "optimized_llvm_ir": "optimized.ll",
+      "assembly": "kernel.s",
+      "mca_trace": "mca-trace.s",
+      "mca_output": "mca.txt"
+    }
+  },
+  {
+    "case": "saxpy_b256",
+    "variant": "strip_only",
+    "function": "saxpy",
+    "unit": "block",
+    "logical_elements": 256,
+    "vlen_bits": 128,
+    "lanes_per_strip": 8,
+    "loop_trip_counts": {
+      "depth_1": 32
+    },
+    "resolved_loop_labels": {
+      ".LBB0_1": 32
+    },
+    "static_instructions": 34,
+    "loop_static_instructions": {
+      "depth_1": 20
+    },
+    "dynamic_trace_instructions": 654,
+    "spill_stores": 0,
+    "spill_reloads": 0,
+    "vector_spill_stores": 0,
+    "vector_spill_reloads": 0,
+    "dynamic_spill_stores": 0,
+    "dynamic_spill_reloads": 0,
+    "dynamic_vector_spill_stores": 0,
+    "dynamic_vector_spill_reloads": 0,
+    "instruction_stream_sha256": "7d242718166366ecfa6e0d9c84b5d1ca6496abe12c98cbcb853fe05d689ddf58",
+    "mca": {
+      "iterations": 100,
+      "instructions": 65400,
+      "total_cycles": 29031,
+      "block_rthroughput": 258.0,
+      "cycles_per_iteration": 290.31
+    },
+    "commands": {
+      "triton_opt": [
+        "/local/clarence/triton-cpu-build-rvv-standard/bin/triton-opt",
+        "benchmarks/rvv_scalable/results/standardized-2026-08-09-v6/saxpy_b256/strip_only/input.mlir",
+        "--triton-cpu-scalable-vectorize=min-elements=4 fold-prefix-mask=false",
+        "--canonicalize",
+        "--expand-strided-metadata",
+        "--lower-affine",
+        "--convert-scf-to-cf",
+        "--convert-index-to-llvm",
+        "--triton-cpu-func-op-to-llvm",
+        "--triton-cpu-get-program-id-op-to-llvm",
+        "--triton-cpu-memory-op-to-llvm",
+        "--convert-math-to-llvm",
+        "--convert-math-to-libm",
+        "--convert-vector-to-llvm",
+        "--finalize-memref-to-llvm",
+        "--reconcile-unrealized-casts",
+        "--convert-arith-to-llvm",
+        "--convert-func-to-llvm",
+        "--convert-ub-to-llvm",
+        "--canonicalize",
+        "--cse",
+        "--symbol-dce",
+        "-o",
+        "benchmarks/rvv_scalable/results/standardized-2026-08-09-v6/saxpy_b256/strip_only/lowered.mlir"
+      ],
+      "mlir_translate": [
+        "/local/clarence/.triton/llvm/llvm-62b7cf96-ubuntu-x64-2/bin/mlir-translate",
+        "--mlir-to-llvmir",
+        "benchmarks/rvv_scalable/results/standardized-2026-08-09-v6/saxpy_b256/strip_only/lowered.mlir",
+        "-o",
+        "benchmarks/rvv_scalable/results/standardized-2026-08-09-v6/saxpy_b256/strip_only/unoptimized.ll"
+      ],
+      "opt": [
+        "/local/clarence/llvm-upstream-build/bin/opt",
+        "-O3",
+        "-S",
+        "-mtriple=riscv64-unknown-linux-gnu",
+        "-mattr=+m,+v,+zbb",
+        "benchmarks/rvv_scalable/results/standardized-2026-08-09-v6/saxpy_b256/strip_only/unoptimized.ll",
+        "-o",
+        "benchmarks/rvv_scalable/results/standardized-2026-08-09-v6/saxpy_b256/strip_only/optimized.ll"
+      ],
+      "llc": [
+        "/local/clarence/llvm-upstream-build/bin/llc",
+        "-O3",
+        "-mtriple=riscv64-unknown-linux-gnu",
+        "-mattr=+m,+v,+zbb",
+        "benchmarks/rvv_scalable/results/standardized-2026-08-09-v6/saxpy_b256/strip_only/optimized.ll",
+        "-o",
+        "benchmarks/rvv_scalable/results/standardized-2026-08-09-v6/saxpy_b256/strip_only/kernel.s"
+      ],
+      "llvm_mca": [
+        "/local/clarence/llvm-upstream-build/bin/llvm-mca",
+        "-mtriple=riscv64",
+        "-mcpu=sifive-p670",
+        "--iterations=100",
+        "benchmarks/rvv_scalable/results/standardized-2026-08-09-v6/saxpy_b256/strip_only/mca-trace.s"
+      ]
+    },
+    "artifacts": {
+      "input": "input.mlir",
+      "lowered_mlir": "lowered.mlir",
+      "llvm_ir": "unoptimized.ll",
+      "optimized_llvm_ir": "optimized.ll",
+      "assembly": "kernel.s",
+      "mca_trace": "mca-trace.s",
+      "mca_output": "mca.txt"
+    }
+  },
+  {
+    "case": "saxpy_b256",
+    "variant": "folded",
+    "function": "saxpy",
+    "unit": "block",
+    "logical_elements": 256,
+    "vlen_bits": 128,
+    "lanes_per_strip": 8,
+    "loop_trip_counts": {
+      "depth_1": 32
+    },
+    "resolved_loop_labels": {
+      ".LBB0_2": 32
+    },
+    "static_instructions": 31,
+    "loop_static_instructions": {
+      "depth_1": 13
+    },
+    "dynamic_trace_instructions": 434,
+    "spill_stores": 0,
+    "spill_reloads": 0,
+    "vector_spill_stores": 0,
+    "vector_spill_reloads": 0,
+    "dynamic_spill_stores": 0,
+    "dynamic_spill_reloads": 0,
+    "dynamic_vector_spill_stores": 0,
+    "dynamic_vector_spill_reloads": 0,
+    "instruction_stream_sha256": "8620dbfdcaf5a576a6ed7b568feb223701fc16e6e3d12f86b3ecb5fc47472fcf",
+    "mca": {
+      "iterations": 100,
+      "instructions": 43400,
+      "total_cycles": 12834,
+      "block_rthroughput": 128.0,
+      "cycles_per_iteration": 128.34
+    },
+    "commands": {
+      "triton_opt": [
+        "/local/clarence/triton-cpu-build-rvv-standard/bin/triton-opt",
+        "benchmarks/rvv_scalable/results/standardized-2026-08-09-v6/saxpy_b256/folded/input.mlir",
+        "--triton-cpu-scalable-vectorize=min-elements=4",
+        "--canonicalize",
+        "--expand-strided-metadata",
+        "--lower-affine",
+        "--convert-scf-to-cf",
+        "--convert-index-to-llvm",
+        "--triton-cpu-func-op-to-llvm",
+        "--triton-cpu-get-program-id-op-to-llvm",
+        "--triton-cpu-memory-op-to-llvm",
+        "--convert-math-to-llvm",
+        "--convert-math-to-libm",
+        "--convert-vector-to-llvm",
+        "--finalize-memref-to-llvm",
+        "--reconcile-unrealized-casts",
+        "--convert-arith-to-llvm",
+        "--convert-func-to-llvm",
+        "--convert-ub-to-llvm",
+        "--canonicalize",
+        "--cse",
+        "--symbol-dce",
+        "-o",
+        "benchmarks/rvv_scalable/results/standardized-2026-08-09-v6/saxpy_b256/folded/lowered.mlir"
+      ],
+      "mlir_translate": [
+        "/local/clarence/.triton/llvm/llvm-62b7cf96-ubuntu-x64-2/bin/mlir-translate",
+        "--mlir-to-llvmir",
+        "benchmarks/rvv_scalable/results/standardized-2026-08-09-v6/saxpy_b256/folded/lowered.mlir",
+        "-o",
+        "benchmarks/rvv_scalable/results/standardized-2026-08-09-v6/saxpy_b256/folded/unoptimized.ll"
+      ],
+      "opt": [
+        "/local/clarence/llvm-upstream-build/bin/opt",
+        "-O3",
+        "-S",
+        "-mtriple=riscv64-unknown-linux-gnu",
+        "-mattr=+m,+v,+zbb",
+        "benchmarks/rvv_scalable/results/standardized-2026-08-09-v6/saxpy_b256/folded/unoptimized.ll",
+        "-o",
+        "benchmarks/rvv_scalable/results/standardized-2026-08-09-v6/saxpy_b256/folded/optimized.ll"
+      ],
+      "llc": [
+        "/local/clarence/llvm-upstream-build/bin/llc",
+        "-O3",
+        "-mtriple=riscv64-unknown-linux-gnu",
+        "-mattr=+m,+v,+zbb",
+        "benchmarks/rvv_scalable/results/standardized-2026-08-09-v6/saxpy_b256/folded/optimized.ll",
+        "-o",
+        "benchmarks/rvv_scalable/results/standardized-2026-08-09-v6/saxpy_b256/folded/kernel.s"
+      ],
+      "llvm_mca": [
+        "/local/clarence/llvm-upstream-build/bin/llvm-mca",
+        "-mtriple=riscv64",
+        "-mcpu=sifive-p670",
+        "--iterations=100",
+        "benchmarks/rvv_scalable/results/standardized-2026-08-09-v6/saxpy_b256/folded/mca-trace.s"
+      ]
+    },
+    "artifacts": {
+      "input": "input.mlir",
+      "lowered_mlir": "lowered.mlir",
+      "llvm_ir": "unoptimized.ll",
+      "optimized_llvm_ir": "optimized.ll",
+      "assembly": "kernel.s",
+      "mca_trace": "mca-trace.s",
+      "mca_output": "mca.txt"
+    }
+  },
+  {
+    "case": "sum_b256",
+    "variant": "upstream",
+    "function": "sum_to_scalar",
+    "unit": "block",
+    "logical_elements": 256,
+    "vlen_bits": 128,
+    "lanes_per_strip": 8,
+    "loop_trip_counts": {},
+    "resolved_loop_labels": {},
+    "static_instructions": 216,
+    "loop_static_instructions": {},
+    "dynamic_trace_instructions": 216,
+    "spill_stores": 12,
+    "spill_reloads": 12,
+    "vector_spill_stores": 12,
+    "vector_spill_reloads": 12,
+    "dynamic_spill_stores": 12,
+    "dynamic_spill_reloads": 12,
+    "dynamic_vector_spill_stores": 12,
+    "dynamic_vector_spill_reloads": 12,
+    "instruction_stream_sha256": "9a0687b7f56c808dbb47fae0feea413f3f993c5ab22dbb204b1230194e1c85f7",
+    "mca": {
+      "iterations": 100,
+      "instructions": 21600,
+      "total_cycles": 64160,
+      "block_rthroughput": 640.0,
+      "cycles_per_iteration": 641.6
+    },
+    "commands": {
+      "triton_opt": [
+        "/local/clarence/triton-cpu-build-rvv-standard/bin/triton-opt",
+        "benchmarks/rvv_scalable/results/standardized-2026-08-09-v6/sum_b256/upstream/input.mlir",
+        "--triton-cpu-scalarize=skip-gather-scatter=true",
+        "--triton-cpu-convert-memory-ops=use-gather-scatter=true",
+        "--triton-cpu-convert-ptr-ops",
+        "--triton-cpu-convert-elementwise-ops",
+        "--triton-cpu-convert-elem-manip-ops",
+        "--triton-cpu-convert-dot-op",
+        "--triton-cpu-convert-histogram-op",
+        "--triton-cpu-convert-reduction=use-reduction-op=true",
+        "--triton-cpu-convert-scan",
+        "--triton-cpu-convert-control-flow-op",
+        "--triton-cpu-convert-atomic-ops",
+        "--triton-cpu-convert-debug-ops",
+        "--cse",
+        "--symbol-dce",
+        "--canonicalize",
+        "--expand-strided-metadata",
+        "--lower-affine",
+        "--convert-scf-to-cf",
+        "--convert-index-to-llvm",
+        "--triton-cpu-func-op-to-llvm",
+        "--triton-cpu-get-program-id-op-to-llvm",
+        "--triton-cpu-memory-op-to-llvm",
+        "--convert-math-to-llvm",
+        "--convert-math-to-libm",
+        "--convert-vector-to-llvm",
+        "--finalize-memref-to-llvm",
+        "--reconcile-unrealized-casts",
+        "--convert-arith-to-llvm",
+        "--convert-func-to-llvm",
+        "--convert-ub-to-llvm",
+        "--canonicalize",
+        "--cse",
+        "--symbol-dce",
+        "-o",
+        "benchmarks/rvv_scalable/results/standardized-2026-08-09-v6/sum_b256/upstream/lowered.mlir"
+      ],
+      "mlir_translate": [
+        "/local/clarence/.triton/llvm/llvm-62b7cf96-ubuntu-x64-2/bin/mlir-translate",
+        "--mlir-to-llvmir",
+        "benchmarks/rvv_scalable/results/standardized-2026-08-09-v6/sum_b256/upstream/lowered.mlir",
+        "-o",
+        "benchmarks/rvv_scalable/results/standardized-2026-08-09-v6/sum_b256/upstream/unoptimized.ll"
+      ],
+      "opt": [
+        "/local/clarence/llvm-upstream-build/bin/opt",
+        "-O3",
+        "-S",
+        "-mtriple=riscv64-unknown-linux-gnu",
+        "-mattr=+m,+v,+zbb",
+        "benchmarks/rvv_scalable/results/standardized-2026-08-09-v6/sum_b256/upstream/unoptimized.ll",
+        "-o",
+        "benchmarks/rvv_scalable/results/standardized-2026-08-09-v6/sum_b256/upstream/optimized.ll"
+      ],
+      "llc": [
+        "/local/clarence/llvm-upstream-build/bin/llc",
+        "-O3",
+        "-mtriple=riscv64-unknown-linux-gnu",
+        "-mattr=+m,+v,+zbb",
+        "benchmarks/rvv_scalable/results/standardized-2026-08-09-v6/sum_b256/upstream/optimized.ll",
+        "-o",
+        "benchmarks/rvv_scalable/results/standardized-2026-08-09-v6/sum_b256/upstream/kernel.s"
+      ],
+      "llvm_mca": [
+        "/local/clarence/llvm-upstream-build/bin/llvm-mca",
+        "-mtriple=riscv64",
+        "-mcpu=sifive-p670",
+        "--iterations=100",
+        "benchmarks/rvv_scalable/results/standardized-2026-08-09-v6/sum_b256/upstream/mca-trace.s"
+      ]
+    },
+    "artifacts": {
+      "input": "input.mlir",
+      "lowered_mlir": "lowered.mlir",
+      "llvm_ir": "unoptimized.ll",
+      "optimized_llvm_ir": "optimized.ll",
+      "assembly": "kernel.s",
+      "mca_trace": "mca-trace.s",
+      "mca_output": "mca.txt"
+    }
+  },
+  {
+    "case": "sum_b256",
+    "variant": "strip_only",
+    "function": "sum_to_scalar",
+    "unit": "block",
+    "logical_elements": 256,
+    "vlen_bits": 128,
+    "lanes_per_strip": 8,
+    "loop_trip_counts": {
+      "depth_1": 32
+    },
+    "resolved_loop_labels": {
+      ".LBB0_1": 32
+    },
+    "static_instructions": 35,
+    "loop_static_instructions": {
+      "depth_1": 16
+    },
+    "dynamic_trace_instructions": 531,
+    "spill_stores": 0,
+    "spill_reloads": 0,
+    "vector_spill_stores": 0,
+    "vector_spill_reloads": 0,
+    "dynamic_spill_stores": 0,
+    "dynamic_spill_reloads": 0,
+    "dynamic_vector_spill_stores": 0,
+    "dynamic_vector_spill_reloads": 0,
+    "instruction_stream_sha256": "f17f4243b04a5beaf477e972b54abf1c7eb27ac981581fc07624b47bae0b75a1",
+    "mca": {
+      "iterations": 100,
+      "instructions": 53100,
+      "total_cycles": 23938,
+      "block_rthroughput": 197.0,
+      "cycles_per_iteration": 239.38
+    },
+    "commands": {
+      "triton_opt": [
+        "/local/clarence/triton-cpu-build-rvv-standard/bin/triton-opt",
+        "benchmarks/rvv_scalable/results/standardized-2026-08-09-v6/sum_b256/strip_only/input.mlir",
+        "--triton-cpu-scalable-vectorize=min-elements=4 fold-prefix-mask=false",
+        "--canonicalize",
+        "--expand-strided-metadata",
+        "--lower-affine",
+        "--convert-scf-to-cf",
+        "--convert-index-to-llvm",
+        "--triton-cpu-func-op-to-llvm",
+        "--triton-cpu-get-program-id-op-to-llvm",
+        "--triton-cpu-memory-op-to-llvm",
+        "--convert-math-to-llvm",
+        "--convert-math-to-libm",
+        "--convert-vector-to-llvm",
+        "--finalize-memref-to-llvm",
+        "--reconcile-unrealized-casts",
+        "--convert-arith-to-llvm",
+        "--convert-func-to-llvm",
+        "--convert-ub-to-llvm",
+        "--canonicalize",
+        "--cse",
+        "--symbol-dce",
+        "-o",
+        "benchmarks/rvv_scalable/results/standardized-2026-08-09-v6/sum_b256/strip_only/lowered.mlir"
+      ],
+      "mlir_translate": [
+        "/local/clarence/.triton/llvm/llvm-62b7cf96-ubuntu-x64-2/bin/mlir-translate",
+        "--mlir-to-llvmir",
+        "benchmarks/rvv_scalable/results/standardized-2026-08-09-v6/sum_b256/strip_only/lowered.mlir",
+        "-o",
+        "benchmarks/rvv_scalable/results/standardized-2026-08-09-v6/sum_b256/strip_only/unoptimized.ll"
+      ],
+      "opt": [
+        "/local/clarence/llvm-upstream-build/bin/opt",
+        "-O3",
+        "-S",
+        "-mtriple=riscv64-unknown-linux-gnu",
+        "-mattr=+m,+v,+zbb",
+        "benchmarks/rvv_scalable/results/standardized-2026-08-09-v6/sum_b256/strip_only/unoptimized.ll",
+        "-o",
+        "benchmarks/rvv_scalable/results/standardized-2026-08-09-v6/sum_b256/strip_only/optimized.ll"
+      ],
+      "llc": [
+        "/local/clarence/llvm-upstream-build/bin/llc",
+        "-O3",
+        "-mtriple=riscv64-unknown-linux-gnu",
+        "-mattr=+m,+v,+zbb",
+        "benchmarks/rvv_scalable/results/standardized-2026-08-09-v6/sum_b256/strip_only/optimized.ll",
+        "-o",
+        "benchmarks/rvv_scalable/results/standardized-2026-08-09-v6/sum_b256/strip_only/kernel.s"
+      ],
+      "llvm_mca": [
+        "/local/clarence/llvm-upstream-build/bin/llvm-mca",
+        "-mtriple=riscv64",
+        "-mcpu=sifive-p670",
+        "--iterations=100",
+        "benchmarks/rvv_scalable/results/standardized-2026-08-09-v6/sum_b256/strip_only/mca-trace.s"
+      ]
+    },
+    "artifacts": {
+      "input": "input.mlir",
+      "lowered_mlir": "lowered.mlir",
+      "llvm_ir": "unoptimized.ll",
+      "optimized_llvm_ir": "optimized.ll",
+      "assembly": "kernel.s",
+      "mca_trace": "mca-trace.s",
+      "mca_output": "mca.txt"
+    }
+  },
+  {
+    "case": "sum_b256",
+    "variant": "folded",
+    "function": "sum_to_scalar",
+    "unit": "block",
+    "logical_elements": 256,
+    "vlen_bits": 128,
+    "lanes_per_strip": 8,
+    "loop_trip_counts": {
+      "depth_1": 32
+    },
+    "resolved_loop_labels": {
+      ".LBB0_2": 32
+    },
+    "static_instructions": 40,
+    "loop_static_instructions": {
+      "depth_1": 10
+    },
+    "dynamic_trace_instructions": 343,
+    "spill_stores": 0,
+    "spill_reloads": 0,
+    "vector_spill_stores": 0,
+    "vector_spill_reloads": 0,
+    "dynamic_spill_stores": 0,
+    "dynamic_spill_reloads": 0,
+    "dynamic_vector_spill_stores": 0,
+    "dynamic_vector_spill_reloads": 0,
+    "instruction_stream_sha256": "7608bf412ac920ff43122f17bfdab8872e12c9f3d9ad91efc0f0dc1af761c06c",
+    "mca": {
+      "iterations": 100,
+      "instructions": 34300,
+      "total_cycles": 13842,
+      "block_rthroughput": 85.8,
+      "cycles_per_iteration": 138.42
+    },
+    "commands": {
+      "triton_opt": [
+        "/local/clarence/triton-cpu-build-rvv-standard/bin/triton-opt",
+        "benchmarks/rvv_scalable/results/standardized-2026-08-09-v6/sum_b256/folded/input.mlir",
+        "--triton-cpu-scalable-vectorize=min-elements=4",
+        "--canonicalize",
+        "--expand-strided-metadata",
+        "--lower-affine",
+        "--convert-scf-to-cf",
+        "--convert-index-to-llvm",
+        "--triton-cpu-func-op-to-llvm",
+        "--triton-cpu-get-program-id-op-to-llvm",
+        "--triton-cpu-memory-op-to-llvm",
+        "--convert-math-to-llvm",
+        "--convert-math-to-libm",
+        "--convert-vector-to-llvm",
+        "--finalize-memref-to-llvm",
+        "--reconcile-unrealized-casts",
+        "--convert-arith-to-llvm",
+        "--convert-func-to-llvm",
+        "--convert-ub-to-llvm",
+        "--canonicalize",
+        "--cse",
+        "--symbol-dce",
+        "-o",
+        "benchmarks/rvv_scalable/results/standardized-2026-08-09-v6/sum_b256/folded/lowered.mlir"
+      ],
+      "mlir_translate": [
+        "/local/clarence/.triton/llvm/llvm-62b7cf96-ubuntu-x64-2/bin/mlir-translate",
+        "--mlir-to-llvmir",
+        "benchmarks/rvv_scalable/results/standardized-2026-08-09-v6/sum_b256/folded/lowered.mlir",
+        "-o",
+        "benchmarks/rvv_scalable/results/standardized-2026-08-09-v6/sum_b256/folded/unoptimized.ll"
+      ],
+      "opt": [
+        "/local/clarence/llvm-upstream-build/bin/opt",
+        "-O3",
+        "-S",
+        "-mtriple=riscv64-unknown-linux-gnu",
+        "-mattr=+m,+v,+zbb",
+        "benchmarks/rvv_scalable/results/standardized-2026-08-09-v6/sum_b256/folded/unoptimized.ll",
+        "-o",
+        "benchmarks/rvv_scalable/results/standardized-2026-08-09-v6/sum_b256/folded/optimized.ll"
+      ],
+      "llc": [
+        "/local/clarence/llvm-upstream-build/bin/llc",
+        "-O3",
+        "-mtriple=riscv64-unknown-linux-gnu",
+        "-mattr=+m,+v,+zbb",
+        "benchmarks/rvv_scalable/results/standardized-2026-08-09-v6/sum_b256/folded/optimized.ll",
+        "-o",
+        "benchmarks/rvv_scalable/results/standardized-2026-08-09-v6/sum_b256/folded/kernel.s"
+      ],
+      "llvm_mca": [
+        "/local/clarence/llvm-upstream-build/bin/llvm-mca",
+        "-mtriple=riscv64",
+        "-mcpu=sifive-p670",
+        "--iterations=100",
+        "benchmarks/rvv_scalable/results/standardized-2026-08-09-v6/sum_b256/folded/mca-trace.s"
+      ]
+    },
+    "artifacts": {
+      "input": "input.mlir",
+      "lowered_mlir": "lowered.mlir",
+      "llvm_ir": "unoptimized.ll",
+      "optimized_llvm_ir": "optimized.ll",
+      "assembly": "kernel.s",
+      "mca_trace": "mca-trace.s",
+      "mca_output": "mca.txt"
+    }
+  },
+  {
+    "case": "streaming_b256_k1",
+    "variant": "upstream",
+    "function": "streaming",
+    "unit": "block-k-iteration",
+    "logical_elements": 256,
+    "vlen_bits": 128,
+    "lanes_per_strip": 8,
+    "loop_trip_counts": {
+      "depth_1": 1
+    },
+    "resolved_loop_labels": {
+      ".LBB0_2": 1
+    },
+    "static_instructions": 587,
+    "loop_static_instructions": {
+      "depth_1": 253
+    },
+    "dynamic_trace_instructions": 549,
+    "spill_stores": 41,
+    "spill_reloads": 40,
+    "vector_spill_stores": 41,
+    "vector_spill_reloads": 40,
+    "dynamic_spill_stores": 35,
+    "dynamic_spill_reloads": 40,
+    "dynamic_vector_spill_stores": 35,
+    "dynamic_vector_spill_reloads": 40,
+    "instruction_stream_sha256": "05a81cc842c88719264a2d252ea096f2b126585e2ecd5d0412967b75d5976f25",
+    "mca": {
+      "iterations": 100,
+      "instructions": 54900,
+      "total_cycles": 35334,
+      "block_rthroughput": 328.0,
+      "cycles_per_iteration": 353.34
+    },
+    "commands": {
+      "triton_opt": [
+        "/local/clarence/triton-cpu-build-rvv-standard/bin/triton-opt",
+        "benchmarks/rvv_scalable/results/standardized-2026-08-09-v6/streaming_b256_k1/upstream/input.mlir",
+        "--triton-cpu-scalarize=skip-gather-scatter=true",
+        "--triton-cpu-convert-memory-ops=use-gather-scatter=true",
+        "--triton-cpu-convert-ptr-ops",
+        "--triton-cpu-convert-elementwise-ops",
+        "--triton-cpu-convert-elem-manip-ops",
+        "--triton-cpu-convert-dot-op",
+        "--triton-cpu-convert-histogram-op",
+        "--triton-cpu-convert-reduction=use-reduction-op=true",
+        "--triton-cpu-convert-scan",
+        "--triton-cpu-convert-control-flow-op",
+        "--triton-cpu-convert-atomic-ops",
+        "--triton-cpu-convert-debug-ops",
+        "--cse",
+        "--symbol-dce",
+        "--canonicalize",
+        "--expand-strided-metadata",
+        "--lower-affine",
+        "--convert-scf-to-cf",
+        "--convert-index-to-llvm",
+        "--triton-cpu-func-op-to-llvm",
+        "--triton-cpu-get-program-id-op-to-llvm",
+        "--triton-cpu-memory-op-to-llvm",
+        "--convert-math-to-llvm",
+        "--convert-math-to-libm",
+        "--convert-vector-to-llvm",
+        "--finalize-memref-to-llvm",
+        "--reconcile-unrealized-casts",
+        "--convert-arith-to-llvm",
+        "--convert-func-to-llvm",
+        "--convert-ub-to-llvm",
+        "--canonicalize",
+        "--cse",
+        "--symbol-dce",
+        "-o",
+        "benchmarks/rvv_scalable/results/standardized-2026-08-09-v6/streaming_b256_k1/upstream/lowered.mlir"
+      ],
+      "mlir_translate": [
+        "/local/clarence/.triton/llvm/llvm-62b7cf96-ubuntu-x64-2/bin/mlir-translate",
+        "--mlir-to-llvmir",
+        "benchmarks/rvv_scalable/results/standardized-2026-08-09-v6/streaming_b256_k1/upstream/lowered.mlir",
+        "-o",
+        "benchmarks/rvv_scalable/results/standardized-2026-08-09-v6/streaming_b256_k1/upstream/unoptimized.ll"
+      ],
+      "opt": [
+        "/local/clarence/llvm-upstream-build/bin/opt",
+        "-O3",
+        "-S",
+        "-mtriple=riscv64-unknown-linux-gnu",
+        "-mattr=+m,+v,+zbb",
+        "benchmarks/rvv_scalable/results/standardized-2026-08-09-v6/streaming_b256_k1/upstream/unoptimized.ll",
+        "-o",
+        "benchmarks/rvv_scalable/results/standardized-2026-08-09-v6/streaming_b256_k1/upstream/optimized.ll"
+      ],
+      "llc": [
+        "/local/clarence/llvm-upstream-build/bin/llc",
+        "-O3",
+        "-mtriple=riscv64-unknown-linux-gnu",
+        "-mattr=+m,+v,+zbb",
+        "benchmarks/rvv_scalable/results/standardized-2026-08-09-v6/streaming_b256_k1/upstream/optimized.ll",
+        "-o",
+        "benchmarks/rvv_scalable/results/standardized-2026-08-09-v6/streaming_b256_k1/upstream/kernel.s"
+      ],
+      "llvm_mca": [
+        "/local/clarence/llvm-upstream-build/bin/llvm-mca",
+        "-mtriple=riscv64",
+        "-mcpu=sifive-p670",
+        "--iterations=100",
+        "benchmarks/rvv_scalable/results/standardized-2026-08-09-v6/streaming_b256_k1/upstream/mca-trace.s"
+      ]
+    },
+    "artifacts": {
+      "input": "input.mlir",
+      "lowered_mlir": "lowered.mlir",
+      "llvm_ir": "unoptimized.ll",
+      "optimized_llvm_ir": "optimized.ll",
+      "assembly": "kernel.s",
+      "mca_trace": "mca-trace.s",
+      "mca_output": "mca.txt"
+    }
+  },
+  {
+    "case": "streaming_b256_k1",
+    "variant": "strip_only",
+    "function": "streaming",
+    "unit": "block-k-iteration",
+    "logical_elements": 256,
+    "vlen_bits": 128,
+    "lanes_per_strip": 8,
+    "loop_trip_counts": {
+      "depth_1": 32,
+      "depth_2": 1
+    },
+    "resolved_loop_labels": {
+      ".LBB0_2": 32,
+      ".LBB0_3": 1,
+      ".LBB0_6": 32
+    },
+    "static_instructions": 58,
+    "loop_static_instructions": {
+      "depth_1": 13,
+      "depth_2": 9
+    },
+    "dynamic_trace_instructions": 877,
+    "spill_stores": 0,
+    "spill_reloads": 0,
+    "vector_spill_stores": 0,
+    "vector_spill_reloads": 0,
+    "dynamic_spill_stores": 0,
+    "dynamic_spill_reloads": 0,
+    "dynamic_vector_spill_stores": 0,
+    "dynamic_vector_spill_reloads": 0,
+    "instruction_stream_sha256": "6b484e23037696d3604a17308573564b863f9ad241007d08e28de4e80f095e99",
+    "mca": {
+      "iterations": 100,
+      "instructions": 87700,
+      "total_cycles": 29026,
+      "block_rthroughput": 258.0,
+      "cycles_per_iteration": 290.26
+    },
+    "commands": {
+      "triton_opt": [
+        "/local/clarence/triton-cpu-build-rvv-standard/bin/triton-opt",
+        "benchmarks/rvv_scalable/results/standardized-2026-08-09-v6/streaming_b256_k1/strip_only/input.mlir",
+        "--triton-cpu-scalable-vectorize=min-elements=4 fold-prefix-mask=false",
+        "--canonicalize",
+        "--expand-strided-metadata",
+        "--lower-affine",
+        "--convert-scf-to-cf",
+        "--convert-index-to-llvm",
+        "--triton-cpu-func-op-to-llvm",
+        "--triton-cpu-get-program-id-op-to-llvm",
+        "--triton-cpu-memory-op-to-llvm",
+        "--convert-math-to-llvm",
+        "--convert-math-to-libm",
+        "--convert-vector-to-llvm",
+        "--finalize-memref-to-llvm",
+        "--reconcile-unrealized-casts",
+        "--convert-arith-to-llvm",
+        "--convert-func-to-llvm",
+        "--convert-ub-to-llvm",
+        "--canonicalize",
+        "--cse",
+        "--symbol-dce",
+        "-o",
+        "benchmarks/rvv_scalable/results/standardized-2026-08-09-v6/streaming_b256_k1/strip_only/lowered.mlir"
+      ],
+      "mlir_translate": [
+        "/local/clarence/.triton/llvm/llvm-62b7cf96-ubuntu-x64-2/bin/mlir-translate",
+        "--mlir-to-llvmir",
+        "benchmarks/rvv_scalable/results/standardized-2026-08-09-v6/streaming_b256_k1/strip_only/lowered.mlir",
+        "-o",
+        "benchmarks/rvv_scalable/results/standardized-2026-08-09-v6/streaming_b256_k1/strip_only/unoptimized.ll"
+      ],
+      "opt": [
+        "/local/clarence/llvm-upstream-build/bin/opt",
+        "-O3",
+        "-S",
+        "-mtriple=riscv64-unknown-linux-gnu",
+        "-mattr=+m,+v,+zbb",
+        "benchmarks/rvv_scalable/results/standardized-2026-08-09-v6/streaming_b256_k1/strip_only/unoptimized.ll",
+        "-o",
+        "benchmarks/rvv_scalable/results/standardized-2026-08-09-v6/streaming_b256_k1/strip_only/optimized.ll"
+      ],
+      "llc": [
+        "/local/clarence/llvm-upstream-build/bin/llc",
+        "-O3",
+        "-mtriple=riscv64-unknown-linux-gnu",
+        "-mattr=+m,+v,+zbb",
+        "benchmarks/rvv_scalable/results/standardized-2026-08-09-v6/streaming_b256_k1/strip_only/optimized.ll",
+        "-o",
+        "benchmarks/rvv_scalable/results/standardized-2026-08-09-v6/streaming_b256_k1/strip_only/kernel.s"
+      ],
+      "llvm_mca": [
+        "/local/clarence/llvm-upstream-build/bin/llvm-mca",
+        "-mtriple=riscv64",
+        "-mcpu=sifive-p670",
+        "--iterations=100",
+        "benchmarks/rvv_scalable/results/standardized-2026-08-09-v6/streaming_b256_k1/strip_only/mca-trace.s"
+      ]
+    },
+    "artifacts": {
+      "input": "input.mlir",
+      "lowered_mlir": "lowered.mlir",
+      "llvm_ir": "unoptimized.ll",
+      "optimized_llvm_ir": "optimized.ll",
+      "assembly": "kernel.s",
+      "mca_trace": "mca-trace.s",
+      "mca_output": "mca.txt"
+    }
+  },
+  {
+    "case": "streaming_b256_k1",
+    "variant": "folded",
+    "function": "streaming",
+    "unit": "block-k-iteration",
+    "logical_elements": 256,
+    "vlen_bits": 128,
+    "lanes_per_strip": 8,
+    "loop_trip_counts": {
+      "depth_1": 32,
+      "depth_2": 1
+    },
+    "resolved_loop_labels": {
+      ".LBB0_3": 32,
+      ".LBB0_4": 1,
+      ".LBB0_7": 32
+    },
+    "static_instructions": 47,
+    "loop_static_instructions": {
+      "depth_1": 8,
+      "depth_2": 7
+    },
+    "dynamic_trace_instructions": 624,
+    "spill_stores": 0,
+    "spill_reloads": 0,
+    "vector_spill_stores": 0,
+    "vector_spill_reloads": 0,
+    "dynamic_spill_stores": 0,
+    "dynamic_spill_reloads": 0,
+    "dynamic_vector_spill_stores": 0,
+    "dynamic_vector_spill_reloads": 0,
+    "instruction_stream_sha256": "bfe5317342abd8c2a28aab9ae87a876aa85980dd87592b0a3b548419a6ab0d6a",
+    "mca": {
+      "iterations": 100,
+      "instructions": 62400,
+      "total_cycles": 15624,
+      "block_rthroughput": 156.0,
+      "cycles_per_iteration": 156.24
+    },
+    "commands": {
+      "triton_opt": [
+        "/local/clarence/triton-cpu-build-rvv-standard/bin/triton-opt",
+        "benchmarks/rvv_scalable/results/standardized-2026-08-09-v6/streaming_b256_k1/folded/input.mlir",
+        "--triton-cpu-scalable-vectorize=min-elements=4",
+        "--canonicalize",
+        "--expand-strided-metadata",
+        "--lower-affine",
+        "--convert-scf-to-cf",
+        "--convert-index-to-llvm",
+        "--triton-cpu-func-op-to-llvm",
+        "--triton-cpu-get-program-id-op-to-llvm",
+        "--triton-cpu-memory-op-to-llvm",
+        "--convert-math-to-llvm",
+        "--convert-math-to-libm",
+        "--convert-vector-to-llvm",
+        "--finalize-memref-to-llvm",
+        "--reconcile-unrealized-casts",
+        "--convert-arith-to-llvm",
+        "--convert-func-to-llvm",
+        "--convert-ub-to-llvm",
+        "--canonicalize",
+        "--cse",
+        "--symbol-dce",
+        "-o",
+        "benchmarks/rvv_scalable/results/standardized-2026-08-09-v6/streaming_b256_k1/folded/lowered.mlir"
+      ],
+      "mlir_translate": [
+        "/local/clarence/.triton/llvm/llvm-62b7cf96-ubuntu-x64-2/bin/mlir-translate",
+        "--mlir-to-llvmir",
+        "benchmarks/rvv_scalable/results/standardized-2026-08-09-v6/streaming_b256_k1/folded/lowered.mlir",
+        "-o",
+        "benchmarks/rvv_scalable/results/standardized-2026-08-09-v6/streaming_b256_k1/folded/unoptimized.ll"
+      ],
+      "opt": [
+        "/local/clarence/llvm-upstream-build/bin/opt",
+        "-O3",
+        "-S",
+        "-mtriple=riscv64-unknown-linux-gnu",
+        "-mattr=+m,+v,+zbb",
+        "benchmarks/rvv_scalable/results/standardized-2026-08-09-v6/streaming_b256_k1/folded/unoptimized.ll",
+        "-o",
+        "benchmarks/rvv_scalable/results/standardized-2026-08-09-v6/streaming_b256_k1/folded/optimized.ll"
+      ],
+      "llc": [
+        "/local/clarence/llvm-upstream-build/bin/llc",
+        "-O3",
+        "-mtriple=riscv64-unknown-linux-gnu",
+        "-mattr=+m,+v,+zbb",
+        "benchmarks/rvv_scalable/results/standardized-2026-08-09-v6/streaming_b256_k1/folded/optimized.ll",
+        "-o",
+        "benchmarks/rvv_scalable/results/standardized-2026-08-09-v6/streaming_b256_k1/folded/kernel.s"
+      ],
+      "llvm_mca": [
+        "/local/clarence/llvm-upstream-build/bin/llvm-mca",
+        "-mtriple=riscv64",
+        "-mcpu=sifive-p670",
+        "--iterations=100",
+        "benchmarks/rvv_scalable/results/standardized-2026-08-09-v6/streaming_b256_k1/folded/mca-trace.s"
+      ]
+    },
+    "artifacts": {
+      "input": "input.mlir",
+      "lowered_mlir": "lowered.mlir",
+      "llvm_ir": "unoptimized.ll",
+      "optimized_llvm_ir": "optimized.ll",
+      "assembly": "kernel.s",
+      "mca_trace": "mca-trace.s",
+      "mca_output": "mca.txt"
+    }
+  },
+  {
+    "case": "add2d_8x256",
+    "variant": "upstream",
+    "function": "add2d",
+    "unit": "block",
+    "logical_elements": 2048,
+    "vlen_bits": 128,
+    "lanes_per_strip": 8,
+    "loop_trip_counts": {},
+    "resolved_loop_labels": {},
+    "static_instructions": 3419,
+    "loop_static_instructions": {},
+    "dynamic_trace_instructions": 3419,
+    "spill_stores": 197,
+    "spill_reloads": 251,
+    "vector_spill_stores": 197,
+    "vector_spill_reloads": 251,
+    "dynamic_spill_stores": 197,
+    "dynamic_spill_reloads": 251,
+    "dynamic_vector_spill_stores": 197,
+    "dynamic_vector_spill_reloads": 251,
+    "instruction_stream_sha256": "84a898dfa5544986df6d492b11526f0183817395d37fa7d085523941e0934857",
+    "mca": {
+      "iterations": 100,
+      "instructions": 341900,
+      "total_cycles": 224012,
+      "block_rthroughput": 2157.0,
+      "cycles_per_iteration": 2240.12
+    },
+    "commands": {
+      "triton_opt": [
+        "/local/clarence/triton-cpu-build-rvv-standard/bin/triton-opt",
+        "benchmarks/rvv_scalable/results/standardized-2026-08-09-v6/add2d_8x256/upstream/input.mlir",
+        "--triton-cpu-scalarize=skip-gather-scatter=true",
+        "--triton-cpu-convert-memory-ops=use-gather-scatter=true",
+        "--triton-cpu-convert-ptr-ops",
+        "--triton-cpu-convert-elementwise-ops",
+        "--triton-cpu-convert-elem-manip-ops",
+        "--triton-cpu-convert-dot-op",
+        "--triton-cpu-convert-histogram-op",
+        "--triton-cpu-convert-reduction=use-reduction-op=true",
+        "--triton-cpu-convert-scan",
+        "--triton-cpu-convert-control-flow-op",
+        "--triton-cpu-convert-atomic-ops",
+        "--triton-cpu-convert-debug-ops",
+        "--cse",
+        "--symbol-dce",
+        "--canonicalize",
+        "--expand-strided-metadata",
+        "--lower-affine",
+        "--convert-scf-to-cf",
+        "--convert-index-to-llvm",
+        "--triton-cpu-func-op-to-llvm",
+        "--triton-cpu-get-program-id-op-to-llvm",
+        "--triton-cpu-memory-op-to-llvm",
+        "--convert-math-to-llvm",
+        "--convert-math-to-libm",
+        "--convert-vector-to-llvm",
+        "--finalize-memref-to-llvm",
+        "--reconcile-unrealized-casts",
+        "--convert-arith-to-llvm",
+        "--convert-func-to-llvm",
+        "--convert-ub-to-llvm",
+        "--canonicalize",
+        "--cse",
+        "--symbol-dce",
+        "-o",
+        "benchmarks/rvv_scalable/results/standardized-2026-08-09-v6/add2d_8x256/upstream/lowered.mlir"
+      ],
+      "mlir_translate": [
+        "/local/clarence/.triton/llvm/llvm-62b7cf96-ubuntu-x64-2/bin/mlir-translate",
+        "--mlir-to-llvmir",
+        "benchmarks/rvv_scalable/results/standardized-2026-08-09-v6/add2d_8x256/upstream/lowered.mlir",
+        "-o",
+        "benchmarks/rvv_scalable/results/standardized-2026-08-09-v6/add2d_8x256/upstream/unoptimized.ll"
+      ],
+      "opt": [
+        "/local/clarence/llvm-upstream-build/bin/opt",
+        "-O3",
+        "-S",
+        "-mtriple=riscv64-unknown-linux-gnu",
+        "-mattr=+m,+v,+zbb",
+        "benchmarks/rvv_scalable/results/standardized-2026-08-09-v6/add2d_8x256/upstream/unoptimized.ll",
+        "-o",
+        "benchmarks/rvv_scalable/results/standardized-2026-08-09-v6/add2d_8x256/upstream/optimized.ll"
+      ],
+      "llc": [
+        "/local/clarence/llvm-upstream-build/bin/llc",
+        "-O3",
+        "-mtriple=riscv64-unknown-linux-gnu",
+        "-mattr=+m,+v,+zbb",
+        "benchmarks/rvv_scalable/results/standardized-2026-08-09-v6/add2d_8x256/upstream/optimized.ll",
+        "-o",
+        "benchmarks/rvv_scalable/results/standardized-2026-08-09-v6/add2d_8x256/upstream/kernel.s"
+      ],
+      "llvm_mca": [
+        "/local/clarence/llvm-upstream-build/bin/llvm-mca",
+        "-mtriple=riscv64",
+        "-mcpu=sifive-p670",
+        "--iterations=100",
+        "benchmarks/rvv_scalable/results/standardized-2026-08-09-v6/add2d_8x256/upstream/mca-trace.s"
+      ]
+    },
+    "artifacts": {
+      "input": "input.mlir",
+      "lowered_mlir": "lowered.mlir",
+      "llvm_ir": "unoptimized.ll",
+      "optimized_llvm_ir": "optimized.ll",
+      "assembly": "kernel.s",
+      "mca_trace": "mca-trace.s",
+      "mca_output": "mca.txt"
+    }
+  },
+  {
+    "case": "add2d_8x256",
+    "variant": "strip_only",
+    "function": "add2d",
+    "unit": "block",
+    "logical_elements": 2048,
+    "vlen_bits": 128,
+    "lanes_per_strip": 8,
+    "loop_trip_counts": {
+      "depth_1": 32
+    },
+    "resolved_loop_labels": {
+      ".LBB0_1": 32,
+      ".LBB0_3": 32,
+      ".LBB0_5": 32,
+      ".LBB0_7": 32,
+      ".LBB0_9": 32,
+      ".LBB0_11": 32,
+      ".LBB0_13": 32,
+      ".LBB0_15": 32
+    },
+    "static_instructions": 278,
+    "loop_static_instructions": {
+      "depth_1": 19
+    },
+    "dynamic_trace_instructions": 4990,
+    "spill_stores": 2,
+    "spill_reloads": 2,
+    "vector_spill_stores": 0,
+    "vector_spill_reloads": 0,
+    "dynamic_spill_stores": 2,
+    "dynamic_spill_reloads": 2,
+    "dynamic_vector_spill_stores": 0,
+    "dynamic_vector_spill_reloads": 0,
+    "instruction_stream_sha256": "b673203c01a67e14d5495e99593d21c9f9000934f7a8a0a1f3f2c036964fdd18",
+    "mca": {
+      "iterations": 100,
+      "instructions": 499000,
+      "total_cycles": 167433,
+      "block_rthroughput": 1286.0,
+      "cycles_per_iteration": 1674.33
+    },
+    "commands": {
+      "triton_opt": [
+        "/local/clarence/triton-cpu-build-rvv-standard/bin/triton-opt",
+        "benchmarks/rvv_scalable/results/standardized-2026-08-09-v6/add2d_8x256/strip_only/input.mlir",
+        "--triton-cpu-scalable-vectorize=min-elements=4 fold-prefix-mask=false",
+        "--canonicalize",
+        "--expand-strided-metadata",
+        "--lower-affine",
+        "--convert-scf-to-cf",
+        "--convert-index-to-llvm",
+        "--triton-cpu-func-op-to-llvm",
+        "--triton-cpu-get-program-id-op-to-llvm",
+        "--triton-cpu-memory-op-to-llvm",
+        "--convert-math-to-llvm",
+        "--convert-math-to-libm",
+        "--convert-vector-to-llvm",
+        "--finalize-memref-to-llvm",
+        "--reconcile-unrealized-casts",
+        "--convert-arith-to-llvm",
+        "--convert-func-to-llvm",
+        "--convert-ub-to-llvm",
+        "--canonicalize",
+        "--cse",
+        "--symbol-dce",
+        "-o",
+        "benchmarks/rvv_scalable/results/standardized-2026-08-09-v6/add2d_8x256/strip_only/lowered.mlir"
+      ],
+      "mlir_translate": [
+        "/local/clarence/.triton/llvm/llvm-62b7cf96-ubuntu-x64-2/bin/mlir-translate",
+        "--mlir-to-llvmir",
+        "benchmarks/rvv_scalable/results/standardized-2026-08-09-v6/add2d_8x256/strip_only/lowered.mlir",
+        "-o",
+        "benchmarks/rvv_scalable/results/standardized-2026-08-09-v6/add2d_8x256/strip_only/unoptimized.ll"
+      ],
+      "opt": [
+        "/local/clarence/llvm-upstream-build/bin/opt",
+        "-O3",
+        "-S",
+        "-mtriple=riscv64-unknown-linux-gnu",
+        "-mattr=+m,+v,+zbb",
+        "benchmarks/rvv_scalable/results/standardized-2026-08-09-v6/add2d_8x256/strip_only/unoptimized.ll",
+        "-o",
+        "benchmarks/rvv_scalable/results/standardized-2026-08-09-v6/add2d_8x256/strip_only/optimized.ll"
+      ],
+      "llc": [
+        "/local/clarence/llvm-upstream-build/bin/llc",
+        "-O3",
+        "-mtriple=riscv64-unknown-linux-gnu",
+        "-mattr=+m,+v,+zbb",
+        "benchmarks/rvv_scalable/results/standardized-2026-08-09-v6/add2d_8x256/strip_only/optimized.ll",
+        "-o",
+        "benchmarks/rvv_scalable/results/standardized-2026-08-09-v6/add2d_8x256/strip_only/kernel.s"
+      ],
+      "llvm_mca": [
+        "/local/clarence/llvm-upstream-build/bin/llvm-mca",
+        "-mtriple=riscv64",
+        "-mcpu=sifive-p670",
+        "--iterations=100",
+        "benchmarks/rvv_scalable/results/standardized-2026-08-09-v6/add2d_8x256/strip_only/mca-trace.s"
+      ]
+    },
+    "artifacts": {
+      "input": "input.mlir",
+      "lowered_mlir": "lowered.mlir",
+      "llvm_ir": "unoptimized.ll",
+      "optimized_llvm_ir": "optimized.ll",
+      "assembly": "kernel.s",
+      "mca_trace": "mca-trace.s",
+      "mca_output": "mca.txt"
+    }
+  },
+  {
+    "case": "add2d_8x256",
+    "variant": "folded",
+    "function": "add2d",
+    "unit": "block",
+    "logical_elements": 2048,
+    "vlen_bits": 128,
+    "lanes_per_strip": 8,
+    "loop_trip_counts": {
+      "depth_1": 8,
+      "depth_2": 32
+    },
+    "resolved_loop_labels": {
+      ".LBB0_2": 8,
+      ".LBB0_3": 32
+    },
+    "static_instructions": 44,
+    "loop_static_instructions": {
+      "depth_1": 21,
+      "depth_2": 12
+    },
+    "dynamic_trace_instructions": 3167,
+    "spill_stores": 1,
+    "spill_reloads": 1,
+    "vector_spill_stores": 0,
+    "vector_spill_reloads": 0,
+    "dynamic_spill_stores": 1,
+    "dynamic_spill_reloads": 1,
+    "dynamic_vector_spill_stores": 0,
+    "dynamic_vector_spill_reloads": 0,
+    "instruction_stream_sha256": "bb7853f6220d9251b701a64d82867a02cff011121c48e259dc46fc5ec50cdf2d",
+    "mca": {
+      "iterations": 100,
+      "instructions": 316700,
+      "total_cycles": 102432,
+      "block_rthroughput": 1024.0,
+      "cycles_per_iteration": 1024.32
+    },
+    "commands": {
+      "triton_opt": [
+        "/local/clarence/triton-cpu-build-rvv-standard/bin/triton-opt",
+        "benchmarks/rvv_scalable/results/standardized-2026-08-09-v6/add2d_8x256/folded/input.mlir",
+        "--triton-cpu-scalable-vectorize=min-elements=4",
+        "--canonicalize",
+        "--expand-strided-metadata",
+        "--lower-affine",
+        "--convert-scf-to-cf",
+        "--convert-index-to-llvm",
+        "--triton-cpu-func-op-to-llvm",
+        "--triton-cpu-get-program-id-op-to-llvm",
+        "--triton-cpu-memory-op-to-llvm",
+        "--convert-math-to-llvm",
+        "--convert-math-to-libm",
+        "--convert-vector-to-llvm",
+        "--finalize-memref-to-llvm",
+        "--reconcile-unrealized-casts",
+        "--convert-arith-to-llvm",
+        "--convert-func-to-llvm",
+        "--convert-ub-to-llvm",
+        "--canonicalize",
+        "--cse",
+        "--symbol-dce",
+        "-o",
+        "benchmarks/rvv_scalable/results/standardized-2026-08-09-v6/add2d_8x256/folded/lowered.mlir"
+      ],
+      "mlir_translate": [
+        "/local/clarence/.triton/llvm/llvm-62b7cf96-ubuntu-x64-2/bin/mlir-translate",
+        "--mlir-to-llvmir",
+        "benchmarks/rvv_scalable/results/standardized-2026-08-09-v6/add2d_8x256/folded/lowered.mlir",
+        "-o",
+        "benchmarks/rvv_scalable/results/standardized-2026-08-09-v6/add2d_8x256/folded/unoptimized.ll"
+      ],
+      "opt": [
+        "/local/clarence/llvm-upstream-build/bin/opt",
+        "-O3",
+        "-S",
+        "-mtriple=riscv64-unknown-linux-gnu",
+        "-mattr=+m,+v,+zbb",
+        "benchmarks/rvv_scalable/results/standardized-2026-08-09-v6/add2d_8x256/folded/unoptimized.ll",
+        "-o",
+        "benchmarks/rvv_scalable/results/standardized-2026-08-09-v6/add2d_8x256/folded/optimized.ll"
+      ],
+      "llc": [
+        "/local/clarence/llvm-upstream-build/bin/llc",
+        "-O3",
+        "-mtriple=riscv64-unknown-linux-gnu",
+        "-mattr=+m,+v,+zbb",
+        "benchmarks/rvv_scalable/results/standardized-2026-08-09-v6/add2d_8x256/folded/optimized.ll",
+        "-o",
+        "benchmarks/rvv_scalable/results/standardized-2026-08-09-v6/add2d_8x256/folded/kernel.s"
+      ],
+      "llvm_mca": [
+        "/local/clarence/llvm-upstream-build/bin/llvm-mca",
+        "-mtriple=riscv64",
+        "-mcpu=sifive-p670",
+        "--iterations=100",
+        "benchmarks/rvv_scalable/results/standardized-2026-08-09-v6/add2d_8x256/folded/mca-trace.s"
+      ]
+    },
+    "artifacts": {
+      "input": "input.mlir",
+      "lowered_mlir": "lowered.mlir",
+      "llvm_ir": "unoptimized.ll",
+      "optimized_llvm_ir": "optimized.ll",
+      "assembly": "kernel.s",
+      "mca_trace": "mca-trace.s",
+      "mca_output": "mca.txt"
+    }
+  }
+]

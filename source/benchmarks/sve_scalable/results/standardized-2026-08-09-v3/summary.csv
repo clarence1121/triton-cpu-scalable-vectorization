@@ -1,0 +1,17 @@
+case,variant,unit,logical_elements,static_instructions,dynamic_trace_instructions,spill_stores,spill_reloads,vector_spill_stores,vector_spill_reloads,dynamic_vector_spill_stores,dynamic_vector_spill_reloads,mca_block_rthroughput,mca_cycles_per_iteration
+masked_add_b64,strip_only,block,64,35,168,0,0,0,0,0,0,44.0,44.23
+masked_add_b64,folded,block,64,29,106,0,0,0,0,0,0,17.0,18.27
+masked_add_b128,strip_only,block,128,35,320,0,0,0,0,0,0,84.0,84.22
+masked_add_b128,folded,block,128,29,194,0,0,0,0,0,0,33.0,34.23
+masked_add_b256,strip_only,block,256,35,624,0,0,0,0,0,0,164.0,164.21
+masked_add_b256,folded,block,256,29,370,0,0,0,0,0,0,65.0,66.23
+masked_add_b1024,strip_only,block,1024,35,2448,0,0,0,0,0,0,644.0,644.21
+masked_add_b1024,folded,block,1024,29,1426,0,0,0,0,0,0,257.0,258.21
+saxpy_b256,strip_only,block,256,38,689,0,0,0,0,0,0,164.0,164.26
+saxpy_b256,folded,block,256,31,403,0,0,0,0,0,0,65.0,68.21
+sum_b256,strip_only,block,256,35,593,0,0,0,0,0,0,164.0,164.36
+sum_b256,folded,block,256,36,340,0,0,0,0,0,0,66.0,66.34
+streaming_b256_k1,strip_only,block-k-iteration,256,60,849,0,0,0,0,0,0,164.0,164.22
+streaming_b256_k1,folded,block-k-iteration,256,46,593,0,0,0,0,0,0,82.1,90.92
+add2d_8x256,strip_only,block,2048,262,4974,0,0,0,0,0,0,1556.0,1556.17
+add2d_8x256,folded,block,2048,39,2914,0,0,0,0,0,0,513.0,516.17

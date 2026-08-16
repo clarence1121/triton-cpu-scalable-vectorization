@@ -1,0 +1,791 @@
+Iterations:        100
+Instructions:      37000
+Total Cycles:      6623
+Total uOps:        43400
+
+Dispatch Width:    8
+uOps Per Cycle:    6.55
+IPC:               5.59
+Block RThroughput: 65.0
+
+
+Instruction Info:
+[1]: #uOps
+[2]: Latency
+[3]: RThroughput
+[4]: MayLoad
+[5]: MayStore
+[6]: HasSideEffects (U)
+
+[1]    [2]    [3]    [4]    [5]    [6]    Instructions:
+ 1      1     0.25                        lsl	w10, w4, #8
+ 1      1     0.25                        sxtw	x9, w3
+ 1      1     0.25                        mov	w11, #256
+ 1      1     0.25                        sxtw	x8, w10
+ 1      1     0.25                        sub	x9, x9, x8
+ 1      1     0.25                        bic	x8, x9, x9, asr #63
+ 1      1     0.33                        cmp	x8, #256
+ 1      1     0.25                        csel	x8, x8, x11, lt
+ 1      1     0.33                        cmp	x9, #1
+ 1      1     0.50                        b.lt	#0
+ 1      1     0.25                        sbfiz	x13, x10, #2, #32
+ 1      0     0.13                        mov	x9, xzr
+ 1      2     1.00                        cntw	x10
+ 1      0     0.13                        mov	x14, x8
+ 1      1     0.25                        add	x11, x0, x13
+ 1      1     0.25                        add	x12, x1, x13
+ 1      1     0.25                        add	x13, x2, x13
+ 1      1     0.33                        subs	x15, x14, x10
+ 1      1     0.25                        csel	x14, x14, x10, lo
+ 2      3     2.00                        whilelo	p0.s, wzr, w14
+ 1      0     0.13                        mov	x14, x15
+ 1      6     0.50    *                   ld1w	{ z0.s }, p0/z, [x11, x9, lsl #2]
+ 1      6     0.50    *                   ld1w	{ z1.s }, p0/z, [x12, x9, lsl #2]
+ 1      2     0.50                        fadd	z0.s, z0.s, z1.s
+ 2      2     0.50           *            st1w	{ z0.s }, p0, [x13, x9, lsl #2]
+ 1      1     0.25                        add	x9, x9, x10
+ 1      1     0.33                        cmp	x9, x8
+ 1      1     0.50                        b.lt	#0
+ 1      1     0.33                        subs	x15, x14, x10
+ 1      1     0.25                        csel	x14, x14, x10, lo
+ 2      3     2.00                        whilelo	p0.s, wzr, w14
+ 1      0     0.13                        mov	x14, x15
+ 1      6     0.50    *                   ld1w	{ z0.s }, p0/z, [x11, x9, lsl #2]
+ 1      6     0.50    *                   ld1w	{ z1.s }, p0/z, [x12, x9, lsl #2]
+ 1      2     0.50                        fadd	z0.s, z0.s, z1.s
+ 2      2     0.50           *            st1w	{ z0.s }, p0, [x13, x9, lsl #2]
+ 1      1     0.25                        add	x9, x9, x10
+ 1      1     0.33                        cmp	x9, x8
+ 1      1     0.50                        b.lt	#0
+ 1      1     0.33                        subs	x15, x14, x10
+ 1      1     0.25                        csel	x14, x14, x10, lo
+ 2      3     2.00                        whilelo	p0.s, wzr, w14
+ 1      0     0.13                        mov	x14, x15
+ 1      6     0.50    *                   ld1w	{ z0.s }, p0/z, [x11, x9, lsl #2]
+ 1      6     0.50    *                   ld1w	{ z1.s }, p0/z, [x12, x9, lsl #2]
+ 1      2     0.50                        fadd	z0.s, z0.s, z1.s
+ 2      2     0.50           *            st1w	{ z0.s }, p0, [x13, x9, lsl #2]
+ 1      1     0.25                        add	x9, x9, x10
+ 1      1     0.33                        cmp	x9, x8
+ 1      1     0.50                        b.lt	#0
+ 1      1     0.33                        subs	x15, x14, x10
+ 1      1     0.25                        csel	x14, x14, x10, lo
+ 2      3     2.00                        whilelo	p0.s, wzr, w14
+ 1      0     0.13                        mov	x14, x15
+ 1      6     0.50    *                   ld1w	{ z0.s }, p0/z, [x11, x9, lsl #2]
+ 1      6     0.50    *                   ld1w	{ z1.s }, p0/z, [x12, x9, lsl #2]
+ 1      2     0.50                        fadd	z0.s, z0.s, z1.s
+ 2      2     0.50           *            st1w	{ z0.s }, p0, [x13, x9, lsl #2]
+ 1      1     0.25                        add	x9, x9, x10
+ 1      1     0.33                        cmp	x9, x8
+ 1      1     0.50                        b.lt	#0
+ 1      1     0.33                        subs	x15, x14, x10
+ 1      1     0.25                        csel	x14, x14, x10, lo
+ 2      3     2.00                        whilelo	p0.s, wzr, w14
+ 1      0     0.13                        mov	x14, x15
+ 1      6     0.50    *                   ld1w	{ z0.s }, p0/z, [x11, x9, lsl #2]
+ 1      6     0.50    *                   ld1w	{ z1.s }, p0/z, [x12, x9, lsl #2]
+ 1      2     0.50                        fadd	z0.s, z0.s, z1.s
+ 2      2     0.50           *            st1w	{ z0.s }, p0, [x13, x9, lsl #2]
+ 1      1     0.25                        add	x9, x9, x10
+ 1      1     0.33                        cmp	x9, x8
+ 1      1     0.50                        b.lt	#0
+ 1      1     0.33                        subs	x15, x14, x10
+ 1      1     0.25                        csel	x14, x14, x10, lo
+ 2      3     2.00                        whilelo	p0.s, wzr, w14
+ 1      0     0.13                        mov	x14, x15
+ 1      6     0.50    *                   ld1w	{ z0.s }, p0/z, [x11, x9, lsl #2]
+ 1      6     0.50    *                   ld1w	{ z1.s }, p0/z, [x12, x9, lsl #2]
+ 1      2     0.50                        fadd	z0.s, z0.s, z1.s
+ 2      2     0.50           *            st1w	{ z0.s }, p0, [x13, x9, lsl #2]
+ 1      1     0.25                        add	x9, x9, x10
+ 1      1     0.33                        cmp	x9, x8
+ 1      1     0.50                        b.lt	#0
+ 1      1     0.33                        subs	x15, x14, x10
+ 1      1     0.25                        csel	x14, x14, x10, lo
+ 2      3     2.00                        whilelo	p0.s, wzr, w14
+ 1      0     0.13                        mov	x14, x15
+ 1      6     0.50    *                   ld1w	{ z0.s }, p0/z, [x11, x9, lsl #2]
+ 1      6     0.50    *                   ld1w	{ z1.s }, p0/z, [x12, x9, lsl #2]
+ 1      2     0.50                        fadd	z0.s, z0.s, z1.s
+ 2      2     0.50           *            st1w	{ z0.s }, p0, [x13, x9, lsl #2]
+ 1      1     0.25                        add	x9, x9, x10
+ 1      1     0.33                        cmp	x9, x8
+ 1      1     0.50                        b.lt	#0
+ 1      1     0.33                        subs	x15, x14, x10
+ 1      1     0.25                        csel	x14, x14, x10, lo
+ 2      3     2.00                        whilelo	p0.s, wzr, w14
+ 1      0     0.13                        mov	x14, x15
+ 1      6     0.50    *                   ld1w	{ z0.s }, p0/z, [x11, x9, lsl #2]
+ 1      6     0.50    *                   ld1w	{ z1.s }, p0/z, [x12, x9, lsl #2]
+ 1      2     0.50                        fadd	z0.s, z0.s, z1.s
+ 2      2     0.50           *            st1w	{ z0.s }, p0, [x13, x9, lsl #2]
+ 1      1     0.25                        add	x9, x9, x10
+ 1      1     0.33                        cmp	x9, x8
+ 1      1     0.50                        b.lt	#0
+ 1      1     0.33                        subs	x15, x14, x10
+ 1      1     0.25                        csel	x14, x14, x10, lo
+ 2      3     2.00                        whilelo	p0.s, wzr, w14
+ 1      0     0.13                        mov	x14, x15
+ 1      6     0.50    *                   ld1w	{ z0.s }, p0/z, [x11, x9, lsl #2]
+ 1      6     0.50    *                   ld1w	{ z1.s }, p0/z, [x12, x9, lsl #2]
+ 1      2     0.50                        fadd	z0.s, z0.s, z1.s
+ 2      2     0.50           *            st1w	{ z0.s }, p0, [x13, x9, lsl #2]
+ 1      1     0.25                        add	x9, x9, x10
+ 1      1     0.33                        cmp	x9, x8
+ 1      1     0.50                        b.lt	#0
+ 1      1     0.33                        subs	x15, x14, x10
+ 1      1     0.25                        csel	x14, x14, x10, lo
+ 2      3     2.00                        whilelo	p0.s, wzr, w14
+ 1      0     0.13                        mov	x14, x15
+ 1      6     0.50    *                   ld1w	{ z0.s }, p0/z, [x11, x9, lsl #2]
+ 1      6     0.50    *                   ld1w	{ z1.s }, p0/z, [x12, x9, lsl #2]
+ 1      2     0.50                        fadd	z0.s, z0.s, z1.s
+ 2      2     0.50           *            st1w	{ z0.s }, p0, [x13, x9, lsl #2]
+ 1      1     0.25                        add	x9, x9, x10
+ 1      1     0.33                        cmp	x9, x8
+ 1      1     0.50                        b.lt	#0
+ 1      1     0.33                        subs	x15, x14, x10
+ 1      1     0.25                        csel	x14, x14, x10, lo
+ 2      3     2.00                        whilelo	p0.s, wzr, w14
+ 1      0     0.13                        mov	x14, x15
+ 1      6     0.50    *                   ld1w	{ z0.s }, p0/z, [x11, x9, lsl #2]
+ 1      6     0.50    *                   ld1w	{ z1.s }, p0/z, [x12, x9, lsl #2]
+ 1      2     0.50                        fadd	z0.s, z0.s, z1.s
+ 2      2     0.50           *            st1w	{ z0.s }, p0, [x13, x9, lsl #2]
+ 1      1     0.25                        add	x9, x9, x10
+ 1      1     0.33                        cmp	x9, x8
+ 1      1     0.50                        b.lt	#0
+ 1      1     0.33                        subs	x15, x14, x10
+ 1      1     0.25                        csel	x14, x14, x10, lo
+ 2      3     2.00                        whilelo	p0.s, wzr, w14
+ 1      0     0.13                        mov	x14, x15
+ 1      6     0.50    *                   ld1w	{ z0.s }, p0/z, [x11, x9, lsl #2]
+ 1      6     0.50    *                   ld1w	{ z1.s }, p0/z, [x12, x9, lsl #2]
+ 1      2     0.50                        fadd	z0.s, z0.s, z1.s
+ 2      2     0.50           *            st1w	{ z0.s }, p0, [x13, x9, lsl #2]
+ 1      1     0.25                        add	x9, x9, x10
+ 1      1     0.33                        cmp	x9, x8
+ 1      1     0.50                        b.lt	#0
+ 1      1     0.33                        subs	x15, x14, x10
+ 1      1     0.25                        csel	x14, x14, x10, lo
+ 2      3     2.00                        whilelo	p0.s, wzr, w14
+ 1      0     0.13                        mov	x14, x15
+ 1      6     0.50    *                   ld1w	{ z0.s }, p0/z, [x11, x9, lsl #2]
+ 1      6     0.50    *                   ld1w	{ z1.s }, p0/z, [x12, x9, lsl #2]
+ 1      2     0.50                        fadd	z0.s, z0.s, z1.s
+ 2      2     0.50           *            st1w	{ z0.s }, p0, [x13, x9, lsl #2]
+ 1      1     0.25                        add	x9, x9, x10
+ 1      1     0.33                        cmp	x9, x8
+ 1      1     0.50                        b.lt	#0
+ 1      1     0.33                        subs	x15, x14, x10
+ 1      1     0.25                        csel	x14, x14, x10, lo
+ 2      3     2.00                        whilelo	p0.s, wzr, w14
+ 1      0     0.13                        mov	x14, x15
+ 1      6     0.50    *                   ld1w	{ z0.s }, p0/z, [x11, x9, lsl #2]
+ 1      6     0.50    *                   ld1w	{ z1.s }, p0/z, [x12, x9, lsl #2]
+ 1      2     0.50                        fadd	z0.s, z0.s, z1.s
+ 2      2     0.50           *            st1w	{ z0.s }, p0, [x13, x9, lsl #2]
+ 1      1     0.25                        add	x9, x9, x10
+ 1      1     0.33                        cmp	x9, x8
+ 1      1     0.50                        b.lt	#0
+ 1      1     0.33                        subs	x15, x14, x10
+ 1      1     0.25                        csel	x14, x14, x10, lo
+ 2      3     2.00                        whilelo	p0.s, wzr, w14
+ 1      0     0.13                        mov	x14, x15
+ 1      6     0.50    *                   ld1w	{ z0.s }, p0/z, [x11, x9, lsl #2]
+ 1      6     0.50    *                   ld1w	{ z1.s }, p0/z, [x12, x9, lsl #2]
+ 1      2     0.50                        fadd	z0.s, z0.s, z1.s
+ 2      2     0.50           *            st1w	{ z0.s }, p0, [x13, x9, lsl #2]
+ 1      1     0.25                        add	x9, x9, x10
+ 1      1     0.33                        cmp	x9, x8
+ 1      1     0.50                        b.lt	#0
+ 1      1     0.33                        subs	x15, x14, x10
+ 1      1     0.25                        csel	x14, x14, x10, lo
+ 2      3     2.00                        whilelo	p0.s, wzr, w14
+ 1      0     0.13                        mov	x14, x15
+ 1      6     0.50    *                   ld1w	{ z0.s }, p0/z, [x11, x9, lsl #2]
+ 1      6     0.50    *                   ld1w	{ z1.s }, p0/z, [x12, x9, lsl #2]
+ 1      2     0.50                        fadd	z0.s, z0.s, z1.s
+ 2      2     0.50           *            st1w	{ z0.s }, p0, [x13, x9, lsl #2]
+ 1      1     0.25                        add	x9, x9, x10
+ 1      1     0.33                        cmp	x9, x8
+ 1      1     0.50                        b.lt	#0
+ 1      1     0.33                        subs	x15, x14, x10
+ 1      1     0.25                        csel	x14, x14, x10, lo
+ 2      3     2.00                        whilelo	p0.s, wzr, w14
+ 1      0     0.13                        mov	x14, x15
+ 1      6     0.50    *                   ld1w	{ z0.s }, p0/z, [x11, x9, lsl #2]
+ 1      6     0.50    *                   ld1w	{ z1.s }, p0/z, [x12, x9, lsl #2]
+ 1      2     0.50                        fadd	z0.s, z0.s, z1.s
+ 2      2     0.50           *            st1w	{ z0.s }, p0, [x13, x9, lsl #2]
+ 1      1     0.25                        add	x9, x9, x10
+ 1      1     0.33                        cmp	x9, x8
+ 1      1     0.50                        b.lt	#0
+ 1      1     0.33                        subs	x15, x14, x10
+ 1      1     0.25                        csel	x14, x14, x10, lo
+ 2      3     2.00                        whilelo	p0.s, wzr, w14
+ 1      0     0.13                        mov	x14, x15
+ 1      6     0.50    *                   ld1w	{ z0.s }, p0/z, [x11, x9, lsl #2]
+ 1      6     0.50    *                   ld1w	{ z1.s }, p0/z, [x12, x9, lsl #2]
+ 1      2     0.50                        fadd	z0.s, z0.s, z1.s
+ 2      2     0.50           *            st1w	{ z0.s }, p0, [x13, x9, lsl #2]
+ 1      1     0.25                        add	x9, x9, x10
+ 1      1     0.33                        cmp	x9, x8
+ 1      1     0.50                        b.lt	#0
+ 1      1     0.33                        subs	x15, x14, x10
+ 1      1     0.25                        csel	x14, x14, x10, lo
+ 2      3     2.00                        whilelo	p0.s, wzr, w14
+ 1      0     0.13                        mov	x14, x15
+ 1      6     0.50    *                   ld1w	{ z0.s }, p0/z, [x11, x9, lsl #2]
+ 1      6     0.50    *                   ld1w	{ z1.s }, p0/z, [x12, x9, lsl #2]
+ 1      2     0.50                        fadd	z0.s, z0.s, z1.s
+ 2      2     0.50           *            st1w	{ z0.s }, p0, [x13, x9, lsl #2]
+ 1      1     0.25                        add	x9, x9, x10
+ 1      1     0.33                        cmp	x9, x8
+ 1      1     0.50                        b.lt	#0
+ 1      1     0.33                        subs	x15, x14, x10
+ 1      1     0.25                        csel	x14, x14, x10, lo
+ 2      3     2.00                        whilelo	p0.s, wzr, w14
+ 1      0     0.13                        mov	x14, x15
+ 1      6     0.50    *                   ld1w	{ z0.s }, p0/z, [x11, x9, lsl #2]
+ 1      6     0.50    *                   ld1w	{ z1.s }, p0/z, [x12, x9, lsl #2]
+ 1      2     0.50                        fadd	z0.s, z0.s, z1.s
+ 2      2     0.50           *            st1w	{ z0.s }, p0, [x13, x9, lsl #2]
+ 1      1     0.25                        add	x9, x9, x10
+ 1      1     0.33                        cmp	x9, x8
+ 1      1     0.50                        b.lt	#0
+ 1      1     0.33                        subs	x15, x14, x10
+ 1      1     0.25                        csel	x14, x14, x10, lo
+ 2      3     2.00                        whilelo	p0.s, wzr, w14
+ 1      0     0.13                        mov	x14, x15
+ 1      6     0.50    *                   ld1w	{ z0.s }, p0/z, [x11, x9, lsl #2]
+ 1      6     0.50    *                   ld1w	{ z1.s }, p0/z, [x12, x9, lsl #2]
+ 1      2     0.50                        fadd	z0.s, z0.s, z1.s
+ 2      2     0.50           *            st1w	{ z0.s }, p0, [x13, x9, lsl #2]
+ 1      1     0.25                        add	x9, x9, x10
+ 1      1     0.33                        cmp	x9, x8
+ 1      1     0.50                        b.lt	#0
+ 1      1     0.33                        subs	x15, x14, x10
+ 1      1     0.25                        csel	x14, x14, x10, lo
+ 2      3     2.00                        whilelo	p0.s, wzr, w14
+ 1      0     0.13                        mov	x14, x15
+ 1      6     0.50    *                   ld1w	{ z0.s }, p0/z, [x11, x9, lsl #2]
+ 1      6     0.50    *                   ld1w	{ z1.s }, p0/z, [x12, x9, lsl #2]
+ 1      2     0.50                        fadd	z0.s, z0.s, z1.s
+ 2      2     0.50           *            st1w	{ z0.s }, p0, [x13, x9, lsl #2]
+ 1      1     0.25                        add	x9, x9, x10
+ 1      1     0.33                        cmp	x9, x8
+ 1      1     0.50                        b.lt	#0
+ 1      1     0.33                        subs	x15, x14, x10
+ 1      1     0.25                        csel	x14, x14, x10, lo
+ 2      3     2.00                        whilelo	p0.s, wzr, w14
+ 1      0     0.13                        mov	x14, x15
+ 1      6     0.50    *                   ld1w	{ z0.s }, p0/z, [x11, x9, lsl #2]
+ 1      6     0.50    *                   ld1w	{ z1.s }, p0/z, [x12, x9, lsl #2]
+ 1      2     0.50                        fadd	z0.s, z0.s, z1.s
+ 2      2     0.50           *            st1w	{ z0.s }, p0, [x13, x9, lsl #2]
+ 1      1     0.25                        add	x9, x9, x10
+ 1      1     0.33                        cmp	x9, x8
+ 1      1     0.50                        b.lt	#0
+ 1      1     0.33                        subs	x15, x14, x10
+ 1      1     0.25                        csel	x14, x14, x10, lo
+ 2      3     2.00                        whilelo	p0.s, wzr, w14
+ 1      0     0.13                        mov	x14, x15
+ 1      6     0.50    *                   ld1w	{ z0.s }, p0/z, [x11, x9, lsl #2]
+ 1      6     0.50    *                   ld1w	{ z1.s }, p0/z, [x12, x9, lsl #2]
+ 1      2     0.50                        fadd	z0.s, z0.s, z1.s
+ 2      2     0.50           *            st1w	{ z0.s }, p0, [x13, x9, lsl #2]
+ 1      1     0.25                        add	x9, x9, x10
+ 1      1     0.33                        cmp	x9, x8
+ 1      1     0.50                        b.lt	#0
+ 1      1     0.33                        subs	x15, x14, x10
+ 1      1     0.25                        csel	x14, x14, x10, lo
+ 2      3     2.00                        whilelo	p0.s, wzr, w14
+ 1      0     0.13                        mov	x14, x15
+ 1      6     0.50    *                   ld1w	{ z0.s }, p0/z, [x11, x9, lsl #2]
+ 1      6     0.50    *                   ld1w	{ z1.s }, p0/z, [x12, x9, lsl #2]
+ 1      2     0.50                        fadd	z0.s, z0.s, z1.s
+ 2      2     0.50           *            st1w	{ z0.s }, p0, [x13, x9, lsl #2]
+ 1      1     0.25                        add	x9, x9, x10
+ 1      1     0.33                        cmp	x9, x8
+ 1      1     0.50                        b.lt	#0
+ 1      1     0.33                        subs	x15, x14, x10
+ 1      1     0.25                        csel	x14, x14, x10, lo
+ 2      3     2.00                        whilelo	p0.s, wzr, w14
+ 1      0     0.13                        mov	x14, x15
+ 1      6     0.50    *                   ld1w	{ z0.s }, p0/z, [x11, x9, lsl #2]
+ 1      6     0.50    *                   ld1w	{ z1.s }, p0/z, [x12, x9, lsl #2]
+ 1      2     0.50                        fadd	z0.s, z0.s, z1.s
+ 2      2     0.50           *            st1w	{ z0.s }, p0, [x13, x9, lsl #2]
+ 1      1     0.25                        add	x9, x9, x10
+ 1      1     0.33                        cmp	x9, x8
+ 1      1     0.50                        b.lt	#0
+ 1      1     0.33                        subs	x15, x14, x10
+ 1      1     0.25                        csel	x14, x14, x10, lo
+ 2      3     2.00                        whilelo	p0.s, wzr, w14
+ 1      0     0.13                        mov	x14, x15
+ 1      6     0.50    *                   ld1w	{ z0.s }, p0/z, [x11, x9, lsl #2]
+ 1      6     0.50    *                   ld1w	{ z1.s }, p0/z, [x12, x9, lsl #2]
+ 1      2     0.50                        fadd	z0.s, z0.s, z1.s
+ 2      2     0.50           *            st1w	{ z0.s }, p0, [x13, x9, lsl #2]
+ 1      1     0.25                        add	x9, x9, x10
+ 1      1     0.33                        cmp	x9, x8
+ 1      1     0.50                        b.lt	#0
+ 1      1     0.33                        subs	x15, x14, x10
+ 1      1     0.25                        csel	x14, x14, x10, lo
+ 2      3     2.00                        whilelo	p0.s, wzr, w14
+ 1      0     0.13                        mov	x14, x15
+ 1      6     0.50    *                   ld1w	{ z0.s }, p0/z, [x11, x9, lsl #2]
+ 1      6     0.50    *                   ld1w	{ z1.s }, p0/z, [x12, x9, lsl #2]
+ 1      2     0.50                        fadd	z0.s, z0.s, z1.s
+ 2      2     0.50           *            st1w	{ z0.s }, p0, [x13, x9, lsl #2]
+ 1      1     0.25                        add	x9, x9, x10
+ 1      1     0.33                        cmp	x9, x8
+ 1      1     0.50                        b.lt	#0
+ 1      1     0.33                        subs	x15, x14, x10
+ 1      1     0.25                        csel	x14, x14, x10, lo
+ 2      3     2.00                        whilelo	p0.s, wzr, w14
+ 1      0     0.13                        mov	x14, x15
+ 1      6     0.50    *                   ld1w	{ z0.s }, p0/z, [x11, x9, lsl #2]
+ 1      6     0.50    *                   ld1w	{ z1.s }, p0/z, [x12, x9, lsl #2]
+ 1      2     0.50                        fadd	z0.s, z0.s, z1.s
+ 2      2     0.50           *            st1w	{ z0.s }, p0, [x13, x9, lsl #2]
+ 1      1     0.25                        add	x9, x9, x10
+ 1      1     0.33                        cmp	x9, x8
+ 1      1     0.50                        b.lt	#0
+ 1      1     0.33                        subs	x15, x14, x10
+ 1      1     0.25                        csel	x14, x14, x10, lo
+ 2      3     2.00                        whilelo	p0.s, wzr, w14
+ 1      0     0.13                        mov	x14, x15
+ 1      6     0.50    *                   ld1w	{ z0.s }, p0/z, [x11, x9, lsl #2]
+ 1      6     0.50    *                   ld1w	{ z1.s }, p0/z, [x12, x9, lsl #2]
+ 1      2     0.50                        fadd	z0.s, z0.s, z1.s
+ 2      2     0.50           *            st1w	{ z0.s }, p0, [x13, x9, lsl #2]
+ 1      1     0.25                        add	x9, x9, x10
+ 1      1     0.33                        cmp	x9, x8
+ 1      1     0.50                        b.lt	#0
+ 1      1     0.33                        subs	x15, x14, x10
+ 1      1     0.25                        csel	x14, x14, x10, lo
+ 2      3     2.00                        whilelo	p0.s, wzr, w14
+ 1      0     0.13                        mov	x14, x15
+ 1      6     0.50    *                   ld1w	{ z0.s }, p0/z, [x11, x9, lsl #2]
+ 1      6     0.50    *                   ld1w	{ z1.s }, p0/z, [x12, x9, lsl #2]
+ 1      2     0.50                        fadd	z0.s, z0.s, z1.s
+ 2      2     0.50           *            st1w	{ z0.s }, p0, [x13, x9, lsl #2]
+ 1      1     0.25                        add	x9, x9, x10
+ 1      1     0.33                        cmp	x9, x8
+ 1      1     0.50                        b.lt	#0
+ 1      1     0.33                        subs	x15, x14, x10
+ 1      1     0.25                        csel	x14, x14, x10, lo
+ 2      3     2.00                        whilelo	p0.s, wzr, w14
+ 1      0     0.13                        mov	x14, x15
+ 1      6     0.50    *                   ld1w	{ z0.s }, p0/z, [x11, x9, lsl #2]
+ 1      6     0.50    *                   ld1w	{ z1.s }, p0/z, [x12, x9, lsl #2]
+ 1      2     0.50                        fadd	z0.s, z0.s, z1.s
+ 2      2     0.50           *            st1w	{ z0.s }, p0, [x13, x9, lsl #2]
+ 1      1     0.25                        add	x9, x9, x10
+ 1      1     0.33                        cmp	x9, x8
+ 1      1     0.50                        b.lt	#0
+ 1      1     0.50                  U     ret
+
+
+Resources:
+[0.0] - V1UnitB
+[0.1] - V1UnitB
+[1.0] - V1UnitD
+[1.1] - V1UnitD
+[2.0] - V1UnitFlg
+[2.1] - V1UnitFlg
+[2.2] - V1UnitFlg
+[3]   - V1UnitL2
+[4.0] - V1UnitL01
+[4.1] - V1UnitL01
+[5]   - V1UnitM0
+[6]   - V1UnitM1
+[7.0] - V1UnitS
+[7.1] - V1UnitS
+[8]   - V1UnitV0
+[9]   - V1UnitV1
+[10]  - V1UnitV2
+[11]  - V1UnitV3
+
+
+Resource pressure per iteration:
+[0.0]  [0.1]  [1.0]  [1.1]  [2.0]  [2.1]  [2.2]  [3]    [4.0]  [4.1]  [5]    [6]    [7.0]  [7.1]  [8]    [9]    [10]   [11]   
+17.00  17.00   -      -     22.00  22.00  22.00   -     48.00  48.00  66.03  45.94  47.01  47.02  16.00  16.00  16.00  16.00  
+
+Resource pressure by instruction:
+[0.0]  [0.1]  [1.0]  [1.1]  [2.0]  [2.1]  [2.2]  [3]    [4.0]  [4.1]  [5]    [6]    [7.0]  [7.1]  [8]    [9]    [10]   [11]   Instructions:
+ -      -      -      -      -      -      -      -      -      -      -     0.98    -     0.02    -      -      -      -     lsl	w10, w4, #8
+ -      -      -      -      -      -      -      -      -      -      -     0.01   0.99    -      -      -      -      -     sxtw	x9, w3
+ -      -      -      -      -      -      -      -      -      -      -     0.01    -     0.99    -      -      -      -     mov	w11, #256
+ -      -      -      -      -      -      -      -      -      -     0.01   0.99    -      -      -      -      -      -     sxtw	x8, w10
+ -      -      -      -      -      -      -      -      -      -      -      -     1.00    -      -      -      -      -     sub	x9, x9, x8
+ -      -      -      -      -      -      -      -      -      -      -     0.99   0.01    -      -      -      -      -     bic	x8, x9, x9, asr #63
+ -      -      -      -      -     1.00    -      -      -      -     0.01   0.99    -      -      -      -      -      -     cmp	x8, #256
+ -      -      -      -      -      -      -      -      -      -      -     0.99    -     0.01    -      -      -      -     csel	x8, x8, x11, lt
+ -      -      -      -      -      -     1.00    -      -      -      -      -     0.99   0.01    -      -      -      -     cmp	x9, #1
+ -     1.00    -      -      -      -      -      -      -      -      -      -      -      -      -      -      -      -     b.lt	#0
+ -      -      -      -      -      -      -      -      -      -      -      -      -     1.00    -      -      -      -     sbfiz	x13, x10, #2, #32
+ -      -      -      -      -      -      -      -      -      -      -      -      -      -      -      -      -      -     mov	x9, xzr
+ -      -      -      -      -      -      -      -      -      -     1.00    -      -      -      -      -      -      -     cntw	x10
+ -      -      -      -      -      -      -      -      -      -      -      -      -      -      -      -      -      -     mov	x14, x8
+ -      -      -      -      -      -      -      -      -      -      -      -      -     1.00    -      -      -      -     add	x11, x0, x13
+ -      -      -      -      -      -      -      -      -      -      -     0.01   0.99    -      -      -      -      -     add	x12, x1, x13
+ -      -      -      -      -      -      -      -      -      -      -     0.01    -     0.99    -      -      -      -     add	x13, x2, x13
+ -      -      -      -     1.00    -      -      -      -      -      -     0.01   0.99    -      -      -      -      -     subs	x15, x14, x10
+ -      -      -      -      -      -      -      -      -      -      -     1.00    -      -      -      -      -      -     csel	x14, x14, x10, lo
+ -      -      -      -      -      -      -      -      -      -     2.00    -      -      -      -      -      -      -     whilelo	p0.s, wzr, w14
+ -      -      -      -      -      -      -      -      -      -      -      -      -      -      -      -      -      -     mov	x14, x15
+ -      -      -      -      -      -      -      -     0.98   0.02    -      -      -      -      -      -      -      -     ld1w	{ z0.s }, p0/z, [x11, x9, lsl #2]
+ -      -      -      -      -      -      -      -     0.02   0.98    -      -      -      -      -      -      -      -     ld1w	{ z1.s }, p0/z, [x12, x9, lsl #2]
+ -      -      -      -      -      -      -      -      -      -      -      -      -      -      -     1.00    -      -     fadd	z0.s, z0.s, z1.s
+ -      -      -      -      -      -      -      -      -     1.00    -      -      -      -      -      -      -     1.00   st1w	{ z0.s }, p0, [x13, x9, lsl #2]
+ -      -      -      -      -      -      -      -      -      -      -      -     0.01   0.99    -      -      -      -     add	x9, x9, x10
+ -      -      -      -      -      -     1.00    -      -      -     0.01    -     0.99    -      -      -      -      -     cmp	x9, x8
+1.00    -      -      -      -      -      -      -      -      -      -      -      -      -      -      -      -      -     b.lt	#0
+ -      -      -      -     0.01   0.99    -      -      -      -     0.01    -      -     0.99    -      -      -      -     subs	x15, x14, x10
+ -      -      -      -      -      -      -      -      -      -      -      -     1.00    -      -      -      -      -     csel	x14, x14, x10, lo
+ -      -      -      -      -      -      -      -      -      -     2.00    -      -      -      -      -      -      -     whilelo	p0.s, wzr, w14
+ -      -      -      -      -      -      -      -      -      -      -      -      -      -      -      -      -      -     mov	x14, x15
+ -      -      -      -      -      -      -      -     0.01   0.99    -      -      -      -      -      -      -      -     ld1w	{ z0.s }, p0/z, [x11, x9, lsl #2]
+ -      -      -      -      -      -      -      -     0.99   0.01    -      -      -      -      -      -      -      -     ld1w	{ z1.s }, p0/z, [x12, x9, lsl #2]
+ -      -      -      -      -      -      -      -      -      -      -      -      -      -     1.00    -      -      -     fadd	z0.s, z0.s, z1.s
+ -      -      -      -      -      -      -      -     1.00    -      -      -      -      -      -      -     1.00    -     st1w	{ z0.s }, p0, [x13, x9, lsl #2]
+ -      -      -      -      -      -      -      -      -      -     0.99    -     0.01    -      -      -      -      -     add	x9, x9, x10
+ -      -      -      -     0.99   0.01    -      -      -      -      -      -      -     1.00    -      -      -      -     cmp	x9, x8
+ -     1.00    -      -      -      -      -      -      -      -      -      -      -      -      -      -      -      -     b.lt	#0
+ -      -      -      -      -     0.01   0.99    -      -      -      -     0.99    -     0.01    -      -      -      -     subs	x15, x14, x10
+ -      -      -      -      -      -      -      -      -      -      -      -     1.00    -      -      -      -      -     csel	x14, x14, x10, lo
+ -      -      -      -      -      -      -      -      -      -     2.00    -      -      -      -      -      -      -     whilelo	p0.s, wzr, w14
+ -      -      -      -      -      -      -      -      -      -      -      -      -      -      -      -      -      -     mov	x14, x15
+ -      -      -      -      -      -      -      -     0.98   0.02    -      -      -      -      -      -      -      -     ld1w	{ z0.s }, p0/z, [x11, x9, lsl #2]
+ -      -      -      -      -      -      -      -     0.02   0.98    -      -      -      -      -      -      -      -     ld1w	{ z1.s }, p0/z, [x12, x9, lsl #2]
+ -      -      -      -      -      -      -      -      -      -      -      -      -      -      -     1.00    -      -     fadd	z0.s, z0.s, z1.s
+ -      -      -      -      -      -      -      -      -     1.00    -      -      -      -      -      -      -     1.00   st1w	{ z0.s }, p0, [x13, x9, lsl #2]
+ -      -      -      -      -      -      -      -      -      -      -      -     0.01   0.99    -      -      -      -     add	x9, x9, x10
+ -      -      -      -     0.99    -     0.01    -      -      -      -      -     0.99   0.01    -      -      -      -     cmp	x9, x8
+1.00    -      -      -      -      -      -      -      -      -      -      -      -      -      -      -      -      -     b.lt	#0
+ -      -      -      -     0.01   0.99    -      -      -      -      -     0.99    -     0.01    -      -      -      -     subs	x15, x14, x10
+ -      -      -      -      -      -      -      -      -      -      -      -     0.01   0.99    -      -      -      -     csel	x14, x14, x10, lo
+ -      -      -      -      -      -      -      -      -      -     2.00    -      -      -      -      -      -      -     whilelo	p0.s, wzr, w14
+ -      -      -      -      -      -      -      -      -      -      -      -      -      -      -      -      -      -     mov	x14, x15
+ -      -      -      -      -      -      -      -      -     1.00    -      -      -      -      -      -      -      -     ld1w	{ z0.s }, p0/z, [x11, x9, lsl #2]
+ -      -      -      -      -      -      -      -     1.00    -      -      -      -      -      -      -      -      -     ld1w	{ z1.s }, p0/z, [x12, x9, lsl #2]
+ -      -      -      -      -      -      -      -      -      -      -      -      -      -     1.00    -      -      -     fadd	z0.s, z0.s, z1.s
+ -      -      -      -      -      -      -      -     1.00    -      -      -      -      -      -      -     1.00    -     st1w	{ z0.s }, p0, [x13, x9, lsl #2]
+ -      -      -      -      -      -      -      -      -      -      -     1.00    -      -      -      -      -      -     add	x9, x9, x10
+ -      -      -      -      -      -     1.00    -      -      -      -     0.01   0.99    -      -      -      -      -     cmp	x9, x8
+ -     1.00    -      -      -      -      -      -      -      -      -      -      -      -      -      -      -      -     b.lt	#0
+ -      -      -      -      -     1.00    -      -      -      -      -      -      -     1.00    -      -      -      -     subs	x15, x14, x10
+ -      -      -      -      -      -      -      -      -      -      -      -     1.00    -      -      -      -      -     csel	x14, x14, x10, lo
+ -      -      -      -      -      -      -      -      -      -     2.00    -      -      -      -      -      -      -     whilelo	p0.s, wzr, w14
+ -      -      -      -      -      -      -      -      -      -      -      -      -      -      -      -      -      -     mov	x14, x15
+ -      -      -      -      -      -      -      -     1.00    -      -      -      -      -      -      -      -      -     ld1w	{ z0.s }, p0/z, [x11, x9, lsl #2]
+ -      -      -      -      -      -      -      -      -     1.00    -      -      -      -      -      -      -      -     ld1w	{ z1.s }, p0/z, [x12, x9, lsl #2]
+ -      -      -      -      -      -      -      -      -      -      -      -      -      -      -     1.00    -      -     fadd	z0.s, z0.s, z1.s
+ -      -      -      -      -      -      -      -      -     1.00    -      -      -      -      -      -      -     1.00   st1w	{ z0.s }, p0, [x13, x9, lsl #2]
+ -      -      -      -      -      -      -      -      -      -      -     1.00    -      -      -      -      -      -     add	x9, x9, x10
+ -      -      -      -     1.00    -      -      -      -      -      -      -      -     1.00    -      -      -      -     cmp	x9, x8
+1.00    -      -      -      -      -      -      -      -      -      -      -      -      -      -      -      -      -     b.lt	#0
+ -      -      -      -      -      -     1.00    -      -      -      -     1.00    -      -      -      -      -      -     subs	x15, x14, x10
+ -      -      -      -      -      -      -      -      -      -      -      -     1.00    -      -      -      -      -     csel	x14, x14, x10, lo
+ -      -      -      -      -      -      -      -      -      -     2.00    -      -      -      -      -      -      -     whilelo	p0.s, wzr, w14
+ -      -      -      -      -      -      -      -      -      -      -      -      -      -      -      -      -      -     mov	x14, x15
+ -      -      -      -      -      -      -      -      -     1.00    -      -      -      -      -      -      -      -     ld1w	{ z0.s }, p0/z, [x11, x9, lsl #2]
+ -      -      -      -      -      -      -      -     1.00    -      -      -      -      -      -      -      -      -     ld1w	{ z1.s }, p0/z, [x12, x9, lsl #2]
+ -      -      -      -      -      -      -      -      -      -      -      -      -      -     1.00    -      -      -     fadd	z0.s, z0.s, z1.s
+ -      -      -      -      -      -      -      -     1.00    -      -      -      -      -      -      -     1.00    -     st1w	{ z0.s }, p0, [x13, x9, lsl #2]
+ -      -      -      -      -      -      -      -      -      -      -      -      -     1.00    -      -      -      -     add	x9, x9, x10
+ -      -      -      -     1.00    -      -      -      -      -      -      -     1.00    -      -      -      -      -     cmp	x9, x8
+ -     1.00    -      -      -      -      -      -      -      -      -      -      -      -      -      -      -      -     b.lt	#0
+ -      -      -      -      -     1.00    -      -      -      -      -     1.00    -      -      -      -      -      -     subs	x15, x14, x10
+ -      -      -      -      -      -      -      -      -      -      -      -      -     1.00    -      -      -      -     csel	x14, x14, x10, lo
+ -      -      -      -      -      -      -      -      -      -     2.00    -      -      -      -      -      -      -     whilelo	p0.s, wzr, w14
+ -      -      -      -      -      -      -      -      -      -      -      -      -      -      -      -      -      -     mov	x14, x15
+ -      -      -      -      -      -      -      -     1.00    -      -      -      -      -      -      -      -      -     ld1w	{ z0.s }, p0/z, [x11, x9, lsl #2]
+ -      -      -      -      -      -      -      -      -     1.00    -      -      -      -      -      -      -      -     ld1w	{ z1.s }, p0/z, [x12, x9, lsl #2]
+ -      -      -      -      -      -      -      -      -      -      -      -      -      -      -     1.00    -      -     fadd	z0.s, z0.s, z1.s
+ -      -      -      -      -      -      -      -      -     1.00    -      -      -      -      -      -      -     1.00   st1w	{ z0.s }, p0, [x13, x9, lsl #2]
+ -      -      -      -      -      -      -      -      -      -      -     1.00    -      -      -      -      -      -     add	x9, x9, x10
+ -      -      -      -      -      -     1.00    -      -      -      -      -     1.00    -      -      -      -      -     cmp	x9, x8
+1.00    -      -      -      -      -      -      -      -      -      -      -      -      -      -      -      -      -     b.lt	#0
+ -      -      -      -      -     1.00    -      -      -      -      -      -      -     1.00    -      -      -      -     subs	x15, x14, x10
+ -      -      -      -      -      -      -      -      -      -      -     0.01   0.99    -      -      -      -      -     csel	x14, x14, x10, lo
+ -      -      -      -      -      -      -      -      -      -     2.00    -      -      -      -      -      -      -     whilelo	p0.s, wzr, w14
+ -      -      -      -      -      -      -      -      -      -      -      -      -      -      -      -      -      -     mov	x14, x15
+ -      -      -      -      -      -      -      -      -     1.00    -      -      -      -      -      -      -      -     ld1w	{ z0.s }, p0/z, [x11, x9, lsl #2]
+ -      -      -      -      -      -      -      -     1.00    -      -      -      -      -      -      -      -      -     ld1w	{ z1.s }, p0/z, [x12, x9, lsl #2]
+ -      -      -      -      -      -      -      -      -      -      -      -      -      -     1.00    -      -      -     fadd	z0.s, z0.s, z1.s
+ -      -      -      -      -      -      -      -     1.00    -      -      -      -      -      -      -     1.00    -     st1w	{ z0.s }, p0, [x13, x9, lsl #2]
+ -      -      -      -      -      -      -      -      -      -      -     0.99   0.01    -      -      -      -      -     add	x9, x9, x10
+ -      -      -      -     0.99    -     0.01    -      -      -      -     0.01    -     0.99    -      -      -      -     cmp	x9, x8
+ -     1.00    -      -      -      -      -      -      -      -      -      -      -      -      -      -      -      -     b.lt	#0
+ -      -      -      -     0.01    -     0.99    -      -      -      -     0.99    -     0.01    -      -      -      -     subs	x15, x14, x10
+ -      -      -      -      -      -      -      -      -      -      -      -     1.00    -      -      -      -      -     csel	x14, x14, x10, lo
+ -      -      -      -      -      -      -      -      -      -     2.00    -      -      -      -      -      -      -     whilelo	p0.s, wzr, w14
+ -      -      -      -      -      -      -      -      -      -      -      -      -      -      -      -      -      -     mov	x14, x15
+ -      -      -      -      -      -      -      -      -     1.00    -      -      -      -      -      -      -      -     ld1w	{ z0.s }, p0/z, [x11, x9, lsl #2]
+ -      -      -      -      -      -      -      -     1.00    -      -      -      -      -      -      -      -      -     ld1w	{ z1.s }, p0/z, [x12, x9, lsl #2]
+ -      -      -      -      -      -      -      -      -      -      -      -      -      -      -     1.00    -      -     fadd	z0.s, z0.s, z1.s
+ -      -      -      -      -      -      -      -      -     1.00    -      -      -      -      -      -      -     1.00   st1w	{ z0.s }, p0, [x13, x9, lsl #2]
+ -      -      -      -      -      -      -      -      -      -      -      -      -     1.00    -      -      -      -     add	x9, x9, x10
+ -      -      -      -     0.99   0.01    -      -      -      -      -     0.01   0.99    -      -      -      -      -     cmp	x9, x8
+1.00    -      -      -      -      -      -      -      -      -      -      -      -      -      -      -      -      -     b.lt	#0
+ -      -      -      -     0.01   0.99    -      -      -      -      -     0.99   0.01    -      -      -      -      -     subs	x15, x14, x10
+ -      -      -      -      -      -      -      -      -      -      -      -      -     1.00    -      -      -      -     csel	x14, x14, x10, lo
+ -      -      -      -      -      -      -      -      -      -     2.00    -      -      -      -      -      -      -     whilelo	p0.s, wzr, w14
+ -      -      -      -      -      -      -      -      -      -      -      -      -      -      -      -      -      -     mov	x14, x15
+ -      -      -      -      -      -      -      -     1.00    -      -      -      -      -      -      -      -      -     ld1w	{ z0.s }, p0/z, [x11, x9, lsl #2]
+ -      -      -      -      -      -      -      -      -     1.00    -      -      -      -      -      -      -      -     ld1w	{ z1.s }, p0/z, [x12, x9, lsl #2]
+ -      -      -      -      -      -      -      -      -      -      -      -      -      -     1.00    -      -      -     fadd	z0.s, z0.s, z1.s
+ -      -      -      -      -      -      -      -     1.00    -      -      -      -      -      -      -     1.00    -     st1w	{ z0.s }, p0, [x13, x9, lsl #2]
+ -      -      -      -      -      -      -      -      -      -      -     0.99   0.01    -      -      -      -      -     add	x9, x9, x10
+ -      -      -      -      -     0.01   0.99    -      -      -      -      -     0.99   0.01    -      -      -      -     cmp	x9, x8
+ -     1.00    -      -      -      -      -      -      -      -      -      -      -      -      -      -      -      -     b.lt	#0
+ -      -      -      -      -     0.99   0.01    -      -      -      -     0.01    -     0.99    -      -      -      -     subs	x15, x14, x10
+ -      -      -      -      -      -      -      -      -      -      -      -     1.00    -      -      -      -      -     csel	x14, x14, x10, lo
+ -      -      -      -      -      -      -      -      -      -     2.00    -      -      -      -      -      -      -     whilelo	p0.s, wzr, w14
+ -      -      -      -      -      -      -      -      -      -      -      -      -      -      -      -      -      -     mov	x14, x15
+ -      -      -      -      -      -      -      -      -     1.00    -      -      -      -      -      -      -      -     ld1w	{ z0.s }, p0/z, [x11, x9, lsl #2]
+ -      -      -      -      -      -      -      -     1.00    -      -      -      -      -      -      -      -      -     ld1w	{ z1.s }, p0/z, [x12, x9, lsl #2]
+ -      -      -      -      -      -      -      -      -      -      -      -      -      -      -     1.00    -      -     fadd	z0.s, z0.s, z1.s
+ -      -      -      -      -      -      -      -      -     1.00    -      -      -      -      -      -      -     1.00   st1w	{ z0.s }, p0, [x13, x9, lsl #2]
+ -      -      -      -      -      -      -      -      -      -      -     1.00    -      -      -      -      -      -     add	x9, x9, x10
+ -      -      -      -     0.99    -     0.01    -      -      -      -      -     0.01   0.99    -      -      -      -     cmp	x9, x8
+1.00    -      -      -      -      -      -      -      -      -      -      -      -      -      -      -      -      -     b.lt	#0
+ -      -      -      -     0.01    -     0.99    -      -      -      -     0.99    -     0.01    -      -      -      -     subs	x15, x14, x10
+ -      -      -      -      -      -      -      -      -      -      -      -     0.99   0.01    -      -      -      -     csel	x14, x14, x10, lo
+ -      -      -      -      -      -      -      -      -      -     2.00    -      -      -      -      -      -      -     whilelo	p0.s, wzr, w14
+ -      -      -      -      -      -      -      -      -      -      -      -      -      -      -      -      -      -     mov	x14, x15
+ -      -      -      -      -      -      -      -     1.00    -      -      -      -      -      -      -      -      -     ld1w	{ z0.s }, p0/z, [x11, x9, lsl #2]
+ -      -      -      -      -      -      -      -      -     1.00    -      -      -      -      -      -      -      -     ld1w	{ z1.s }, p0/z, [x12, x9, lsl #2]
+ -      -      -      -      -      -      -      -      -      -      -      -      -      -     1.00    -      -      -     fadd	z0.s, z0.s, z1.s
+ -      -      -      -      -      -      -      -     1.00    -      -      -      -      -      -      -     1.00    -     st1w	{ z0.s }, p0, [x13, x9, lsl #2]
+ -      -      -      -      -      -      -      -      -      -      -     0.01    -     0.99    -      -      -      -     add	x9, x9, x10
+ -      -      -      -     0.99   0.01    -      -      -      -      -      -     1.00    -      -      -      -      -     cmp	x9, x8
+ -     1.00    -      -      -      -      -      -      -      -      -      -      -      -      -      -      -      -     b.lt	#0
+ -      -      -      -     0.01   0.99    -      -      -      -      -     0.99    -     0.01    -      -      -      -     subs	x15, x14, x10
+ -      -      -      -      -      -      -      -      -      -      -     0.01    -     0.99    -      -      -      -     csel	x14, x14, x10, lo
+ -      -      -      -      -      -      -      -      -      -     2.00    -      -      -      -      -      -      -     whilelo	p0.s, wzr, w14
+ -      -      -      -      -      -      -      -      -      -      -      -      -      -      -      -      -      -     mov	x14, x15
+ -      -      -      -      -      -      -      -     1.00    -      -      -      -      -      -      -      -      -     ld1w	{ z0.s }, p0/z, [x11, x9, lsl #2]
+ -      -      -      -      -      -      -      -      -     1.00    -      -      -      -      -      -      -      -     ld1w	{ z1.s }, p0/z, [x12, x9, lsl #2]
+ -      -      -      -      -      -      -      -      -      -      -      -      -      -      -     1.00    -      -     fadd	z0.s, z0.s, z1.s
+ -      -      -      -      -      -      -      -      -     1.00    -      -      -      -      -      -      -     1.00   st1w	{ z0.s }, p0, [x13, x9, lsl #2]
+ -      -      -      -      -      -      -      -      -      -      -     0.99   0.01    -      -      -      -      -     add	x9, x9, x10
+ -      -      -      -      -     0.01   0.99    -      -      -      -     0.01   0.99    -      -      -      -      -     cmp	x9, x8
+1.00    -      -      -      -      -      -      -      -      -      -      -      -      -      -      -      -      -     b.lt	#0
+ -      -      -      -      -     0.99   0.01    -      -      -      -      -      -     1.00    -      -      -      -     subs	x15, x14, x10
+ -      -      -      -      -      -      -      -      -      -      -      -     1.00    -      -      -      -      -     csel	x14, x14, x10, lo
+ -      -      -      -      -      -      -      -      -      -     2.00    -      -      -      -      -      -      -     whilelo	p0.s, wzr, w14
+ -      -      -      -      -      -      -      -      -      -      -      -      -      -      -      -      -      -     mov	x14, x15
+ -      -      -      -      -      -      -      -      -     1.00    -      -      -      -      -      -      -      -     ld1w	{ z0.s }, p0/z, [x11, x9, lsl #2]
+ -      -      -      -      -      -      -      -     1.00    -      -      -      -      -      -      -      -      -     ld1w	{ z1.s }, p0/z, [x12, x9, lsl #2]
+ -      -      -      -      -      -      -      -      -      -      -      -      -      -     1.00    -      -      -     fadd	z0.s, z0.s, z1.s
+ -      -      -      -      -      -      -      -     1.00    -      -      -      -      -      -      -     1.00    -     st1w	{ z0.s }, p0, [x13, x9, lsl #2]
+ -      -      -      -      -      -      -      -      -      -      -     0.99    -     0.01    -      -      -      -     add	x9, x9, x10
+ -      -      -      -     0.99    -     0.01    -      -      -      -     0.01    -     0.99    -      -      -      -     cmp	x9, x8
+ -     1.00    -      -      -      -      -      -      -      -      -      -      -      -      -      -      -      -     b.lt	#0
+ -      -      -      -     0.01    -     0.99    -      -      -      -     0.99   0.01    -      -      -      -      -     subs	x15, x14, x10
+ -      -      -      -      -      -      -      -      -      -      -      -     0.99   0.01    -      -      -      -     csel	x14, x14, x10, lo
+ -      -      -      -      -      -      -      -      -      -     2.00    -      -      -      -      -      -      -     whilelo	p0.s, wzr, w14
+ -      -      -      -      -      -      -      -      -      -      -      -      -      -      -      -      -      -     mov	x14, x15
+ -      -      -      -      -      -      -      -     1.00    -      -      -      -      -      -      -      -      -     ld1w	{ z0.s }, p0/z, [x11, x9, lsl #2]
+ -      -      -      -      -      -      -      -      -     1.00    -      -      -      -      -      -      -      -     ld1w	{ z1.s }, p0/z, [x12, x9, lsl #2]
+ -      -      -      -      -      -      -      -      -      -      -      -      -      -      -     1.00    -      -     fadd	z0.s, z0.s, z1.s
+ -      -      -      -      -      -      -      -      -     1.00    -      -      -      -      -      -      -     1.00   st1w	{ z0.s }, p0, [x13, x9, lsl #2]
+ -      -      -      -      -      -      -      -      -      -      -      -     0.01   0.99    -      -      -      -     add	x9, x9, x10
+ -      -      -      -     0.99   0.01    -      -      -      -      -     0.01   0.99    -      -      -      -      -     cmp	x9, x8
+1.00    -      -      -      -      -      -      -      -      -      -      -      -      -      -      -      -      -     b.lt	#0
+ -      -      -      -     0.01   0.99    -      -      -      -      -     0.99    -     0.01    -      -      -      -     subs	x15, x14, x10
+ -      -      -      -      -      -      -      -      -      -      -      -     0.01   0.99    -      -      -      -     csel	x14, x14, x10, lo
+ -      -      -      -      -      -      -      -      -      -     2.00    -      -      -      -      -      -      -     whilelo	p0.s, wzr, w14
+ -      -      -      -      -      -      -      -      -      -      -      -      -      -      -      -      -      -     mov	x14, x15
+ -      -      -      -      -      -      -      -      -     1.00    -      -      -      -      -      -      -      -     ld1w	{ z0.s }, p0/z, [x11, x9, lsl #2]
+ -      -      -      -      -      -      -      -     1.00    -      -      -      -      -      -      -      -      -     ld1w	{ z1.s }, p0/z, [x12, x9, lsl #2]
+ -      -      -      -      -      -      -      -      -      -      -      -      -      -     1.00    -      -      -     fadd	z0.s, z0.s, z1.s
+ -      -      -      -      -      -      -      -     1.00    -      -      -      -      -      -      -     1.00    -     st1w	{ z0.s }, p0, [x13, x9, lsl #2]
+ -      -      -      -      -      -      -      -      -      -      -     0.99    -     0.01    -      -      -      -     add	x9, x9, x10
+ -      -      -      -      -     0.01   0.99    -      -      -      -      -     1.00    -      -      -      -      -     cmp	x9, x8
+ -     1.00    -      -      -      -      -      -      -      -      -      -      -      -      -      -      -      -     b.lt	#0
+ -      -      -      -      -     0.99   0.01    -      -      -      -     0.01    -     0.99    -      -      -      -     subs	x15, x14, x10
+ -      -      -      -      -      -      -      -      -      -      -      -     0.99   0.01    -      -      -      -     csel	x14, x14, x10, lo
+ -      -      -      -      -      -      -      -      -      -     2.00    -      -      -      -      -      -      -     whilelo	p0.s, wzr, w14
+ -      -      -      -      -      -      -      -      -      -      -      -      -      -      -      -      -      -     mov	x14, x15
+ -      -      -      -      -      -      -      -      -     1.00    -      -      -      -      -      -      -      -     ld1w	{ z0.s }, p0/z, [x11, x9, lsl #2]
+ -      -      -      -      -      -      -      -     1.00    -      -      -      -      -      -      -      -      -     ld1w	{ z1.s }, p0/z, [x12, x9, lsl #2]
+ -      -      -      -      -      -      -      -      -      -      -      -      -      -      -     1.00    -      -     fadd	z0.s, z0.s, z1.s
+ -      -      -      -      -      -      -      -      -     1.00    -      -      -      -      -      -      -     1.00   st1w	{ z0.s }, p0, [x13, x9, lsl #2]
+ -      -      -      -      -      -      -      -      -      -      -     1.00    -      -      -      -      -      -     add	x9, x9, x10
+ -      -      -      -     0.99    -     0.01    -      -      -      -      -      -     1.00    -      -      -      -     cmp	x9, x8
+1.00    -      -      -      -      -      -      -      -      -      -      -      -      -      -      -      -      -     b.lt	#0
+ -      -      -      -     0.01    -     0.99    -      -      -      -     0.99   0.01    -      -      -      -      -     subs	x15, x14, x10
+ -      -      -      -      -      -      -      -      -      -      -      -     1.00    -      -      -      -      -     csel	x14, x14, x10, lo
+ -      -      -      -      -      -      -      -      -      -     2.00    -      -      -      -      -      -      -     whilelo	p0.s, wzr, w14
+ -      -      -      -      -      -      -      -      -      -      -      -      -      -      -      -      -      -     mov	x14, x15
+ -      -      -      -      -      -      -      -     1.00    -      -      -      -      -      -      -      -      -     ld1w	{ z0.s }, p0/z, [x11, x9, lsl #2]
+ -      -      -      -      -      -      -      -      -     1.00    -      -      -      -      -      -      -      -     ld1w	{ z1.s }, p0/z, [x12, x9, lsl #2]
+ -      -      -      -      -      -      -      -      -      -      -      -      -      -     1.00    -      -      -     fadd	z0.s, z0.s, z1.s
+ -      -      -      -      -      -      -      -     1.00    -      -      -      -      -      -      -     1.00    -     st1w	{ z0.s }, p0, [x13, x9, lsl #2]
+ -      -      -      -      -      -      -      -      -      -      -     0.01    -     0.99    -      -      -      -     add	x9, x9, x10
+ -      -      -      -     0.99   0.01    -      -      -      -      -      -     0.99   0.01    -      -      -      -     cmp	x9, x8
+ -     1.00    -      -      -      -      -      -      -      -      -      -      -      -      -      -      -      -     b.lt	#0
+ -      -      -      -     0.01   0.99    -      -      -      -      -     0.99   0.01    -      -      -      -      -     subs	x15, x14, x10
+ -      -      -      -      -      -      -      -      -      -      -     0.01    -     0.99    -      -      -      -     csel	x14, x14, x10, lo
+ -      -      -      -      -      -      -      -      -      -     2.00    -      -      -      -      -      -      -     whilelo	p0.s, wzr, w14
+ -      -      -      -      -      -      -      -      -      -      -      -      -      -      -      -      -      -     mov	x14, x15
+ -      -      -      -      -      -      -      -      -     1.00    -      -      -      -      -      -      -      -     ld1w	{ z0.s }, p0/z, [x11, x9, lsl #2]
+ -      -      -      -      -      -      -      -     1.00    -      -      -      -      -      -      -      -      -     ld1w	{ z1.s }, p0/z, [x12, x9, lsl #2]
+ -      -      -      -      -      -      -      -      -      -      -      -      -      -      -     1.00    -      -     fadd	z0.s, z0.s, z1.s
+ -      -      -      -      -      -      -      -      -     1.00    -      -      -      -      -      -      -     1.00   st1w	{ z0.s }, p0, [x13, x9, lsl #2]
+ -      -      -      -      -      -      -      -      -      -      -     0.99    -     0.01    -      -      -      -     add	x9, x9, x10
+ -      -      -      -      -     0.01   0.99    -      -      -      -     0.01   0.99    -      -      -      -      -     cmp	x9, x8
+1.00    -      -      -      -      -      -      -      -      -      -      -      -      -      -      -      -      -     b.lt	#0
+ -      -      -      -      -     0.99   0.01    -      -      -      -      -     0.01   0.99    -      -      -      -     subs	x15, x14, x10
+ -      -      -      -      -      -      -      -      -      -      -      -     0.99   0.01    -      -      -      -     csel	x14, x14, x10, lo
+ -      -      -      -      -      -      -      -      -      -     2.00    -      -      -      -      -      -      -     whilelo	p0.s, wzr, w14
+ -      -      -      -      -      -      -      -      -      -      -      -      -      -      -      -      -      -     mov	x14, x15
+ -      -      -      -      -      -      -      -     1.00    -      -      -      -      -      -      -      -      -     ld1w	{ z0.s }, p0/z, [x11, x9, lsl #2]
+ -      -      -      -      -      -      -      -      -     1.00    -      -      -      -      -      -      -      -     ld1w	{ z1.s }, p0/z, [x12, x9, lsl #2]
+ -      -      -      -      -      -      -      -      -      -      -      -      -      -     1.00    -      -      -     fadd	z0.s, z0.s, z1.s
+ -      -      -      -      -      -      -      -     1.00    -      -      -      -      -      -      -     1.00    -     st1w	{ z0.s }, p0, [x13, x9, lsl #2]
+ -      -      -      -      -      -      -      -      -      -      -     0.99   0.01    -      -      -      -      -     add	x9, x9, x10
+ -      -      -      -     0.99    -     0.01    -      -      -      -     0.01    -     0.99    -      -      -      -     cmp	x9, x8
+ -     1.00    -      -      -      -      -      -      -      -      -      -      -      -      -      -      -      -     b.lt	#0
+ -      -      -      -     0.01    -     0.99    -      -      -      -     0.99    -     0.01    -      -      -      -     subs	x15, x14, x10
+ -      -      -      -      -      -      -      -      -      -      -      -     1.00    -      -      -      -      -     csel	x14, x14, x10, lo
+ -      -      -      -      -      -      -      -      -      -     2.00    -      -      -      -      -      -      -     whilelo	p0.s, wzr, w14
+ -      -      -      -      -      -      -      -      -      -      -      -      -      -      -      -      -      -     mov	x14, x15
+ -      -      -      -      -      -      -      -     1.00    -      -      -      -      -      -      -      -      -     ld1w	{ z0.s }, p0/z, [x11, x9, lsl #2]
+ -      -      -      -      -      -      -      -      -     1.00    -      -      -      -      -      -      -      -     ld1w	{ z1.s }, p0/z, [x12, x9, lsl #2]
+ -      -      -      -      -      -      -      -      -      -      -      -      -      -      -     1.00    -      -     fadd	z0.s, z0.s, z1.s
+ -      -      -      -      -      -      -      -      -     1.00    -      -      -      -      -      -      -     1.00   st1w	{ z0.s }, p0, [x13, x9, lsl #2]
+ -      -      -      -      -      -      -      -      -      -      -      -      -     1.00    -      -      -      -     add	x9, x9, x10
+ -      -      -      -     0.99   0.01    -      -      -      -      -     0.01   0.99    -      -      -      -      -     cmp	x9, x8
+1.00    -      -      -      -      -      -      -      -      -      -      -      -      -      -      -      -      -     b.lt	#0
+ -      -      -      -     0.01   0.99    -      -      -      -      -     0.99   0.01    -      -      -      -      -     subs	x15, x14, x10
+ -      -      -      -      -      -      -      -      -      -      -      -      -     1.00    -      -      -      -     csel	x14, x14, x10, lo
+ -      -      -      -      -      -      -      -      -      -     2.00    -      -      -      -      -      -      -     whilelo	p0.s, wzr, w14
+ -      -      -      -      -      -      -      -      -      -      -      -      -      -      -      -      -      -     mov	x14, x15
+ -      -      -      -      -      -      -      -      -     1.00    -      -      -      -      -      -      -      -     ld1w	{ z0.s }, p0/z, [x11, x9, lsl #2]
+ -      -      -      -      -      -      -      -     1.00    -      -      -      -      -      -      -      -      -     ld1w	{ z1.s }, p0/z, [x12, x9, lsl #2]
+ -      -      -      -      -      -      -      -      -      -      -      -      -      -     1.00    -      -      -     fadd	z0.s, z0.s, z1.s
+ -      -      -      -      -      -      -      -     1.00    -      -      -      -      -      -      -     1.00    -     st1w	{ z0.s }, p0, [x13, x9, lsl #2]
+ -      -      -      -      -      -      -      -      -      -      -     0.99   0.01    -      -      -      -      -     add	x9, x9, x10
+ -      -      -      -      -     0.01   0.99    -      -      -      -      -     0.99   0.01    -      -      -      -     cmp	x9, x8
+ -     1.00    -      -      -      -      -      -      -      -      -      -      -      -      -      -      -      -     b.lt	#0
+ -      -      -      -      -     0.99   0.01    -      -      -      -     0.01    -     0.99    -      -      -      -     subs	x15, x14, x10
+ -      -      -      -      -      -      -      -      -      -      -      -     1.00    -      -      -      -      -     csel	x14, x14, x10, lo
+ -      -      -      -      -      -      -      -      -      -     2.00    -      -      -      -      -      -      -     whilelo	p0.s, wzr, w14
+ -      -      -      -      -      -      -      -      -      -      -      -      -      -      -      -      -      -     mov	x14, x15
+ -      -      -      -      -      -      -      -     1.00    -      -      -      -      -      -      -      -      -     ld1w	{ z0.s }, p0/z, [x11, x9, lsl #2]
+ -      -      -      -      -      -      -      -      -     1.00    -      -      -      -      -      -      -      -     ld1w	{ z1.s }, p0/z, [x12, x9, lsl #2]
+ -      -      -      -      -      -      -      -      -      -      -      -      -      -      -     1.00    -      -     fadd	z0.s, z0.s, z1.s
+ -      -      -      -      -      -      -      -      -     1.00    -      -      -      -      -      -      -     1.00   st1w	{ z0.s }, p0, [x13, x9, lsl #2]
+ -      -      -      -      -      -      -      -      -      -      -     1.00    -      -      -      -      -      -     add	x9, x9, x10
+ -      -      -      -     0.99    -     0.01    -      -      -      -      -     0.01   0.99    -      -      -      -     cmp	x9, x8
+1.00    -      -      -      -      -      -      -      -      -      -      -      -      -      -      -      -      -     b.lt	#0
+ -      -      -      -     0.01    -     0.99    -      -      -      -     0.99    -     0.01    -      -      -      -     subs	x15, x14, x10
+ -      -      -      -      -      -      -      -      -      -      -      -     0.99   0.01    -      -      -      -     csel	x14, x14, x10, lo
+ -      -      -      -      -      -      -      -      -      -     2.00    -      -      -      -      -      -      -     whilelo	p0.s, wzr, w14
+ -      -      -      -      -      -      -      -      -      -      -      -      -      -      -      -      -      -     mov	x14, x15
+ -      -      -      -      -      -      -      -      -     1.00    -      -      -      -      -      -      -      -     ld1w	{ z0.s }, p0/z, [x11, x9, lsl #2]
+ -      -      -      -      -      -      -      -     1.00    -      -      -      -      -      -      -      -      -     ld1w	{ z1.s }, p0/z, [x12, x9, lsl #2]
+ -      -      -      -      -      -      -      -      -      -      -      -      -      -     1.00    -      -      -     fadd	z0.s, z0.s, z1.s
+ -      -      -      -      -      -      -      -     1.00    -      -      -      -      -      -      -     1.00    -     st1w	{ z0.s }, p0, [x13, x9, lsl #2]
+ -      -      -      -      -      -      -      -      -      -      -     0.01    -     0.99    -      -      -      -     add	x9, x9, x10
+ -      -      -      -     0.99   0.01    -      -      -      -      -      -     1.00    -      -      -      -      -     cmp	x9, x8
+ -     1.00    -      -      -      -      -      -      -      -      -      -      -      -      -      -      -      -     b.lt	#0
+ -      -      -      -     0.01   0.99    -      -      -      -      -     0.99    -     0.01    -      -      -      -     subs	x15, x14, x10
+ -      -      -      -      -      -      -      -      -      -      -     0.01    -     0.99    -      -      -      -     csel	x14, x14, x10, lo
+ -      -      -      -      -      -      -      -      -      -     2.00    -      -      -      -      -      -      -     whilelo	p0.s, wzr, w14
+ -      -      -      -      -      -      -      -      -      -      -      -      -      -      -      -      -      -     mov	x14, x15
+ -      -      -      -      -      -      -      -      -     1.00    -      -      -      -      -      -      -      -     ld1w	{ z0.s }, p0/z, [x11, x9, lsl #2]
+ -      -      -      -      -      -      -      -     1.00    -      -      -      -      -      -      -      -      -     ld1w	{ z1.s }, p0/z, [x12, x9, lsl #2]
+ -      -      -      -      -      -      -      -      -      -      -      -      -      -      -     1.00    -      -     fadd	z0.s, z0.s, z1.s
+ -      -      -      -      -      -      -      -      -     1.00    -      -      -      -      -      -      -     1.00   st1w	{ z0.s }, p0, [x13, x9, lsl #2]
+ -      -      -      -      -      -      -      -      -      -      -     0.99   0.01    -      -      -      -      -     add	x9, x9, x10
+ -      -      -      -      -     0.01   0.99    -      -      -      -     0.01   0.99    -      -      -      -      -     cmp	x9, x8
+1.00    -      -      -      -      -      -      -      -      -      -      -      -      -      -      -      -      -     b.lt	#0
+ -      -      -      -      -     0.99   0.01    -      -      -      -      -      -     1.00    -      -      -      -     subs	x15, x14, x10
+ -      -      -      -      -      -      -      -      -      -      -      -     1.00    -      -      -      -      -     csel	x14, x14, x10, lo
+ -      -      -      -      -      -      -      -      -      -     2.00    -      -      -      -      -      -      -     whilelo	p0.s, wzr, w14
+ -      -      -      -      -      -      -      -      -      -      -      -      -      -      -      -      -      -     mov	x14, x15
+ -      -      -      -      -      -      -      -     1.00    -      -      -      -      -      -      -      -      -     ld1w	{ z0.s }, p0/z, [x11, x9, lsl #2]
+ -      -      -      -      -      -      -      -      -     1.00    -      -      -      -      -      -      -      -     ld1w	{ z1.s }, p0/z, [x12, x9, lsl #2]
+ -      -      -      -      -      -      -      -      -      -      -      -      -      -     1.00    -      -      -     fadd	z0.s, z0.s, z1.s
+ -      -      -      -      -      -      -      -     1.00    -      -      -      -      -      -      -     1.00    -     st1w	{ z0.s }, p0, [x13, x9, lsl #2]
+ -      -      -      -      -      -      -      -      -      -      -     0.99    -     0.01    -      -      -      -     add	x9, x9, x10
+ -      -      -      -     0.99    -     0.01    -      -      -      -     0.01    -     0.99    -      -      -      -     cmp	x9, x8
+ -     1.00    -      -      -      -      -      -      -      -      -      -      -      -      -      -      -      -     b.lt	#0
+ -      -      -      -     0.01    -     0.99    -      -      -      -     0.99   0.01    -      -      -      -      -     subs	x15, x14, x10
+ -      -      -      -      -      -      -      -      -      -      -      -     0.99   0.01    -      -      -      -     csel	x14, x14, x10, lo
+ -      -      -      -      -      -      -      -      -      -     2.00    -      -      -      -      -      -      -     whilelo	p0.s, wzr, w14
+ -      -      -      -      -      -      -      -      -      -      -      -      -      -      -      -      -      -     mov	x14, x15
+ -      -      -      -      -      -      -      -      -     1.00    -      -      -      -      -      -      -      -     ld1w	{ z0.s }, p0/z, [x11, x9, lsl #2]
+ -      -      -      -      -      -      -      -     1.00    -      -      -      -      -      -      -      -      -     ld1w	{ z1.s }, p0/z, [x12, x9, lsl #2]
+ -      -      -      -      -      -      -      -      -      -      -      -      -      -      -     1.00    -      -     fadd	z0.s, z0.s, z1.s
+ -      -      -      -      -      -      -      -      -     1.00    -      -      -      -      -      -      -     1.00   st1w	{ z0.s }, p0, [x13, x9, lsl #2]
+ -      -      -      -      -      -      -      -      -      -      -      -     0.01   0.99    -      -      -      -     add	x9, x9, x10
+ -      -      -      -     0.99   0.01    -      -      -      -      -     0.01   0.99    -      -      -      -      -     cmp	x9, x8
+1.00    -      -      -      -      -      -      -      -      -      -      -      -      -      -      -      -      -     b.lt	#0
+ -      -      -      -     0.01   0.99    -      -      -      -      -     0.99    -     0.01    -      -      -      -     subs	x15, x14, x10
+ -      -      -      -      -      -      -      -      -      -      -      -     0.01   0.99    -      -      -      -     csel	x14, x14, x10, lo
+ -      -      -      -      -      -      -      -      -      -     2.00    -      -      -      -      -      -      -     whilelo	p0.s, wzr, w14
+ -      -      -      -      -      -      -      -      -      -      -      -      -      -      -      -      -      -     mov	x14, x15
+ -      -      -      -      -      -      -      -     1.00    -      -      -      -      -      -      -      -      -     ld1w	{ z0.s }, p0/z, [x11, x9, lsl #2]
+ -      -      -      -      -      -      -      -      -     1.00    -      -      -      -      -      -      -      -     ld1w	{ z1.s }, p0/z, [x12, x9, lsl #2]
+ -      -      -      -      -      -      -      -      -      -      -      -      -      -     1.00    -      -      -     fadd	z0.s, z0.s, z1.s
+ -      -      -      -      -      -      -      -     1.00    -      -      -      -      -      -      -     1.00    -     st1w	{ z0.s }, p0, [x13, x9, lsl #2]
+ -      -      -      -      -      -      -      -      -      -      -     0.99    -     0.01    -      -      -      -     add	x9, x9, x10
+ -      -      -      -      -     0.01   0.99    -      -      -      -      -     1.00    -      -      -      -      -     cmp	x9, x8
+ -     1.00    -      -      -      -      -      -      -      -      -      -      -      -      -      -      -      -     b.lt	#0
+ -      -      -      -      -     0.99   0.01    -      -      -      -     0.01    -     0.99    -      -      -      -     subs	x15, x14, x10
+ -      -      -      -      -      -      -      -      -      -      -      -     0.99   0.01    -      -      -      -     csel	x14, x14, x10, lo
+ -      -      -      -      -      -      -      -      -      -     2.00    -      -      -      -      -      -      -     whilelo	p0.s, wzr, w14
+ -      -      -      -      -      -      -      -      -      -      -      -      -      -      -      -      -      -     mov	x14, x15
+ -      -      -      -      -      -      -      -     1.00    -      -      -      -      -      -      -      -      -     ld1w	{ z0.s }, p0/z, [x11, x9, lsl #2]
+ -      -      -      -      -      -      -      -      -     1.00    -      -      -      -      -      -      -      -     ld1w	{ z1.s }, p0/z, [x12, x9, lsl #2]
+ -      -      -      -      -      -      -      -      -      -      -      -      -      -      -     1.00    -      -     fadd	z0.s, z0.s, z1.s
+ -      -      -      -      -      -      -      -      -     1.00    -      -      -      -      -      -      -     1.00   st1w	{ z0.s }, p0, [x13, x9, lsl #2]
+ -      -      -      -      -      -      -      -      -      -      -     1.00    -      -      -      -      -      -     add	x9, x9, x10
+ -      -      -      -     0.99    -     0.01    -      -      -      -      -      -     1.00    -      -      -      -     cmp	x9, x8
+1.00    -      -      -      -      -      -      -      -      -      -      -      -      -      -      -      -      -     b.lt	#0
+ -      -      -      -     0.01    -     0.99    -      -      -      -     0.99   0.01    -      -      -      -      -     subs	x15, x14, x10
+ -      -      -      -      -      -      -      -      -      -      -      -     1.00    -      -      -      -      -     csel	x14, x14, x10, lo
+ -      -      -      -      -      -      -      -      -      -     2.00    -      -      -      -      -      -      -     whilelo	p0.s, wzr, w14
+ -      -      -      -      -      -      -      -      -      -      -      -      -      -      -      -      -      -     mov	x14, x15
+ -      -      -      -      -      -      -      -      -     1.00    -      -      -      -      -      -      -      -     ld1w	{ z0.s }, p0/z, [x11, x9, lsl #2]
+ -      -      -      -      -      -      -      -     1.00    -      -      -      -      -      -      -      -      -     ld1w	{ z1.s }, p0/z, [x12, x9, lsl #2]
+ -      -      -      -      -      -      -      -      -      -      -      -      -      -     1.00    -      -      -     fadd	z0.s, z0.s, z1.s
+ -      -      -      -      -      -      -      -     1.00    -      -      -      -      -      -      -     1.00    -     st1w	{ z0.s }, p0, [x13, x9, lsl #2]
+ -      -      -      -      -      -      -      -      -      -      -     0.01    -     0.99    -      -      -      -     add	x9, x9, x10
+ -      -      -      -     0.99   0.01    -      -      -      -      -      -     0.99   0.01    -      -      -      -     cmp	x9, x8
+0.99   0.01    -      -      -      -      -      -      -      -      -      -      -      -      -      -      -      -     b.lt	#0
+ -      -      -      -     0.01   0.99    -      -      -      -      -     0.99   0.01    -      -      -      -      -     subs	x15, x14, x10
+ -      -      -      -      -      -      -      -      -      -      -     0.01    -     0.99    -      -      -      -     csel	x14, x14, x10, lo
+ -      -      -      -      -      -      -      -      -      -     2.00    -      -      -      -      -      -      -     whilelo	p0.s, wzr, w14
+ -      -      -      -      -      -      -      -      -      -      -      -      -      -      -      -      -      -     mov	x14, x15
+ -      -      -      -      -      -      -      -     1.00    -      -      -      -      -      -      -      -      -     ld1w	{ z0.s }, p0/z, [x11, x9, lsl #2]
+ -      -      -      -      -      -      -      -      -     1.00    -      -      -      -      -      -      -      -     ld1w	{ z1.s }, p0/z, [x12, x9, lsl #2]
+ -      -      -      -      -      -      -      -      -      -      -      -      -      -      -     1.00    -      -     fadd	z0.s, z0.s, z1.s
+ -      -      -      -      -      -      -      -      -     1.00    -      -      -      -      -      -      -     1.00   st1w	{ z0.s }, p0, [x13, x9, lsl #2]
+ -      -      -      -      -      -      -      -      -      -      -     0.99    -     0.01    -      -      -      -     add	x9, x9, x10
+ -      -      -      -      -     0.01   0.99    -      -      -      -     0.01   0.99    -      -      -      -      -     cmp	x9, x8
+0.01   0.99    -      -      -      -      -      -      -      -      -      -      -      -      -      -      -      -     b.lt	#0
+ -      -      -      -      -     0.99   0.01    -      -      -      -      -     0.01   0.99    -      -      -      -     subs	x15, x14, x10
+ -      -      -      -      -      -      -      -      -      -      -      -     0.99   0.01    -      -      -      -     csel	x14, x14, x10, lo
+ -      -      -      -      -      -      -      -      -      -     2.00    -      -      -      -      -      -      -     whilelo	p0.s, wzr, w14
+ -      -      -      -      -      -      -      -      -      -      -      -      -      -      -      -      -      -     mov	x14, x15
+ -      -      -      -      -      -      -      -      -     1.00    -      -      -      -      -      -      -      -     ld1w	{ z0.s }, p0/z, [x11, x9, lsl #2]
+ -      -      -      -      -      -      -      -     1.00    -      -      -      -      -      -      -      -      -     ld1w	{ z1.s }, p0/z, [x12, x9, lsl #2]
+ -      -      -      -      -      -      -      -      -      -      -      -      -      -     1.00    -      -      -     fadd	z0.s, z0.s, z1.s
+ -      -      -      -      -      -      -      -     1.00    -      -      -      -      -      -      -     1.00    -     st1w	{ z0.s }, p0, [x13, x9, lsl #2]
+ -      -      -      -      -      -      -      -      -      -      -     0.99   0.01    -      -      -      -      -     add	x9, x9, x10
+ -      -      -      -     1.00    -      -      -      -      -      -      -     0.01   0.99    -      -      -      -     cmp	x9, x8
+1.00    -      -      -      -      -      -      -      -      -      -      -      -      -      -      -      -      -     b.lt	#0
+ -     1.00    -      -      -      -      -      -      -      -      -      -      -      -      -      -      -      -     ret
+warning: found a return instruction in the input assembly sequence.
+note: program counter updates are ignored.

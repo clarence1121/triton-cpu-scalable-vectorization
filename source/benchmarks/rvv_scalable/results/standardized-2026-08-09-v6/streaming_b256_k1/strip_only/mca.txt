@@ -1,0 +1,1803 @@
+Iterations:        100
+Instructions:      87700
+Total Cycles:      29026
+Total uOps:        87700
+
+Dispatch Width:    4
+uOps Per Cycle:    3.02
+IPC:               3.02
+Block RThroughput: 258.0
+
+
+Instruction Info:
+[1]: #uOps
+[2]: Latency
+[3]: RThroughput
+[4]: MayLoad
+[5]: MayStore
+[6]: HasSideEffects (U)
+
+[1]    [2]    [3]    [4]    [5]    [6]    Instructions:
+ 1      1     1.00                  U     vsetvli	a5, zero, e64, m4, ta, ma
+ 1      2     2.00                        vid.v	v8
+ 1      1     0.25                        slliw	a4, a4, 8
+ 1      1     1.00                  U     csrr	a6, vlenb
+ 1      1     0.25                        sext.w	a5, a2
+ 1      1     0.25                        slli	a7, a4, 2
+ 1      1     0.25                        srli	a2, a6, 1
+ 1      1     0.25                        add	a1, a1, a7
+ 1      1     0.50                        blez	a5, 0
+ 1      1     0.25                        li	a6, 0
+ 1      1     0.25                        li	a7, 256
+ 1      1     0.25                        sub	t0, a7, a6
+ 1      1     0.25                        minu	t0, t0, a2
+ 1      1     1.00                  U     vsetvli	zero, t0, e64, m4, ta, ma
+ 1      2     2.00                        vadd.vx	v12, v8, a6
+ 1      1     1.00                  U     vsetvli	zero, zero, e32, m2, ta, ma
+ 1      2     1.00                        vnsrl.wi	v16, v12, 0
+ 1      2     1.00                        vadd.vx	v14, v16, a4
+ 1      2     1.00                        vmv.v.i	v12, 0
+ 1      2     2.00                        vmslt.vx	v0, v14, a3
+ 1      2     1.00                        vmv.v.i	v14, 0
+ 1      1     0.25                        slli	t1, a6, 2
+ 1      1     0.25                        add	t2, a0, t1
+ 1      1     0.25                        mv	t3, a4
+ 1      1     0.25                        mv	t4, a5
+ 1      1     1.00                  U     vsetvli	zero, t0, e32, m2, ta, mu
+ 1      2     1.00                        vmv2r.v	v16, v14
+ 1      1     0.25                        slli	t5, t3, 2
+ 1      1     0.25                        add	t5, t5, t2
+ 1      8     2.00    *                   vle32.v	v16, (t5), v0.t
+ 1      6     1.00                        vfadd.vv	v12, v12, v16
+ 1      1     0.25                        addi	t4, t4, -1
+ 1      1     0.25                        addiw	t3, t3, 256
+ 1      1     0.50                        bnez	t4, 0
+ 1      1     0.25                        add	t1, t1, a1
+ 1      1     0.25                        add	a6, a6, a2
+ 1      8     2.00           *            vse32.v	v12, (t1), v0.t
+ 1      1     0.50                        blt	a6, a7, 0
+ 1      1     0.25                        sub	t0, a7, a6
+ 1      1     0.25                        minu	t0, t0, a2
+ 1      1     1.00                  U     vsetvli	zero, t0, e64, m4, ta, ma
+ 1      2     2.00                        vadd.vx	v12, v8, a6
+ 1      1     1.00                  U     vsetvli	zero, zero, e32, m2, ta, ma
+ 1      2     1.00                        vnsrl.wi	v16, v12, 0
+ 1      2     1.00                        vadd.vx	v14, v16, a4
+ 1      2     1.00                        vmv.v.i	v12, 0
+ 1      2     2.00                        vmslt.vx	v0, v14, a3
+ 1      2     1.00                        vmv.v.i	v14, 0
+ 1      1     0.25                        slli	t1, a6, 2
+ 1      1     0.25                        add	t2, a0, t1
+ 1      1     0.25                        mv	t3, a4
+ 1      1     0.25                        mv	t4, a5
+ 1      1     1.00                  U     vsetvli	zero, t0, e32, m2, ta, mu
+ 1      2     1.00                        vmv2r.v	v16, v14
+ 1      1     0.25                        slli	t5, t3, 2
+ 1      1     0.25                        add	t5, t5, t2
+ 1      8     2.00    *                   vle32.v	v16, (t5), v0.t
+ 1      6     1.00                        vfadd.vv	v12, v12, v16
+ 1      1     0.25                        addi	t4, t4, -1
+ 1      1     0.25                        addiw	t3, t3, 256
+ 1      1     0.50                        bnez	t4, 0
+ 1      1     0.25                        add	t1, t1, a1
+ 1      1     0.25                        add	a6, a6, a2
+ 1      8     2.00           *            vse32.v	v12, (t1), v0.t
+ 1      1     0.50                        blt	a6, a7, 0
+ 1      1     0.25                        sub	t0, a7, a6
+ 1      1     0.25                        minu	t0, t0, a2
+ 1      1     1.00                  U     vsetvli	zero, t0, e64, m4, ta, ma
+ 1      2     2.00                        vadd.vx	v12, v8, a6
+ 1      1     1.00                  U     vsetvli	zero, zero, e32, m2, ta, ma
+ 1      2     1.00                        vnsrl.wi	v16, v12, 0
+ 1      2     1.00                        vadd.vx	v14, v16, a4
+ 1      2     1.00                        vmv.v.i	v12, 0
+ 1      2     2.00                        vmslt.vx	v0, v14, a3
+ 1      2     1.00                        vmv.v.i	v14, 0
+ 1      1     0.25                        slli	t1, a6, 2
+ 1      1     0.25                        add	t2, a0, t1
+ 1      1     0.25                        mv	t3, a4
+ 1      1     0.25                        mv	t4, a5
+ 1      1     1.00                  U     vsetvli	zero, t0, e32, m2, ta, mu
+ 1      2     1.00                        vmv2r.v	v16, v14
+ 1      1     0.25                        slli	t5, t3, 2
+ 1      1     0.25                        add	t5, t5, t2
+ 1      8     2.00    *                   vle32.v	v16, (t5), v0.t
+ 1      6     1.00                        vfadd.vv	v12, v12, v16
+ 1      1     0.25                        addi	t4, t4, -1
+ 1      1     0.25                        addiw	t3, t3, 256
+ 1      1     0.50                        bnez	t4, 0
+ 1      1     0.25                        add	t1, t1, a1
+ 1      1     0.25                        add	a6, a6, a2
+ 1      8     2.00           *            vse32.v	v12, (t1), v0.t
+ 1      1     0.50                        blt	a6, a7, 0
+ 1      1     0.25                        sub	t0, a7, a6
+ 1      1     0.25                        minu	t0, t0, a2
+ 1      1     1.00                  U     vsetvli	zero, t0, e64, m4, ta, ma
+ 1      2     2.00                        vadd.vx	v12, v8, a6
+ 1      1     1.00                  U     vsetvli	zero, zero, e32, m2, ta, ma
+ 1      2     1.00                        vnsrl.wi	v16, v12, 0
+ 1      2     1.00                        vadd.vx	v14, v16, a4
+ 1      2     1.00                        vmv.v.i	v12, 0
+ 1      2     2.00                        vmslt.vx	v0, v14, a3
+ 1      2     1.00                        vmv.v.i	v14, 0
+ 1      1     0.25                        slli	t1, a6, 2
+ 1      1     0.25                        add	t2, a0, t1
+ 1      1     0.25                        mv	t3, a4
+ 1      1     0.25                        mv	t4, a5
+ 1      1     1.00                  U     vsetvli	zero, t0, e32, m2, ta, mu
+ 1      2     1.00                        vmv2r.v	v16, v14
+ 1      1     0.25                        slli	t5, t3, 2
+ 1      1     0.25                        add	t5, t5, t2
+ 1      8     2.00    *                   vle32.v	v16, (t5), v0.t
+ 1      6     1.00                        vfadd.vv	v12, v12, v16
+ 1      1     0.25                        addi	t4, t4, -1
+ 1      1     0.25                        addiw	t3, t3, 256
+ 1      1     0.50                        bnez	t4, 0
+ 1      1     0.25                        add	t1, t1, a1
+ 1      1     0.25                        add	a6, a6, a2
+ 1      8     2.00           *            vse32.v	v12, (t1), v0.t
+ 1      1     0.50                        blt	a6, a7, 0
+ 1      1     0.25                        sub	t0, a7, a6
+ 1      1     0.25                        minu	t0, t0, a2
+ 1      1     1.00                  U     vsetvli	zero, t0, e64, m4, ta, ma
+ 1      2     2.00                        vadd.vx	v12, v8, a6
+ 1      1     1.00                  U     vsetvli	zero, zero, e32, m2, ta, ma
+ 1      2     1.00                        vnsrl.wi	v16, v12, 0
+ 1      2     1.00                        vadd.vx	v14, v16, a4
+ 1      2     1.00                        vmv.v.i	v12, 0
+ 1      2     2.00                        vmslt.vx	v0, v14, a3
+ 1      2     1.00                        vmv.v.i	v14, 0
+ 1      1     0.25                        slli	t1, a6, 2
+ 1      1     0.25                        add	t2, a0, t1
+ 1      1     0.25                        mv	t3, a4
+ 1      1     0.25                        mv	t4, a5
+ 1      1     1.00                  U     vsetvli	zero, t0, e32, m2, ta, mu
+ 1      2     1.00                        vmv2r.v	v16, v14
+ 1      1     0.25                        slli	t5, t3, 2
+ 1      1     0.25                        add	t5, t5, t2
+ 1      8     2.00    *                   vle32.v	v16, (t5), v0.t
+ 1      6     1.00                        vfadd.vv	v12, v12, v16
+ 1      1     0.25                        addi	t4, t4, -1
+ 1      1     0.25                        addiw	t3, t3, 256
+ 1      1     0.50                        bnez	t4, 0
+ 1      1     0.25                        add	t1, t1, a1
+ 1      1     0.25                        add	a6, a6, a2
+ 1      8     2.00           *            vse32.v	v12, (t1), v0.t
+ 1      1     0.50                        blt	a6, a7, 0
+ 1      1     0.25                        sub	t0, a7, a6
+ 1      1     0.25                        minu	t0, t0, a2
+ 1      1     1.00                  U     vsetvli	zero, t0, e64, m4, ta, ma
+ 1      2     2.00                        vadd.vx	v12, v8, a6
+ 1      1     1.00                  U     vsetvli	zero, zero, e32, m2, ta, ma
+ 1      2     1.00                        vnsrl.wi	v16, v12, 0
+ 1      2     1.00                        vadd.vx	v14, v16, a4
+ 1      2     1.00                        vmv.v.i	v12, 0
+ 1      2     2.00                        vmslt.vx	v0, v14, a3
+ 1      2     1.00                        vmv.v.i	v14, 0
+ 1      1     0.25                        slli	t1, a6, 2
+ 1      1     0.25                        add	t2, a0, t1
+ 1      1     0.25                        mv	t3, a4
+ 1      1     0.25                        mv	t4, a5
+ 1      1     1.00                  U     vsetvli	zero, t0, e32, m2, ta, mu
+ 1      2     1.00                        vmv2r.v	v16, v14
+ 1      1     0.25                        slli	t5, t3, 2
+ 1      1     0.25                        add	t5, t5, t2
+ 1      8     2.00    *                   vle32.v	v16, (t5), v0.t
+ 1      6     1.00                        vfadd.vv	v12, v12, v16
+ 1      1     0.25                        addi	t4, t4, -1
+ 1      1     0.25                        addiw	t3, t3, 256
+ 1      1     0.50                        bnez	t4, 0
+ 1      1     0.25                        add	t1, t1, a1
+ 1      1     0.25                        add	a6, a6, a2
+ 1      8     2.00           *            vse32.v	v12, (t1), v0.t
+ 1      1     0.50                        blt	a6, a7, 0
+ 1      1     0.25                        sub	t0, a7, a6
+ 1      1     0.25                        minu	t0, t0, a2
+ 1      1     1.00                  U     vsetvli	zero, t0, e64, m4, ta, ma
+ 1      2     2.00                        vadd.vx	v12, v8, a6
+ 1      1     1.00                  U     vsetvli	zero, zero, e32, m2, ta, ma
+ 1      2     1.00                        vnsrl.wi	v16, v12, 0
+ 1      2     1.00                        vadd.vx	v14, v16, a4
+ 1      2     1.00                        vmv.v.i	v12, 0
+ 1      2     2.00                        vmslt.vx	v0, v14, a3
+ 1      2     1.00                        vmv.v.i	v14, 0
+ 1      1     0.25                        slli	t1, a6, 2
+ 1      1     0.25                        add	t2, a0, t1
+ 1      1     0.25                        mv	t3, a4
+ 1      1     0.25                        mv	t4, a5
+ 1      1     1.00                  U     vsetvli	zero, t0, e32, m2, ta, mu
+ 1      2     1.00                        vmv2r.v	v16, v14
+ 1      1     0.25                        slli	t5, t3, 2
+ 1      1     0.25                        add	t5, t5, t2
+ 1      8     2.00    *                   vle32.v	v16, (t5), v0.t
+ 1      6     1.00                        vfadd.vv	v12, v12, v16
+ 1      1     0.25                        addi	t4, t4, -1
+ 1      1     0.25                        addiw	t3, t3, 256
+ 1      1     0.50                        bnez	t4, 0
+ 1      1     0.25                        add	t1, t1, a1
+ 1      1     0.25                        add	a6, a6, a2
+ 1      8     2.00           *            vse32.v	v12, (t1), v0.t
+ 1      1     0.50                        blt	a6, a7, 0
+ 1      1     0.25                        sub	t0, a7, a6
+ 1      1     0.25                        minu	t0, t0, a2
+ 1      1     1.00                  U     vsetvli	zero, t0, e64, m4, ta, ma
+ 1      2     2.00                        vadd.vx	v12, v8, a6
+ 1      1     1.00                  U     vsetvli	zero, zero, e32, m2, ta, ma
+ 1      2     1.00                        vnsrl.wi	v16, v12, 0
+ 1      2     1.00                        vadd.vx	v14, v16, a4
+ 1      2     1.00                        vmv.v.i	v12, 0
+ 1      2     2.00                        vmslt.vx	v0, v14, a3
+ 1      2     1.00                        vmv.v.i	v14, 0
+ 1      1     0.25                        slli	t1, a6, 2
+ 1      1     0.25                        add	t2, a0, t1
+ 1      1     0.25                        mv	t3, a4
+ 1      1     0.25                        mv	t4, a5
+ 1      1     1.00                  U     vsetvli	zero, t0, e32, m2, ta, mu
+ 1      2     1.00                        vmv2r.v	v16, v14
+ 1      1     0.25                        slli	t5, t3, 2
+ 1      1     0.25                        add	t5, t5, t2
+ 1      8     2.00    *                   vle32.v	v16, (t5), v0.t
+ 1      6     1.00                        vfadd.vv	v12, v12, v16
+ 1      1     0.25                        addi	t4, t4, -1
+ 1      1     0.25                        addiw	t3, t3, 256
+ 1      1     0.50                        bnez	t4, 0
+ 1      1     0.25                        add	t1, t1, a1
+ 1      1     0.25                        add	a6, a6, a2
+ 1      8     2.00           *            vse32.v	v12, (t1), v0.t
+ 1      1     0.50                        blt	a6, a7, 0
+ 1      1     0.25                        sub	t0, a7, a6
+ 1      1     0.25                        minu	t0, t0, a2
+ 1      1     1.00                  U     vsetvli	zero, t0, e64, m4, ta, ma
+ 1      2     2.00                        vadd.vx	v12, v8, a6
+ 1      1     1.00                  U     vsetvli	zero, zero, e32, m2, ta, ma
+ 1      2     1.00                        vnsrl.wi	v16, v12, 0
+ 1      2     1.00                        vadd.vx	v14, v16, a4
+ 1      2     1.00                        vmv.v.i	v12, 0
+ 1      2     2.00                        vmslt.vx	v0, v14, a3
+ 1      2     1.00                        vmv.v.i	v14, 0
+ 1      1     0.25                        slli	t1, a6, 2
+ 1      1     0.25                        add	t2, a0, t1
+ 1      1     0.25                        mv	t3, a4
+ 1      1     0.25                        mv	t4, a5
+ 1      1     1.00                  U     vsetvli	zero, t0, e32, m2, ta, mu
+ 1      2     1.00                        vmv2r.v	v16, v14
+ 1      1     0.25                        slli	t5, t3, 2
+ 1      1     0.25                        add	t5, t5, t2
+ 1      8     2.00    *                   vle32.v	v16, (t5), v0.t
+ 1      6     1.00                        vfadd.vv	v12, v12, v16
+ 1      1     0.25                        addi	t4, t4, -1
+ 1      1     0.25                        addiw	t3, t3, 256
+ 1      1     0.50                        bnez	t4, 0
+ 1      1     0.25                        add	t1, t1, a1
+ 1      1     0.25                        add	a6, a6, a2
+ 1      8     2.00           *            vse32.v	v12, (t1), v0.t
+ 1      1     0.50                        blt	a6, a7, 0
+ 1      1     0.25                        sub	t0, a7, a6
+ 1      1     0.25                        minu	t0, t0, a2
+ 1      1     1.00                  U     vsetvli	zero, t0, e64, m4, ta, ma
+ 1      2     2.00                        vadd.vx	v12, v8, a6
+ 1      1     1.00                  U     vsetvli	zero, zero, e32, m2, ta, ma
+ 1      2     1.00                        vnsrl.wi	v16, v12, 0
+ 1      2     1.00                        vadd.vx	v14, v16, a4
+ 1      2     1.00                        vmv.v.i	v12, 0
+ 1      2     2.00                        vmslt.vx	v0, v14, a3
+ 1      2     1.00                        vmv.v.i	v14, 0
+ 1      1     0.25                        slli	t1, a6, 2
+ 1      1     0.25                        add	t2, a0, t1
+ 1      1     0.25                        mv	t3, a4
+ 1      1     0.25                        mv	t4, a5
+ 1      1     1.00                  U     vsetvli	zero, t0, e32, m2, ta, mu
+ 1      2     1.00                        vmv2r.v	v16, v14
+ 1      1     0.25                        slli	t5, t3, 2
+ 1      1     0.25                        add	t5, t5, t2
+ 1      8     2.00    *                   vle32.v	v16, (t5), v0.t
+ 1      6     1.00                        vfadd.vv	v12, v12, v16
+ 1      1     0.25                        addi	t4, t4, -1
+ 1      1     0.25                        addiw	t3, t3, 256
+ 1      1     0.50                        bnez	t4, 0
+ 1      1     0.25                        add	t1, t1, a1
+ 1      1     0.25                        add	a6, a6, a2
+ 1      8     2.00           *            vse32.v	v12, (t1), v0.t
+ 1      1     0.50                        blt	a6, a7, 0
+ 1      1     0.25                        sub	t0, a7, a6
+ 1      1     0.25                        minu	t0, t0, a2
+ 1      1     1.00                  U     vsetvli	zero, t0, e64, m4, ta, ma
+ 1      2     2.00                        vadd.vx	v12, v8, a6
+ 1      1     1.00                  U     vsetvli	zero, zero, e32, m2, ta, ma
+ 1      2     1.00                        vnsrl.wi	v16, v12, 0
+ 1      2     1.00                        vadd.vx	v14, v16, a4
+ 1      2     1.00                        vmv.v.i	v12, 0
+ 1      2     2.00                        vmslt.vx	v0, v14, a3
+ 1      2     1.00                        vmv.v.i	v14, 0
+ 1      1     0.25                        slli	t1, a6, 2
+ 1      1     0.25                        add	t2, a0, t1
+ 1      1     0.25                        mv	t3, a4
+ 1      1     0.25                        mv	t4, a5
+ 1      1     1.00                  U     vsetvli	zero, t0, e32, m2, ta, mu
+ 1      2     1.00                        vmv2r.v	v16, v14
+ 1      1     0.25                        slli	t5, t3, 2
+ 1      1     0.25                        add	t5, t5, t2
+ 1      8     2.00    *                   vle32.v	v16, (t5), v0.t
+ 1      6     1.00                        vfadd.vv	v12, v12, v16
+ 1      1     0.25                        addi	t4, t4, -1
+ 1      1     0.25                        addiw	t3, t3, 256
+ 1      1     0.50                        bnez	t4, 0
+ 1      1     0.25                        add	t1, t1, a1
+ 1      1     0.25                        add	a6, a6, a2
+ 1      8     2.00           *            vse32.v	v12, (t1), v0.t
+ 1      1     0.50                        blt	a6, a7, 0
+ 1      1     0.25                        sub	t0, a7, a6
+ 1      1     0.25                        minu	t0, t0, a2
+ 1      1     1.00                  U     vsetvli	zero, t0, e64, m4, ta, ma
+ 1      2     2.00                        vadd.vx	v12, v8, a6
+ 1      1     1.00                  U     vsetvli	zero, zero, e32, m2, ta, ma
+ 1      2     1.00                        vnsrl.wi	v16, v12, 0
+ 1      2     1.00                        vadd.vx	v14, v16, a4
+ 1      2     1.00                        vmv.v.i	v12, 0
+ 1      2     2.00                        vmslt.vx	v0, v14, a3
+ 1      2     1.00                        vmv.v.i	v14, 0
+ 1      1     0.25                        slli	t1, a6, 2
+ 1      1     0.25                        add	t2, a0, t1
+ 1      1     0.25                        mv	t3, a4
+ 1      1     0.25                        mv	t4, a5
+ 1      1     1.00                  U     vsetvli	zero, t0, e32, m2, ta, mu
+ 1      2     1.00                        vmv2r.v	v16, v14
+ 1      1     0.25                        slli	t5, t3, 2
+ 1      1     0.25                        add	t5, t5, t2
+ 1      8     2.00    *                   vle32.v	v16, (t5), v0.t
+ 1      6     1.00                        vfadd.vv	v12, v12, v16
+ 1      1     0.25                        addi	t4, t4, -1
+ 1      1     0.25                        addiw	t3, t3, 256
+ 1      1     0.50                        bnez	t4, 0
+ 1      1     0.25                        add	t1, t1, a1
+ 1      1     0.25                        add	a6, a6, a2
+ 1      8     2.00           *            vse32.v	v12, (t1), v0.t
+ 1      1     0.50                        blt	a6, a7, 0
+ 1      1     0.25                        sub	t0, a7, a6
+ 1      1     0.25                        minu	t0, t0, a2
+ 1      1     1.00                  U     vsetvli	zero, t0, e64, m4, ta, ma
+ 1      2     2.00                        vadd.vx	v12, v8, a6
+ 1      1     1.00                  U     vsetvli	zero, zero, e32, m2, ta, ma
+ 1      2     1.00                        vnsrl.wi	v16, v12, 0
+ 1      2     1.00                        vadd.vx	v14, v16, a4
+ 1      2     1.00                        vmv.v.i	v12, 0
+ 1      2     2.00                        vmslt.vx	v0, v14, a3
+ 1      2     1.00                        vmv.v.i	v14, 0
+ 1      1     0.25                        slli	t1, a6, 2
+ 1      1     0.25                        add	t2, a0, t1
+ 1      1     0.25                        mv	t3, a4
+ 1      1     0.25                        mv	t4, a5
+ 1      1     1.00                  U     vsetvli	zero, t0, e32, m2, ta, mu
+ 1      2     1.00                        vmv2r.v	v16, v14
+ 1      1     0.25                        slli	t5, t3, 2
+ 1      1     0.25                        add	t5, t5, t2
+ 1      8     2.00    *                   vle32.v	v16, (t5), v0.t
+ 1      6     1.00                        vfadd.vv	v12, v12, v16
+ 1      1     0.25                        addi	t4, t4, -1
+ 1      1     0.25                        addiw	t3, t3, 256
+ 1      1     0.50                        bnez	t4, 0
+ 1      1     0.25                        add	t1, t1, a1
+ 1      1     0.25                        add	a6, a6, a2
+ 1      8     2.00           *            vse32.v	v12, (t1), v0.t
+ 1      1     0.50                        blt	a6, a7, 0
+ 1      1     0.25                        sub	t0, a7, a6
+ 1      1     0.25                        minu	t0, t0, a2
+ 1      1     1.00                  U     vsetvli	zero, t0, e64, m4, ta, ma
+ 1      2     2.00                        vadd.vx	v12, v8, a6
+ 1      1     1.00                  U     vsetvli	zero, zero, e32, m2, ta, ma
+ 1      2     1.00                        vnsrl.wi	v16, v12, 0
+ 1      2     1.00                        vadd.vx	v14, v16, a4
+ 1      2     1.00                        vmv.v.i	v12, 0
+ 1      2     2.00                        vmslt.vx	v0, v14, a3
+ 1      2     1.00                        vmv.v.i	v14, 0
+ 1      1     0.25                        slli	t1, a6, 2
+ 1      1     0.25                        add	t2, a0, t1
+ 1      1     0.25                        mv	t3, a4
+ 1      1     0.25                        mv	t4, a5
+ 1      1     1.00                  U     vsetvli	zero, t0, e32, m2, ta, mu
+ 1      2     1.00                        vmv2r.v	v16, v14
+ 1      1     0.25                        slli	t5, t3, 2
+ 1      1     0.25                        add	t5, t5, t2
+ 1      8     2.00    *                   vle32.v	v16, (t5), v0.t
+ 1      6     1.00                        vfadd.vv	v12, v12, v16
+ 1      1     0.25                        addi	t4, t4, -1
+ 1      1     0.25                        addiw	t3, t3, 256
+ 1      1     0.50                        bnez	t4, 0
+ 1      1     0.25                        add	t1, t1, a1
+ 1      1     0.25                        add	a6, a6, a2
+ 1      8     2.00           *            vse32.v	v12, (t1), v0.t
+ 1      1     0.50                        blt	a6, a7, 0
+ 1      1     0.25                        sub	t0, a7, a6
+ 1      1     0.25                        minu	t0, t0, a2
+ 1      1     1.00                  U     vsetvli	zero, t0, e64, m4, ta, ma
+ 1      2     2.00                        vadd.vx	v12, v8, a6
+ 1      1     1.00                  U     vsetvli	zero, zero, e32, m2, ta, ma
+ 1      2     1.00                        vnsrl.wi	v16, v12, 0
+ 1      2     1.00                        vadd.vx	v14, v16, a4
+ 1      2     1.00                        vmv.v.i	v12, 0
+ 1      2     2.00                        vmslt.vx	v0, v14, a3
+ 1      2     1.00                        vmv.v.i	v14, 0
+ 1      1     0.25                        slli	t1, a6, 2
+ 1      1     0.25                        add	t2, a0, t1
+ 1      1     0.25                        mv	t3, a4
+ 1      1     0.25                        mv	t4, a5
+ 1      1     1.00                  U     vsetvli	zero, t0, e32, m2, ta, mu
+ 1      2     1.00                        vmv2r.v	v16, v14
+ 1      1     0.25                        slli	t5, t3, 2
+ 1      1     0.25                        add	t5, t5, t2
+ 1      8     2.00    *                   vle32.v	v16, (t5), v0.t
+ 1      6     1.00                        vfadd.vv	v12, v12, v16
+ 1      1     0.25                        addi	t4, t4, -1
+ 1      1     0.25                        addiw	t3, t3, 256
+ 1      1     0.50                        bnez	t4, 0
+ 1      1     0.25                        add	t1, t1, a1
+ 1      1     0.25                        add	a6, a6, a2
+ 1      8     2.00           *            vse32.v	v12, (t1), v0.t
+ 1      1     0.50                        blt	a6, a7, 0
+ 1      1     0.25                        sub	t0, a7, a6
+ 1      1     0.25                        minu	t0, t0, a2
+ 1      1     1.00                  U     vsetvli	zero, t0, e64, m4, ta, ma
+ 1      2     2.00                        vadd.vx	v12, v8, a6
+ 1      1     1.00                  U     vsetvli	zero, zero, e32, m2, ta, ma
+ 1      2     1.00                        vnsrl.wi	v16, v12, 0
+ 1      2     1.00                        vadd.vx	v14, v16, a4
+ 1      2     1.00                        vmv.v.i	v12, 0
+ 1      2     2.00                        vmslt.vx	v0, v14, a3
+ 1      2     1.00                        vmv.v.i	v14, 0
+ 1      1     0.25                        slli	t1, a6, 2
+ 1      1     0.25                        add	t2, a0, t1
+ 1      1     0.25                        mv	t3, a4
+ 1      1     0.25                        mv	t4, a5
+ 1      1     1.00                  U     vsetvli	zero, t0, e32, m2, ta, mu
+ 1      2     1.00                        vmv2r.v	v16, v14
+ 1      1     0.25                        slli	t5, t3, 2
+ 1      1     0.25                        add	t5, t5, t2
+ 1      8     2.00    *                   vle32.v	v16, (t5), v0.t
+ 1      6     1.00                        vfadd.vv	v12, v12, v16
+ 1      1     0.25                        addi	t4, t4, -1
+ 1      1     0.25                        addiw	t3, t3, 256
+ 1      1     0.50                        bnez	t4, 0
+ 1      1     0.25                        add	t1, t1, a1
+ 1      1     0.25                        add	a6, a6, a2
+ 1      8     2.00           *            vse32.v	v12, (t1), v0.t
+ 1      1     0.50                        blt	a6, a7, 0
+ 1      1     0.25                        sub	t0, a7, a6
+ 1      1     0.25                        minu	t0, t0, a2
+ 1      1     1.00                  U     vsetvli	zero, t0, e64, m4, ta, ma
+ 1      2     2.00                        vadd.vx	v12, v8, a6
+ 1      1     1.00                  U     vsetvli	zero, zero, e32, m2, ta, ma
+ 1      2     1.00                        vnsrl.wi	v16, v12, 0
+ 1      2     1.00                        vadd.vx	v14, v16, a4
+ 1      2     1.00                        vmv.v.i	v12, 0
+ 1      2     2.00                        vmslt.vx	v0, v14, a3
+ 1      2     1.00                        vmv.v.i	v14, 0
+ 1      1     0.25                        slli	t1, a6, 2
+ 1      1     0.25                        add	t2, a0, t1
+ 1      1     0.25                        mv	t3, a4
+ 1      1     0.25                        mv	t4, a5
+ 1      1     1.00                  U     vsetvli	zero, t0, e32, m2, ta, mu
+ 1      2     1.00                        vmv2r.v	v16, v14
+ 1      1     0.25                        slli	t5, t3, 2
+ 1      1     0.25                        add	t5, t5, t2
+ 1      8     2.00    *                   vle32.v	v16, (t5), v0.t
+ 1      6     1.00                        vfadd.vv	v12, v12, v16
+ 1      1     0.25                        addi	t4, t4, -1
+ 1      1     0.25                        addiw	t3, t3, 256
+ 1      1     0.50                        bnez	t4, 0
+ 1      1     0.25                        add	t1, t1, a1
+ 1      1     0.25                        add	a6, a6, a2
+ 1      8     2.00           *            vse32.v	v12, (t1), v0.t
+ 1      1     0.50                        blt	a6, a7, 0
+ 1      1     0.25                        sub	t0, a7, a6
+ 1      1     0.25                        minu	t0, t0, a2
+ 1      1     1.00                  U     vsetvli	zero, t0, e64, m4, ta, ma
+ 1      2     2.00                        vadd.vx	v12, v8, a6
+ 1      1     1.00                  U     vsetvli	zero, zero, e32, m2, ta, ma
+ 1      2     1.00                        vnsrl.wi	v16, v12, 0
+ 1      2     1.00                        vadd.vx	v14, v16, a4
+ 1      2     1.00                        vmv.v.i	v12, 0
+ 1      2     2.00                        vmslt.vx	v0, v14, a3
+ 1      2     1.00                        vmv.v.i	v14, 0
+ 1      1     0.25                        slli	t1, a6, 2
+ 1      1     0.25                        add	t2, a0, t1
+ 1      1     0.25                        mv	t3, a4
+ 1      1     0.25                        mv	t4, a5
+ 1      1     1.00                  U     vsetvli	zero, t0, e32, m2, ta, mu
+ 1      2     1.00                        vmv2r.v	v16, v14
+ 1      1     0.25                        slli	t5, t3, 2
+ 1      1     0.25                        add	t5, t5, t2
+ 1      8     2.00    *                   vle32.v	v16, (t5), v0.t
+ 1      6     1.00                        vfadd.vv	v12, v12, v16
+ 1      1     0.25                        addi	t4, t4, -1
+ 1      1     0.25                        addiw	t3, t3, 256
+ 1      1     0.50                        bnez	t4, 0
+ 1      1     0.25                        add	t1, t1, a1
+ 1      1     0.25                        add	a6, a6, a2
+ 1      8     2.00           *            vse32.v	v12, (t1), v0.t
+ 1      1     0.50                        blt	a6, a7, 0
+ 1      1     0.25                        sub	t0, a7, a6
+ 1      1     0.25                        minu	t0, t0, a2
+ 1      1     1.00                  U     vsetvli	zero, t0, e64, m4, ta, ma
+ 1      2     2.00                        vadd.vx	v12, v8, a6
+ 1      1     1.00                  U     vsetvli	zero, zero, e32, m2, ta, ma
+ 1      2     1.00                        vnsrl.wi	v16, v12, 0
+ 1      2     1.00                        vadd.vx	v14, v16, a4
+ 1      2     1.00                        vmv.v.i	v12, 0
+ 1      2     2.00                        vmslt.vx	v0, v14, a3
+ 1      2     1.00                        vmv.v.i	v14, 0
+ 1      1     0.25                        slli	t1, a6, 2
+ 1      1     0.25                        add	t2, a0, t1
+ 1      1     0.25                        mv	t3, a4
+ 1      1     0.25                        mv	t4, a5
+ 1      1     1.00                  U     vsetvli	zero, t0, e32, m2, ta, mu
+ 1      2     1.00                        vmv2r.v	v16, v14
+ 1      1     0.25                        slli	t5, t3, 2
+ 1      1     0.25                        add	t5, t5, t2
+ 1      8     2.00    *                   vle32.v	v16, (t5), v0.t
+ 1      6     1.00                        vfadd.vv	v12, v12, v16
+ 1      1     0.25                        addi	t4, t4, -1
+ 1      1     0.25                        addiw	t3, t3, 256
+ 1      1     0.50                        bnez	t4, 0
+ 1      1     0.25                        add	t1, t1, a1
+ 1      1     0.25                        add	a6, a6, a2
+ 1      8     2.00           *            vse32.v	v12, (t1), v0.t
+ 1      1     0.50                        blt	a6, a7, 0
+ 1      1     0.25                        sub	t0, a7, a6
+ 1      1     0.25                        minu	t0, t0, a2
+ 1      1     1.00                  U     vsetvli	zero, t0, e64, m4, ta, ma
+ 1      2     2.00                        vadd.vx	v12, v8, a6
+ 1      1     1.00                  U     vsetvli	zero, zero, e32, m2, ta, ma
+ 1      2     1.00                        vnsrl.wi	v16, v12, 0
+ 1      2     1.00                        vadd.vx	v14, v16, a4
+ 1      2     1.00                        vmv.v.i	v12, 0
+ 1      2     2.00                        vmslt.vx	v0, v14, a3
+ 1      2     1.00                        vmv.v.i	v14, 0
+ 1      1     0.25                        slli	t1, a6, 2
+ 1      1     0.25                        add	t2, a0, t1
+ 1      1     0.25                        mv	t3, a4
+ 1      1     0.25                        mv	t4, a5
+ 1      1     1.00                  U     vsetvli	zero, t0, e32, m2, ta, mu
+ 1      2     1.00                        vmv2r.v	v16, v14
+ 1      1     0.25                        slli	t5, t3, 2
+ 1      1     0.25                        add	t5, t5, t2
+ 1      8     2.00    *                   vle32.v	v16, (t5), v0.t
+ 1      6     1.00                        vfadd.vv	v12, v12, v16
+ 1      1     0.25                        addi	t4, t4, -1
+ 1      1     0.25                        addiw	t3, t3, 256
+ 1      1     0.50                        bnez	t4, 0
+ 1      1     0.25                        add	t1, t1, a1
+ 1      1     0.25                        add	a6, a6, a2
+ 1      8     2.00           *            vse32.v	v12, (t1), v0.t
+ 1      1     0.50                        blt	a6, a7, 0
+ 1      1     0.25                        sub	t0, a7, a6
+ 1      1     0.25                        minu	t0, t0, a2
+ 1      1     1.00                  U     vsetvli	zero, t0, e64, m4, ta, ma
+ 1      2     2.00                        vadd.vx	v12, v8, a6
+ 1      1     1.00                  U     vsetvli	zero, zero, e32, m2, ta, ma
+ 1      2     1.00                        vnsrl.wi	v16, v12, 0
+ 1      2     1.00                        vadd.vx	v14, v16, a4
+ 1      2     1.00                        vmv.v.i	v12, 0
+ 1      2     2.00                        vmslt.vx	v0, v14, a3
+ 1      2     1.00                        vmv.v.i	v14, 0
+ 1      1     0.25                        slli	t1, a6, 2
+ 1      1     0.25                        add	t2, a0, t1
+ 1      1     0.25                        mv	t3, a4
+ 1      1     0.25                        mv	t4, a5
+ 1      1     1.00                  U     vsetvli	zero, t0, e32, m2, ta, mu
+ 1      2     1.00                        vmv2r.v	v16, v14
+ 1      1     0.25                        slli	t5, t3, 2
+ 1      1     0.25                        add	t5, t5, t2
+ 1      8     2.00    *                   vle32.v	v16, (t5), v0.t
+ 1      6     1.00                        vfadd.vv	v12, v12, v16
+ 1      1     0.25                        addi	t4, t4, -1
+ 1      1     0.25                        addiw	t3, t3, 256
+ 1      1     0.50                        bnez	t4, 0
+ 1      1     0.25                        add	t1, t1, a1
+ 1      1     0.25                        add	a6, a6, a2
+ 1      8     2.00           *            vse32.v	v12, (t1), v0.t
+ 1      1     0.50                        blt	a6, a7, 0
+ 1      1     0.25                        sub	t0, a7, a6
+ 1      1     0.25                        minu	t0, t0, a2
+ 1      1     1.00                  U     vsetvli	zero, t0, e64, m4, ta, ma
+ 1      2     2.00                        vadd.vx	v12, v8, a6
+ 1      1     1.00                  U     vsetvli	zero, zero, e32, m2, ta, ma
+ 1      2     1.00                        vnsrl.wi	v16, v12, 0
+ 1      2     1.00                        vadd.vx	v14, v16, a4
+ 1      2     1.00                        vmv.v.i	v12, 0
+ 1      2     2.00                        vmslt.vx	v0, v14, a3
+ 1      2     1.00                        vmv.v.i	v14, 0
+ 1      1     0.25                        slli	t1, a6, 2
+ 1      1     0.25                        add	t2, a0, t1
+ 1      1     0.25                        mv	t3, a4
+ 1      1     0.25                        mv	t4, a5
+ 1      1     1.00                  U     vsetvli	zero, t0, e32, m2, ta, mu
+ 1      2     1.00                        vmv2r.v	v16, v14
+ 1      1     0.25                        slli	t5, t3, 2
+ 1      1     0.25                        add	t5, t5, t2
+ 1      8     2.00    *                   vle32.v	v16, (t5), v0.t
+ 1      6     1.00                        vfadd.vv	v12, v12, v16
+ 1      1     0.25                        addi	t4, t4, -1
+ 1      1     0.25                        addiw	t3, t3, 256
+ 1      1     0.50                        bnez	t4, 0
+ 1      1     0.25                        add	t1, t1, a1
+ 1      1     0.25                        add	a6, a6, a2
+ 1      8     2.00           *            vse32.v	v12, (t1), v0.t
+ 1      1     0.50                        blt	a6, a7, 0
+ 1      1     0.25                        sub	t0, a7, a6
+ 1      1     0.25                        minu	t0, t0, a2
+ 1      1     1.00                  U     vsetvli	zero, t0, e64, m4, ta, ma
+ 1      2     2.00                        vadd.vx	v12, v8, a6
+ 1      1     1.00                  U     vsetvli	zero, zero, e32, m2, ta, ma
+ 1      2     1.00                        vnsrl.wi	v16, v12, 0
+ 1      2     1.00                        vadd.vx	v14, v16, a4
+ 1      2     1.00                        vmv.v.i	v12, 0
+ 1      2     2.00                        vmslt.vx	v0, v14, a3
+ 1      2     1.00                        vmv.v.i	v14, 0
+ 1      1     0.25                        slli	t1, a6, 2
+ 1      1     0.25                        add	t2, a0, t1
+ 1      1     0.25                        mv	t3, a4
+ 1      1     0.25                        mv	t4, a5
+ 1      1     1.00                  U     vsetvli	zero, t0, e32, m2, ta, mu
+ 1      2     1.00                        vmv2r.v	v16, v14
+ 1      1     0.25                        slli	t5, t3, 2
+ 1      1     0.25                        add	t5, t5, t2
+ 1      8     2.00    *                   vle32.v	v16, (t5), v0.t
+ 1      6     1.00                        vfadd.vv	v12, v12, v16
+ 1      1     0.25                        addi	t4, t4, -1
+ 1      1     0.25                        addiw	t3, t3, 256
+ 1      1     0.50                        bnez	t4, 0
+ 1      1     0.25                        add	t1, t1, a1
+ 1      1     0.25                        add	a6, a6, a2
+ 1      8     2.00           *            vse32.v	v12, (t1), v0.t
+ 1      1     0.50                        blt	a6, a7, 0
+ 1      1     0.25                        sub	t0, a7, a6
+ 1      1     0.25                        minu	t0, t0, a2
+ 1      1     1.00                  U     vsetvli	zero, t0, e64, m4, ta, ma
+ 1      2     2.00                        vadd.vx	v12, v8, a6
+ 1      1     1.00                  U     vsetvli	zero, zero, e32, m2, ta, ma
+ 1      2     1.00                        vnsrl.wi	v16, v12, 0
+ 1      2     1.00                        vadd.vx	v14, v16, a4
+ 1      2     1.00                        vmv.v.i	v12, 0
+ 1      2     2.00                        vmslt.vx	v0, v14, a3
+ 1      2     1.00                        vmv.v.i	v14, 0
+ 1      1     0.25                        slli	t1, a6, 2
+ 1      1     0.25                        add	t2, a0, t1
+ 1      1     0.25                        mv	t3, a4
+ 1      1     0.25                        mv	t4, a5
+ 1      1     1.00                  U     vsetvli	zero, t0, e32, m2, ta, mu
+ 1      2     1.00                        vmv2r.v	v16, v14
+ 1      1     0.25                        slli	t5, t3, 2
+ 1      1     0.25                        add	t5, t5, t2
+ 1      8     2.00    *                   vle32.v	v16, (t5), v0.t
+ 1      6     1.00                        vfadd.vv	v12, v12, v16
+ 1      1     0.25                        addi	t4, t4, -1
+ 1      1     0.25                        addiw	t3, t3, 256
+ 1      1     0.50                        bnez	t4, 0
+ 1      1     0.25                        add	t1, t1, a1
+ 1      1     0.25                        add	a6, a6, a2
+ 1      8     2.00           *            vse32.v	v12, (t1), v0.t
+ 1      1     0.50                        blt	a6, a7, 0
+ 1      1     0.25                        sub	t0, a7, a6
+ 1      1     0.25                        minu	t0, t0, a2
+ 1      1     1.00                  U     vsetvli	zero, t0, e64, m4, ta, ma
+ 1      2     2.00                        vadd.vx	v12, v8, a6
+ 1      1     1.00                  U     vsetvli	zero, zero, e32, m2, ta, ma
+ 1      2     1.00                        vnsrl.wi	v16, v12, 0
+ 1      2     1.00                        vadd.vx	v14, v16, a4
+ 1      2     1.00                        vmv.v.i	v12, 0
+ 1      2     2.00                        vmslt.vx	v0, v14, a3
+ 1      2     1.00                        vmv.v.i	v14, 0
+ 1      1     0.25                        slli	t1, a6, 2
+ 1      1     0.25                        add	t2, a0, t1
+ 1      1     0.25                        mv	t3, a4
+ 1      1     0.25                        mv	t4, a5
+ 1      1     1.00                  U     vsetvli	zero, t0, e32, m2, ta, mu
+ 1      2     1.00                        vmv2r.v	v16, v14
+ 1      1     0.25                        slli	t5, t3, 2
+ 1      1     0.25                        add	t5, t5, t2
+ 1      8     2.00    *                   vle32.v	v16, (t5), v0.t
+ 1      6     1.00                        vfadd.vv	v12, v12, v16
+ 1      1     0.25                        addi	t4, t4, -1
+ 1      1     0.25                        addiw	t3, t3, 256
+ 1      1     0.50                        bnez	t4, 0
+ 1      1     0.25                        add	t1, t1, a1
+ 1      1     0.25                        add	a6, a6, a2
+ 1      8     2.00           *            vse32.v	v12, (t1), v0.t
+ 1      1     0.50                        blt	a6, a7, 0
+ 1      1     0.25                        sub	t0, a7, a6
+ 1      1     0.25                        minu	t0, t0, a2
+ 1      1     1.00                  U     vsetvli	zero, t0, e64, m4, ta, ma
+ 1      2     2.00                        vadd.vx	v12, v8, a6
+ 1      1     1.00                  U     vsetvli	zero, zero, e32, m2, ta, ma
+ 1      2     1.00                        vnsrl.wi	v16, v12, 0
+ 1      2     1.00                        vadd.vx	v14, v16, a4
+ 1      2     1.00                        vmv.v.i	v12, 0
+ 1      2     2.00                        vmslt.vx	v0, v14, a3
+ 1      2     1.00                        vmv.v.i	v14, 0
+ 1      1     0.25                        slli	t1, a6, 2
+ 1      1     0.25                        add	t2, a0, t1
+ 1      1     0.25                        mv	t3, a4
+ 1      1     0.25                        mv	t4, a5
+ 1      1     1.00                  U     vsetvli	zero, t0, e32, m2, ta, mu
+ 1      2     1.00                        vmv2r.v	v16, v14
+ 1      1     0.25                        slli	t5, t3, 2
+ 1      1     0.25                        add	t5, t5, t2
+ 1      8     2.00    *                   vle32.v	v16, (t5), v0.t
+ 1      6     1.00                        vfadd.vv	v12, v12, v16
+ 1      1     0.25                        addi	t4, t4, -1
+ 1      1     0.25                        addiw	t3, t3, 256
+ 1      1     0.50                        bnez	t4, 0
+ 1      1     0.25                        add	t1, t1, a1
+ 1      1     0.25                        add	a6, a6, a2
+ 1      8     2.00           *            vse32.v	v12, (t1), v0.t
+ 1      1     0.50                        blt	a6, a7, 0
+ 1      1     0.25                        sub	t0, a7, a6
+ 1      1     0.25                        minu	t0, t0, a2
+ 1      1     1.00                  U     vsetvli	zero, t0, e64, m4, ta, ma
+ 1      2     2.00                        vadd.vx	v12, v8, a6
+ 1      1     1.00                  U     vsetvli	zero, zero, e32, m2, ta, ma
+ 1      2     1.00                        vnsrl.wi	v16, v12, 0
+ 1      2     1.00                        vadd.vx	v14, v16, a4
+ 1      2     1.00                        vmv.v.i	v12, 0
+ 1      2     2.00                        vmslt.vx	v0, v14, a3
+ 1      2     1.00                        vmv.v.i	v14, 0
+ 1      1     0.25                        slli	t1, a6, 2
+ 1      1     0.25                        add	t2, a0, t1
+ 1      1     0.25                        mv	t3, a4
+ 1      1     0.25                        mv	t4, a5
+ 1      1     1.00                  U     vsetvli	zero, t0, e32, m2, ta, mu
+ 1      2     1.00                        vmv2r.v	v16, v14
+ 1      1     0.25                        slli	t5, t3, 2
+ 1      1     0.25                        add	t5, t5, t2
+ 1      8     2.00    *                   vle32.v	v16, (t5), v0.t
+ 1      6     1.00                        vfadd.vv	v12, v12, v16
+ 1      1     0.25                        addi	t4, t4, -1
+ 1      1     0.25                        addiw	t3, t3, 256
+ 1      1     0.50                        bnez	t4, 0
+ 1      1     0.25                        add	t1, t1, a1
+ 1      1     0.25                        add	a6, a6, a2
+ 1      8     2.00           *            vse32.v	v12, (t1), v0.t
+ 1      1     0.50                        blt	a6, a7, 0
+ 1      1     0.25                        sub	t0, a7, a6
+ 1      1     0.25                        minu	t0, t0, a2
+ 1      1     1.00                  U     vsetvli	zero, t0, e64, m4, ta, ma
+ 1      2     2.00                        vadd.vx	v12, v8, a6
+ 1      1     1.00                  U     vsetvli	zero, zero, e32, m2, ta, ma
+ 1      2     1.00                        vnsrl.wi	v16, v12, 0
+ 1      2     1.00                        vadd.vx	v14, v16, a4
+ 1      2     1.00                        vmv.v.i	v12, 0
+ 1      2     2.00                        vmslt.vx	v0, v14, a3
+ 1      2     1.00                        vmv.v.i	v14, 0
+ 1      1     0.25                        slli	t1, a6, 2
+ 1      1     0.25                        add	t2, a0, t1
+ 1      1     0.25                        mv	t3, a4
+ 1      1     0.25                        mv	t4, a5
+ 1      1     1.00                  U     vsetvli	zero, t0, e32, m2, ta, mu
+ 1      2     1.00                        vmv2r.v	v16, v14
+ 1      1     0.25                        slli	t5, t3, 2
+ 1      1     0.25                        add	t5, t5, t2
+ 1      8     2.00    *                   vle32.v	v16, (t5), v0.t
+ 1      6     1.00                        vfadd.vv	v12, v12, v16
+ 1      1     0.25                        addi	t4, t4, -1
+ 1      1     0.25                        addiw	t3, t3, 256
+ 1      1     0.50                        bnez	t4, 0
+ 1      1     0.25                        add	t1, t1, a1
+ 1      1     0.25                        add	a6, a6, a2
+ 1      8     2.00           *            vse32.v	v12, (t1), v0.t
+ 1      1     0.50                        blt	a6, a7, 0
+ 1      1     0.25                        sub	t0, a7, a6
+ 1      1     0.25                        minu	t0, t0, a2
+ 1      1     1.00                  U     vsetvli	zero, t0, e64, m4, ta, ma
+ 1      2     2.00                        vadd.vx	v12, v8, a6
+ 1      1     1.00                  U     vsetvli	zero, zero, e32, m2, ta, ma
+ 1      2     1.00                        vnsrl.wi	v16, v12, 0
+ 1      2     1.00                        vadd.vx	v14, v16, a4
+ 1      2     1.00                        vmv.v.i	v12, 0
+ 1      2     2.00                        vmslt.vx	v0, v14, a3
+ 1      2     1.00                        vmv.v.i	v14, 0
+ 1      1     0.25                        slli	t1, a6, 2
+ 1      1     0.25                        add	t2, a0, t1
+ 1      1     0.25                        mv	t3, a4
+ 1      1     0.25                        mv	t4, a5
+ 1      1     1.00                  U     vsetvli	zero, t0, e32, m2, ta, mu
+ 1      2     1.00                        vmv2r.v	v16, v14
+ 1      1     0.25                        slli	t5, t3, 2
+ 1      1     0.25                        add	t5, t5, t2
+ 1      8     2.00    *                   vle32.v	v16, (t5), v0.t
+ 1      6     1.00                        vfadd.vv	v12, v12, v16
+ 1      1     0.25                        addi	t4, t4, -1
+ 1      1     0.25                        addiw	t3, t3, 256
+ 1      1     0.50                        bnez	t4, 0
+ 1      1     0.25                        add	t1, t1, a1
+ 1      1     0.25                        add	a6, a6, a2
+ 1      8     2.00           *            vse32.v	v12, (t1), v0.t
+ 1      1     0.50                        blt	a6, a7, 0
+ 1      1     0.25                        sub	t0, a7, a6
+ 1      1     0.25                        minu	t0, t0, a2
+ 1      1     1.00                  U     vsetvli	zero, t0, e64, m4, ta, ma
+ 1      2     2.00                        vadd.vx	v12, v8, a6
+ 1      1     1.00                  U     vsetvli	zero, zero, e32, m2, ta, ma
+ 1      2     1.00                        vnsrl.wi	v16, v12, 0
+ 1      2     1.00                        vadd.vx	v14, v16, a4
+ 1      2     1.00                        vmv.v.i	v12, 0
+ 1      2     2.00                        vmslt.vx	v0, v14, a3
+ 1      2     1.00                        vmv.v.i	v14, 0
+ 1      1     0.25                        slli	t1, a6, 2
+ 1      1     0.25                        add	t2, a0, t1
+ 1      1     0.25                        mv	t3, a4
+ 1      1     0.25                        mv	t4, a5
+ 1      1     1.00                  U     vsetvli	zero, t0, e32, m2, ta, mu
+ 1      2     1.00                        vmv2r.v	v16, v14
+ 1      1     0.25                        slli	t5, t3, 2
+ 1      1     0.25                        add	t5, t5, t2
+ 1      8     2.00    *                   vle32.v	v16, (t5), v0.t
+ 1      6     1.00                        vfadd.vv	v12, v12, v16
+ 1      1     0.25                        addi	t4, t4, -1
+ 1      1     0.25                        addiw	t3, t3, 256
+ 1      1     0.50                        bnez	t4, 0
+ 1      1     0.25                        add	t1, t1, a1
+ 1      1     0.25                        add	a6, a6, a2
+ 1      8     2.00           *            vse32.v	v12, (t1), v0.t
+ 1      1     0.50                        blt	a6, a7, 0
+ 1      1     0.25                        sub	t0, a7, a6
+ 1      1     0.25                        minu	t0, t0, a2
+ 1      1     1.00                  U     vsetvli	zero, t0, e64, m4, ta, ma
+ 1      2     2.00                        vadd.vx	v12, v8, a6
+ 1      1     1.00                  U     vsetvli	zero, zero, e32, m2, ta, ma
+ 1      2     1.00                        vnsrl.wi	v16, v12, 0
+ 1      2     1.00                        vadd.vx	v14, v16, a4
+ 1      2     1.00                        vmv.v.i	v12, 0
+ 1      2     2.00                        vmslt.vx	v0, v14, a3
+ 1      2     1.00                        vmv.v.i	v14, 0
+ 1      1     0.25                        slli	t1, a6, 2
+ 1      1     0.25                        add	t2, a0, t1
+ 1      1     0.25                        mv	t3, a4
+ 1      1     0.25                        mv	t4, a5
+ 1      1     1.00                  U     vsetvli	zero, t0, e32, m2, ta, mu
+ 1      2     1.00                        vmv2r.v	v16, v14
+ 1      1     0.25                        slli	t5, t3, 2
+ 1      1     0.25                        add	t5, t5, t2
+ 1      8     2.00    *                   vle32.v	v16, (t5), v0.t
+ 1      6     1.00                        vfadd.vv	v12, v12, v16
+ 1      1     0.25                        addi	t4, t4, -1
+ 1      1     0.25                        addiw	t3, t3, 256
+ 1      1     0.50                        bnez	t4, 0
+ 1      1     0.25                        add	t1, t1, a1
+ 1      1     0.25                        add	a6, a6, a2
+ 1      8     2.00           *            vse32.v	v12, (t1), v0.t
+ 1      1     0.50                        blt	a6, a7, 0
+ 1      1     0.25                        sub	t0, a7, a6
+ 1      1     0.25                        minu	t0, t0, a2
+ 1      1     1.00                  U     vsetvli	zero, t0, e64, m4, ta, ma
+ 1      2     2.00                        vadd.vx	v12, v8, a6
+ 1      1     1.00                  U     vsetvli	zero, zero, e32, m2, ta, ma
+ 1      2     1.00                        vnsrl.wi	v16, v12, 0
+ 1      2     1.00                        vadd.vx	v14, v16, a4
+ 1      2     1.00                        vmv.v.i	v12, 0
+ 1      2     2.00                        vmslt.vx	v0, v14, a3
+ 1      2     1.00                        vmv.v.i	v14, 0
+ 1      1     0.25                        slli	t1, a6, 2
+ 1      1     0.25                        add	t2, a0, t1
+ 1      1     0.25                        mv	t3, a4
+ 1      1     0.25                        mv	t4, a5
+ 1      1     1.00                  U     vsetvli	zero, t0, e32, m2, ta, mu
+ 1      2     1.00                        vmv2r.v	v16, v14
+ 1      1     0.25                        slli	t5, t3, 2
+ 1      1     0.25                        add	t5, t5, t2
+ 1      8     2.00    *                   vle32.v	v16, (t5), v0.t
+ 1      6     1.00                        vfadd.vv	v12, v12, v16
+ 1      1     0.25                        addi	t4, t4, -1
+ 1      1     0.25                        addiw	t3, t3, 256
+ 1      1     0.50                        bnez	t4, 0
+ 1      1     0.25                        add	t1, t1, a1
+ 1      1     0.25                        add	a6, a6, a2
+ 1      8     2.00           *            vse32.v	v12, (t1), v0.t
+ 1      1     0.50                        blt	a6, a7, 0
+ 1      1     0.50                        j	0
+ 1      1     0.50                        ret
+
+
+Resources:
+[0]   - SiFiveP600Div
+[1]   - SiFiveP600FEXQ0
+[2]   - SiFiveP600FEXQ1
+[3]   - SiFiveP600FloatDiv
+[4]   - SiFiveP600IEXQ0
+[5]   - SiFiveP600IEXQ1
+[6]   - SiFiveP600IEXQ2
+[7]   - SiFiveP600IEXQ3
+[8.0] - SiFiveP600LDST
+[8.1] - SiFiveP600LDST
+[9]   - SiFiveP600VDiv
+[10]  - SiFiveP600VEXQ0
+[11]  - SiFiveP600VEXQ1
+[12]  - SiFiveP600VFloatDiv
+[13]  - SiFiveP600VLD
+[14]  - SiFiveP600VST
+
+
+Resource pressure per iteration:
+[0]    [1]    [2]    [3]    [4]    [5]    [6]    [7]    [8.0]  [8.1]  [9]    [10]   [11]   [12]   [13]   [14]   
+ -      -      -      -     161.98 131.00 131.02 132.00  -      -      -     289.98 290.02  -     64.00  64.00  
+
+Resource pressure by instruction:
+[0]    [1]    [2]    [3]    [4]    [5]    [6]    [7]    [8.0]  [8.1]  [9]    [10]   [11]   [12]   [13]   [14]   Instructions:
+ -      -      -      -     1.00    -      -      -      -      -      -      -      -      -      -      -     vsetvli	a5, zero, e64, m4, ta, ma
+ -      -      -      -      -      -      -      -      -      -      -     3.96   0.04    -      -      -     vid.v	v8
+ -      -      -      -      -     0.99    -     0.01    -      -      -      -      -      -      -      -     slliw	a4, a4, 8
+ -      -      -      -     1.00    -      -      -      -      -      -      -      -      -      -      -     csrr	a6, vlenb
+ -      -      -      -      -      -     0.02   0.98    -      -      -      -      -      -      -      -     sext.w	a5, a2
+ -      -      -      -      -     1.00    -      -      -      -      -      -      -      -      -      -     slli	a7, a4, 2
+ -      -      -      -     0.99    -      -     0.01    -      -      -      -      -      -      -      -     srli	a2, a6, 1
+ -      -      -      -      -      -     0.01   0.99    -      -      -      -      -      -      -      -     add	a1, a1, a7
+ -      -      -      -      -      -     0.99   0.01    -      -      -      -      -      -      -      -     blez	a5, 0
+ -      -      -      -      -     1.00    -      -      -      -      -      -      -      -      -      -     li	a6, 0
+ -      -      -      -     1.00    -      -      -      -      -      -      -      -      -      -      -     li	a7, 256
+ -      -      -      -      -      -     0.01   0.99    -      -      -      -      -      -      -      -     sub	t0, a7, a6
+ -      -      -      -      -     0.01   0.99    -      -      -      -      -      -      -      -      -     minu	t0, t0, a2
+ -      -      -      -     1.00    -      -      -      -      -      -      -      -      -      -      -     vsetvli	zero, t0, e64, m4, ta, ma
+ -      -      -      -      -      -      -      -      -      -      -     4.00    -      -      -      -     vadd.vx	v12, v8, a6
+ -      -      -      -     1.00    -      -      -      -      -      -      -      -      -      -      -     vsetvli	zero, zero, e32, m2, ta, ma
+ -      -      -      -      -      -      -      -      -      -      -      -     2.00    -      -      -     vnsrl.wi	v16, v12, 0
+ -      -      -      -      -      -      -      -      -      -      -     0.02   1.98    -      -      -     vadd.vx	v14, v16, a4
+ -      -      -      -      -      -      -      -      -      -      -     0.02   1.98    -      -      -     vmv.v.i	v12, 0
+ -      -      -      -      -      -      -      -      -      -      -     2.00    -      -      -      -     vmslt.vx	v0, v14, a3
+ -      -      -      -      -      -      -      -      -      -      -      -     2.00    -      -      -     vmv.v.i	v14, 0
+ -      -      -      -      -     0.99    -     0.01    -      -      -      -      -      -      -      -     slli	t1, a6, 2
+ -      -      -      -      -     0.01    -     0.99    -      -      -      -      -      -      -      -     add	t2, a0, t1
+ -      -      -      -      -      -     1.00    -      -      -      -      -      -      -      -      -     mv	t3, a4
+ -      -      -      -      -     0.99    -     0.01    -      -      -      -      -      -      -      -     mv	t4, a5
+ -      -      -      -     1.00    -      -      -      -      -      -      -      -      -      -      -     vsetvli	zero, t0, e32, m2, ta, mu
+ -      -      -      -      -      -      -      -      -      -      -     1.98   0.02    -      -      -     vmv2r.v	v16, v14
+ -      -      -      -      -      -     0.01   0.99    -      -      -      -      -      -      -      -     slli	t5, t3, 2
+ -      -      -      -      -     0.01   0.99    -      -      -      -      -      -      -      -      -     add	t5, t5, t2
+ -      -      -      -      -      -      -      -      -      -      -      -      -      -     2.00    -     vle32.v	v16, (t5), v0.t
+ -      -      -      -      -      -      -      -      -      -      -     0.02   1.98    -      -      -     vfadd.vv	v12, v12, v16
+ -      -      -      -      -     0.99    -     0.01    -      -      -      -      -      -      -      -     addi	t4, t4, -1
+ -      -      -      -      -      -     0.01   0.99    -      -      -      -      -      -      -      -     addiw	t3, t3, 256
+ -      -      -      -      -      -     0.99   0.01    -      -      -      -      -      -      -      -     bnez	t4, 0
+ -      -      -      -     0.99   0.01    -      -      -      -      -      -      -      -      -      -     add	t1, t1, a1
+ -      -      -      -     0.01    -      -     0.99    -      -      -      -      -      -      -      -     add	a6, a6, a2
+ -      -      -      -      -      -      -      -      -      -      -      -      -      -      -     2.00   vse32.v	v12, (t1), v0.t
+ -      -      -      -      -      -     1.00    -      -      -      -      -      -      -      -      -     blt	a6, a7, 0
+ -      -      -      -      -     1.00    -      -      -      -      -      -      -      -      -      -     sub	t0, a7, a6
+ -      -      -      -     0.01    -      -     0.99    -      -      -      -      -      -      -      -     minu	t0, t0, a2
+ -      -      -      -     1.00    -      -      -      -      -      -      -      -      -      -      -     vsetvli	zero, t0, e64, m4, ta, ma
+ -      -      -      -      -      -      -      -      -      -      -      -     4.00    -      -      -     vadd.vx	v12, v8, a6
+ -      -      -      -     1.00    -      -      -      -      -      -      -      -      -      -      -     vsetvli	zero, zero, e32, m2, ta, ma
+ -      -      -      -      -      -      -      -      -      -      -     2.00    -      -      -      -     vnsrl.wi	v16, v12, 0
+ -      -      -      -      -      -      -      -      -      -      -     2.00    -      -      -      -     vadd.vx	v14, v16, a4
+ -      -      -      -      -      -      -      -      -      -      -      -     2.00    -      -      -     vmv.v.i	v12, 0
+ -      -      -      -      -      -      -      -      -      -      -     2.00    -      -      -      -     vmslt.vx	v0, v14, a3
+ -      -      -      -      -      -      -      -      -      -      -     0.02   1.98    -      -      -     vmv.v.i	v14, 0
+ -      -      -      -      -     0.99    -     0.01    -      -      -      -      -      -      -      -     slli	t1, a6, 2
+ -      -      -      -      -      -     0.99   0.01    -      -      -      -      -      -      -      -     add	t2, a0, t1
+ -      -      -      -      -      -     0.01   0.99    -      -      -      -      -      -      -      -     mv	t3, a4
+ -      -      -      -      -     1.00    -      -      -      -      -      -      -      -      -      -     mv	t4, a5
+ -      -      -      -     1.00    -      -      -      -      -      -      -      -      -      -      -     vsetvli	zero, t0, e32, m2, ta, mu
+ -      -      -      -      -      -      -      -      -      -      -      -     2.00    -      -      -     vmv2r.v	v16, v14
+ -      -      -      -      -      -     0.01   0.99    -      -      -      -      -      -      -      -     slli	t5, t3, 2
+ -      -      -      -      -     0.01   0.99    -      -      -      -      -      -      -      -      -     add	t5, t5, t2
+ -      -      -      -      -      -      -      -      -      -      -      -      -      -     2.00    -     vle32.v	v16, (t5), v0.t
+ -      -      -      -      -      -      -      -      -      -      -     2.00    -      -      -      -     vfadd.vv	v12, v12, v16
+ -      -      -      -      -     0.99    -     0.01    -      -      -      -      -      -      -      -     addi	t4, t4, -1
+ -      -      -      -     0.99    -     0.01    -      -      -      -      -      -      -      -      -     addiw	t3, t3, 256
+ -      -      -      -      -      -     0.99   0.01    -      -      -      -      -      -      -      -     bnez	t4, 0
+ -      -      -      -      -     0.01    -     0.99    -      -      -      -      -      -      -      -     add	t1, t1, a1
+ -      -      -      -     0.01   0.99    -      -      -      -      -      -      -      -      -      -     add	a6, a6, a2
+ -      -      -      -      -      -      -      -      -      -      -      -      -      -      -     2.00   vse32.v	v12, (t1), v0.t
+ -      -      -      -      -      -     1.00    -      -      -      -      -      -      -      -      -     blt	a6, a7, 0
+ -      -      -      -     0.99   0.01    -      -      -      -      -      -      -      -      -      -     sub	t0, a7, a6
+ -      -      -      -     0.01    -      -     0.99    -      -      -      -      -      -      -      -     minu	t0, t0, a2
+ -      -      -      -     1.00    -      -      -      -      -      -      -      -      -      -      -     vsetvli	zero, t0, e64, m4, ta, ma
+ -      -      -      -      -      -      -      -      -      -      -     3.96   0.04    -      -      -     vadd.vx	v12, v8, a6
+ -      -      -      -     1.00    -      -      -      -      -      -      -      -      -      -      -     vsetvli	zero, zero, e32, m2, ta, ma
+ -      -      -      -      -      -      -      -      -      -      -     1.98   0.02    -      -      -     vnsrl.wi	v16, v12, 0
+ -      -      -      -      -      -      -      -      -      -      -     1.98   0.02    -      -      -     vadd.vx	v14, v16, a4
+ -      -      -      -      -      -      -      -      -      -      -     0.02   1.98    -      -      -     vmv.v.i	v12, 0
+ -      -      -      -      -      -      -      -      -      -      -     2.00    -      -      -      -     vmslt.vx	v0, v14, a3
+ -      -      -      -      -      -      -      -      -      -      -     0.02   1.98    -      -      -     vmv.v.i	v14, 0
+ -      -      -      -      -     0.99    -     0.01    -      -      -      -      -      -      -      -     slli	t1, a6, 2
+ -      -      -      -      -      -     0.01   0.99    -      -      -      -      -      -      -      -     add	t2, a0, t1
+ -      -      -      -      -     0.01   0.99    -      -      -      -      -      -      -      -      -     mv	t3, a4
+ -      -      -      -      -     0.99    -     0.01    -      -      -      -      -      -      -      -     mv	t4, a5
+ -      -      -      -     1.00    -      -      -      -      -      -      -      -      -      -      -     vsetvli	zero, t0, e32, m2, ta, mu
+ -      -      -      -      -      -      -      -      -      -      -      -     2.00    -      -      -     vmv2r.v	v16, v14
+ -      -      -      -      -      -     0.01   0.99    -      -      -      -      -      -      -      -     slli	t5, t3, 2
+ -      -      -      -      -     0.01   0.99    -      -      -      -      -      -      -      -      -     add	t5, t5, t2
+ -      -      -      -      -      -      -      -      -      -      -      -      -      -     2.00    -     vle32.v	v16, (t5), v0.t
+ -      -      -      -      -      -      -      -      -      -      -     0.02   1.98    -      -      -     vfadd.vv	v12, v12, v16
+ -      -      -      -      -     0.99    -     0.01    -      -      -      -      -      -      -      -     addi	t4, t4, -1
+ -      -      -      -     0.99    -     0.01    -      -      -      -      -      -      -      -      -     addiw	t3, t3, 256
+ -      -      -      -      -      -     0.99   0.01    -      -      -      -      -      -      -      -     bnez	t4, 0
+ -      -      -      -      -     0.01    -     0.99    -      -      -      -      -      -      -      -     add	t1, t1, a1
+ -      -      -      -     0.01   0.99    -      -      -      -      -      -      -      -      -      -     add	a6, a6, a2
+ -      -      -      -      -      -      -      -      -      -      -      -      -      -      -     2.00   vse32.v	v12, (t1), v0.t
+ -      -      -      -      -      -     1.00    -      -      -      -      -      -      -      -      -     blt	a6, a7, 0
+ -      -      -      -     0.99   0.01    -      -      -      -      -      -      -      -      -      -     sub	t0, a7, a6
+ -      -      -      -      -      -      -     1.00    -      -      -      -      -      -      -      -     minu	t0, t0, a2
+ -      -      -      -     1.00    -      -      -      -      -      -      -      -      -      -      -     vsetvli	zero, t0, e64, m4, ta, ma
+ -      -      -      -      -      -      -      -      -      -      -      -     4.00    -      -      -     vadd.vx	v12, v8, a6
+ -      -      -      -     1.00    -      -      -      -      -      -      -      -      -      -      -     vsetvli	zero, zero, e32, m2, ta, ma
+ -      -      -      -      -      -      -      -      -      -      -     2.00    -      -      -      -     vnsrl.wi	v16, v12, 0
+ -      -      -      -      -      -      -      -      -      -      -     2.00    -      -      -      -     vadd.vx	v14, v16, a4
+ -      -      -      -      -      -      -      -      -      -      -      -     2.00    -      -      -     vmv.v.i	v12, 0
+ -      -      -      -      -      -      -      -      -      -      -     2.00    -      -      -      -     vmslt.vx	v0, v14, a3
+ -      -      -      -      -      -      -      -      -      -      -      -     2.00    -      -      -     vmv.v.i	v14, 0
+ -      -      -      -      -     0.99   0.01    -      -      -      -      -      -      -      -      -     slli	t1, a6, 2
+ -      -      -      -      -     0.01   0.99    -      -      -      -      -      -      -      -      -     add	t2, a0, t1
+ -      -      -      -      -      -      -     1.00    -      -      -      -      -      -      -      -     mv	t3, a4
+ -      -      -      -      -     0.99   0.01    -      -      -      -      -      -      -      -      -     mv	t4, a5
+ -      -      -      -     1.00    -      -      -      -      -      -      -      -      -      -      -     vsetvli	zero, t0, e32, m2, ta, mu
+ -      -      -      -      -      -      -      -      -      -      -      -     2.00    -      -      -     vmv2r.v	v16, v14
+ -      -      -      -      -     0.01    -     0.99    -      -      -      -      -      -      -      -     slli	t5, t3, 2
+ -      -      -      -      -      -     0.99   0.01    -      -      -      -      -      -      -      -     add	t5, t5, t2
+ -      -      -      -      -      -      -      -      -      -      -      -      -      -     2.00    -     vle32.v	v16, (t5), v0.t
+ -      -      -      -      -      -      -      -      -      -      -     2.00    -      -      -      -     vfadd.vv	v12, v12, v16
+ -      -      -      -      -     0.99   0.01    -      -      -      -      -      -      -      -      -     addi	t4, t4, -1
+ -      -      -      -     0.99   0.01    -      -      -      -      -      -      -      -      -      -     addiw	t3, t3, 256
+ -      -      -      -      -      -     0.99   0.01    -      -      -      -      -      -      -      -     bnez	t4, 0
+ -      -      -      -     0.01    -      -     0.99    -      -      -      -      -      -      -      -     add	t1, t1, a1
+ -      -      -      -      -     0.99   0.01    -      -      -      -      -      -      -      -      -     add	a6, a6, a2
+ -      -      -      -      -      -      -      -      -      -      -      -      -      -      -     2.00   vse32.v	v12, (t1), v0.t
+ -      -      -      -      -      -     0.99   0.01    -      -      -      -      -      -      -      -     blt	a6, a7, 0
+ -      -      -      -     0.99   0.01    -      -      -      -      -      -      -      -      -      -     sub	t0, a7, a6
+ -      -      -      -      -      -     0.01   0.99    -      -      -      -      -      -      -      -     minu	t0, t0, a2
+ -      -      -      -     1.00    -      -      -      -      -      -      -      -      -      -      -     vsetvli	zero, t0, e64, m4, ta, ma
+ -      -      -      -      -      -      -      -      -      -      -     3.96   0.04    -      -      -     vadd.vx	v12, v8, a6
+ -      -      -      -     1.00    -      -      -      -      -      -      -      -      -      -      -     vsetvli	zero, zero, e32, m2, ta, ma
+ -      -      -      -      -      -      -      -      -      -      -     2.00    -      -      -      -     vnsrl.wi	v16, v12, 0
+ -      -      -      -      -      -      -      -      -      -      -     2.00    -      -      -      -     vadd.vx	v14, v16, a4
+ -      -      -      -      -      -      -      -      -      -      -     0.02   1.98    -      -      -     vmv.v.i	v12, 0
+ -      -      -      -      -      -      -      -      -      -      -     2.00    -      -      -      -     vmslt.vx	v0, v14, a3
+ -      -      -      -      -      -      -      -      -      -      -      -     2.00    -      -      -     vmv.v.i	v14, 0
+ -      -      -      -      -     1.00    -      -      -      -      -      -      -      -      -      -     slli	t1, a6, 2
+ -      -      -      -      -      -     0.01   0.99    -      -      -      -      -      -      -      -     add	t2, a0, t1
+ -      -      -      -      -      -     0.99   0.01    -      -      -      -      -      -      -      -     mv	t3, a4
+ -      -      -      -      -     1.00    -      -      -      -      -      -      -      -      -      -     mv	t4, a5
+ -      -      -      -     1.00    -      -      -      -      -      -      -      -      -      -      -     vsetvli	zero, t0, e32, m2, ta, mu
+ -      -      -      -      -      -      -      -      -      -      -      -     2.00    -      -      -     vmv2r.v	v16, v14
+ -      -      -      -      -      -      -     1.00    -      -      -      -      -      -      -      -     slli	t5, t3, 2
+ -      -      -      -      -      -     1.00    -      -      -      -      -      -      -      -      -     add	t5, t5, t2
+ -      -      -      -      -      -      -      -      -      -      -      -      -      -     2.00    -     vle32.v	v16, (t5), v0.t
+ -      -      -      -      -      -      -      -      -      -      -      -     2.00    -      -      -     vfadd.vv	v12, v12, v16
+ -      -      -      -      -     1.00    -      -      -      -      -      -      -      -      -      -     addi	t4, t4, -1
+ -      -      -      -     1.00    -      -      -      -      -      -      -      -      -      -      -     addiw	t3, t3, 256
+ -      -      -      -      -      -     0.99   0.01    -      -      -      -      -      -      -      -     bnez	t4, 0
+ -      -      -      -      -      -     0.01   0.99    -      -      -      -      -      -      -      -     add	t1, t1, a1
+ -      -      -      -      -     1.00    -      -      -      -      -      -      -      -      -      -     add	a6, a6, a2
+ -      -      -      -      -      -      -      -      -      -      -      -      -      -      -     2.00   vse32.v	v12, (t1), v0.t
+ -      -      -      -      -      -     0.99   0.01    -      -      -      -      -      -      -      -     blt	a6, a7, 0
+ -      -      -      -     1.00    -      -      -      -      -      -      -      -      -      -      -     sub	t0, a7, a6
+ -      -      -      -      -      -     0.01   0.99    -      -      -      -      -      -      -      -     minu	t0, t0, a2
+ -      -      -      -     1.00    -      -      -      -      -      -      -      -      -      -      -     vsetvli	zero, t0, e64, m4, ta, ma
+ -      -      -      -      -      -      -      -      -      -      -      -     4.00    -      -      -     vadd.vx	v12, v8, a6
+ -      -      -      -     1.00    -      -      -      -      -      -      -      -      -      -      -     vsetvli	zero, zero, e32, m2, ta, ma
+ -      -      -      -      -      -      -      -      -      -      -     2.00    -      -      -      -     vnsrl.wi	v16, v12, 0
+ -      -      -      -      -      -      -      -      -      -      -     2.00    -      -      -      -     vadd.vx	v14, v16, a4
+ -      -      -      -      -      -      -      -      -      -      -      -     2.00    -      -      -     vmv.v.i	v12, 0
+ -      -      -      -      -      -      -      -      -      -      -     2.00    -      -      -      -     vmslt.vx	v0, v14, a3
+ -      -      -      -      -      -      -      -      -      -      -      -     2.00    -      -      -     vmv.v.i	v14, 0
+ -      -      -      -      -     1.00    -      -      -      -      -      -      -      -      -      -     slli	t1, a6, 2
+ -      -      -      -      -     0.01   0.99    -      -      -      -      -      -      -      -      -     add	t2, a0, t1
+ -      -      -      -      -      -      -     1.00    -      -      -      -      -      -      -      -     mv	t3, a4
+ -      -      -      -      -     0.99   0.01    -      -      -      -      -      -      -      -      -     mv	t4, a5
+ -      -      -      -     1.00    -      -      -      -      -      -      -      -      -      -      -     vsetvli	zero, t0, e32, m2, ta, mu
+ -      -      -      -      -      -      -      -      -      -      -      -     2.00    -      -      -     vmv2r.v	v16, v14
+ -      -      -      -      -      -      -     1.00    -      -      -      -      -      -      -      -     slli	t5, t3, 2
+ -      -      -      -      -      -     1.00    -      -      -      -      -      -      -      -      -     add	t5, t5, t2
+ -      -      -      -      -      -      -      -      -      -      -      -      -      -     2.00    -     vle32.v	v16, (t5), v0.t
+ -      -      -      -      -      -      -      -      -      -      -     2.00    -      -      -      -     vfadd.vv	v12, v12, v16
+ -      -      -      -      -     1.00    -      -      -      -      -      -      -      -      -      -     addi	t4, t4, -1
+ -      -      -      -     1.00    -      -      -      -      -      -      -      -      -      -      -     addiw	t3, t3, 256
+ -      -      -      -      -      -     0.99   0.01    -      -      -      -      -      -      -      -     bnez	t4, 0
+ -      -      -      -      -      -     0.01   0.99    -      -      -      -      -      -      -      -     add	t1, t1, a1
+ -      -      -      -      -     1.00    -      -      -      -      -      -      -      -      -      -     add	a6, a6, a2
+ -      -      -      -      -      -      -      -      -      -      -      -      -      -      -     2.00   vse32.v	v12, (t1), v0.t
+ -      -      -      -      -      -     0.99   0.01    -      -      -      -      -      -      -      -     blt	a6, a7, 0
+ -      -      -      -     1.00    -      -      -      -      -      -      -      -      -      -      -     sub	t0, a7, a6
+ -      -      -      -      -      -     0.01   0.99    -      -      -      -      -      -      -      -     minu	t0, t0, a2
+ -      -      -      -     1.00    -      -      -      -      -      -      -      -      -      -      -     vsetvli	zero, t0, e64, m4, ta, ma
+ -      -      -      -      -      -      -      -      -      -      -     4.00    -      -      -      -     vadd.vx	v12, v8, a6
+ -      -      -      -     1.00    -      -      -      -      -      -      -      -      -      -      -     vsetvli	zero, zero, e32, m2, ta, ma
+ -      -      -      -      -      -      -      -      -      -      -     2.00    -      -      -      -     vnsrl.wi	v16, v12, 0
+ -      -      -      -      -      -      -      -      -      -      -     2.00    -      -      -      -     vadd.vx	v14, v16, a4
+ -      -      -      -      -      -      -      -      -      -      -      -     2.00    -      -      -     vmv.v.i	v12, 0
+ -      -      -      -      -      -      -      -      -      -      -     2.00    -      -      -      -     vmslt.vx	v0, v14, a3
+ -      -      -      -      -      -      -      -      -      -      -      -     2.00    -      -      -     vmv.v.i	v14, 0
+ -      -      -      -      -     1.00    -      -      -      -      -      -      -      -      -      -     slli	t1, a6, 2
+ -      -      -      -      -      -      -     1.00    -      -      -      -      -      -      -      -     add	t2, a0, t1
+ -      -      -      -      -      -     1.00    -      -      -      -      -      -      -      -      -     mv	t3, a4
+ -      -      -      -      -     1.00    -      -      -      -      -      -      -      -      -      -     mv	t4, a5
+ -      -      -      -     1.00    -      -      -      -      -      -      -      -      -      -      -     vsetvli	zero, t0, e32, m2, ta, mu
+ -      -      -      -      -      -      -      -      -      -      -      -     2.00    -      -      -     vmv2r.v	v16, v14
+ -      -      -      -      -      -      -     1.00    -      -      -      -      -      -      -      -     slli	t5, t3, 2
+ -      -      -      -      -      -     1.00    -      -      -      -      -      -      -      -      -     add	t5, t5, t2
+ -      -      -      -      -      -      -      -      -      -      -      -      -      -     2.00    -     vle32.v	v16, (t5), v0.t
+ -      -      -      -      -      -      -      -      -      -      -      -     2.00    -      -      -     vfadd.vv	v12, v12, v16
+ -      -      -      -      -     1.00    -      -      -      -      -      -      -      -      -      -     addi	t4, t4, -1
+ -      -      -      -     1.00    -      -      -      -      -      -      -      -      -      -      -     addiw	t3, t3, 256
+ -      -      -      -      -      -     0.99   0.01    -      -      -      -      -      -      -      -     bnez	t4, 0
+ -      -      -      -      -      -     0.01   0.99    -      -      -      -      -      -      -      -     add	t1, t1, a1
+ -      -      -      -      -     1.00    -      -      -      -      -      -      -      -      -      -     add	a6, a6, a2
+ -      -      -      -      -      -      -      -      -      -      -      -      -      -      -     2.00   vse32.v	v12, (t1), v0.t
+ -      -      -      -      -      -     0.99   0.01    -      -      -      -      -      -      -      -     blt	a6, a7, 0
+ -      -      -      -     1.00    -      -      -      -      -      -      -      -      -      -      -     sub	t0, a7, a6
+ -      -      -      -      -      -     0.01   0.99    -      -      -      -      -      -      -      -     minu	t0, t0, a2
+ -      -      -      -     1.00    -      -      -      -      -      -      -      -      -      -      -     vsetvli	zero, t0, e64, m4, ta, ma
+ -      -      -      -      -      -      -      -      -      -      -      -     4.00    -      -      -     vadd.vx	v12, v8, a6
+ -      -      -      -     1.00    -      -      -      -      -      -      -      -      -      -      -     vsetvli	zero, zero, e32, m2, ta, ma
+ -      -      -      -      -      -      -      -      -      -      -     2.00    -      -      -      -     vnsrl.wi	v16, v12, 0
+ -      -      -      -      -      -      -      -      -      -      -     2.00    -      -      -      -     vadd.vx	v14, v16, a4
+ -      -      -      -      -      -      -      -      -      -      -      -     2.00    -      -      -     vmv.v.i	v12, 0
+ -      -      -      -      -      -      -      -      -      -      -     2.00    -      -      -      -     vmslt.vx	v0, v14, a3
+ -      -      -      -      -      -      -      -      -      -      -      -     2.00    -      -      -     vmv.v.i	v14, 0
+ -      -      -      -      -     1.00    -      -      -      -      -      -      -      -      -      -     slli	t1, a6, 2
+ -      -      -      -      -      -     0.99   0.01    -      -      -      -      -      -      -      -     add	t2, a0, t1
+ -      -      -      -      -      -     0.01   0.99    -      -      -      -      -      -      -      -     mv	t3, a4
+ -      -      -      -      -     1.00    -      -      -      -      -      -      -      -      -      -     mv	t4, a5
+ -      -      -      -     1.00    -      -      -      -      -      -      -      -      -      -      -     vsetvli	zero, t0, e32, m2, ta, mu
+ -      -      -      -      -      -      -      -      -      -      -      -     2.00    -      -      -     vmv2r.v	v16, v14
+ -      -      -      -      -      -      -     1.00    -      -      -      -      -      -      -      -     slli	t5, t3, 2
+ -      -      -      -      -      -     1.00    -      -      -      -      -      -      -      -      -     add	t5, t5, t2
+ -      -      -      -      -      -      -      -      -      -      -      -      -      -     2.00    -     vle32.v	v16, (t5), v0.t
+ -      -      -      -      -      -      -      -      -      -      -     2.00    -      -      -      -     vfadd.vv	v12, v12, v16
+ -      -      -      -      -     1.00    -      -      -      -      -      -      -      -      -      -     addi	t4, t4, -1
+ -      -      -      -     1.00    -      -      -      -      -      -      -      -      -      -      -     addiw	t3, t3, 256
+ -      -      -      -      -      -     1.00    -      -      -      -      -      -      -      -      -     bnez	t4, 0
+ -      -      -      -      -      -      -     1.00    -      -      -      -      -      -      -      -     add	t1, t1, a1
+ -      -      -      -      -     1.00    -      -      -      -      -      -      -      -      -      -     add	a6, a6, a2
+ -      -      -      -      -      -      -      -      -      -      -      -      -      -      -     2.00   vse32.v	v12, (t1), v0.t
+ -      -      -      -      -      -     0.99   0.01    -      -      -      -      -      -      -      -     blt	a6, a7, 0
+ -      -      -      -     1.00    -      -      -      -      -      -      -      -      -      -      -     sub	t0, a7, a6
+ -      -      -      -      -      -     0.01   0.99    -      -      -      -      -      -      -      -     minu	t0, t0, a2
+ -      -      -      -     1.00    -      -      -      -      -      -      -      -      -      -      -     vsetvli	zero, t0, e64, m4, ta, ma
+ -      -      -      -      -      -      -      -      -      -      -     4.00    -      -      -      -     vadd.vx	v12, v8, a6
+ -      -      -      -     1.00    -      -      -      -      -      -      -      -      -      -      -     vsetvli	zero, zero, e32, m2, ta, ma
+ -      -      -      -      -      -      -      -      -      -      -     2.00    -      -      -      -     vnsrl.wi	v16, v12, 0
+ -      -      -      -      -      -      -      -      -      -      -     2.00    -      -      -      -     vadd.vx	v14, v16, a4
+ -      -      -      -      -      -      -      -      -      -      -      -     2.00    -      -      -     vmv.v.i	v12, 0
+ -      -      -      -      -      -      -      -      -      -      -     2.00    -      -      -      -     vmslt.vx	v0, v14, a3
+ -      -      -      -      -      -      -      -      -      -      -      -     2.00    -      -      -     vmv.v.i	v14, 0
+ -      -      -      -      -     1.00    -      -      -      -      -      -      -      -      -      -     slli	t1, a6, 2
+ -      -      -      -      -      -     1.00    -      -      -      -      -      -      -      -      -     add	t2, a0, t1
+ -      -      -      -      -      -      -     1.00    -      -      -      -      -      -      -      -     mv	t3, a4
+ -      -      -      -      -     1.00    -      -      -      -      -      -      -      -      -      -     mv	t4, a5
+ -      -      -      -     1.00    -      -      -      -      -      -      -      -      -      -      -     vsetvli	zero, t0, e32, m2, ta, mu
+ -      -      -      -      -      -      -      -      -      -      -      -     2.00    -      -      -     vmv2r.v	v16, v14
+ -      -      -      -      -      -      -     1.00    -      -      -      -      -      -      -      -     slli	t5, t3, 2
+ -      -      -      -      -      -     1.00    -      -      -      -      -      -      -      -      -     add	t5, t5, t2
+ -      -      -      -      -      -      -      -      -      -      -      -      -      -     2.00    -     vle32.v	v16, (t5), v0.t
+ -      -      -      -      -      -      -      -      -      -      -      -     2.00    -      -      -     vfadd.vv	v12, v12, v16
+ -      -      -      -      -     1.00    -      -      -      -      -      -      -      -      -      -     addi	t4, t4, -1
+ -      -      -      -     1.00    -      -      -      -      -      -      -      -      -      -      -     addiw	t3, t3, 256
+ -      -      -      -      -      -     0.99   0.01    -      -      -      -      -      -      -      -     bnez	t4, 0
+ -      -      -      -      -      -     0.01   0.99    -      -      -      -      -      -      -      -     add	t1, t1, a1
+ -      -      -      -      -     1.00    -      -      -      -      -      -      -      -      -      -     add	a6, a6, a2
+ -      -      -      -      -      -      -      -      -      -      -      -      -      -      -     2.00   vse32.v	v12, (t1), v0.t
+ -      -      -      -      -      -     0.99   0.01    -      -      -      -      -      -      -      -     blt	a6, a7, 0
+ -      -      -      -     1.00    -      -      -      -      -      -      -      -      -      -      -     sub	t0, a7, a6
+ -      -      -      -      -      -     0.01   0.99    -      -      -      -      -      -      -      -     minu	t0, t0, a2
+ -      -      -      -     1.00    -      -      -      -      -      -      -      -      -      -      -     vsetvli	zero, t0, e64, m4, ta, ma
+ -      -      -      -      -      -      -      -      -      -      -      -     4.00    -      -      -     vadd.vx	v12, v8, a6
+ -      -      -      -     1.00    -      -      -      -      -      -      -      -      -      -      -     vsetvli	zero, zero, e32, m2, ta, ma
+ -      -      -      -      -      -      -      -      -      -      -     2.00    -      -      -      -     vnsrl.wi	v16, v12, 0
+ -      -      -      -      -      -      -      -      -      -      -     2.00    -      -      -      -     vadd.vx	v14, v16, a4
+ -      -      -      -      -      -      -      -      -      -      -      -     2.00    -      -      -     vmv.v.i	v12, 0
+ -      -      -      -      -      -      -      -      -      -      -     2.00    -      -      -      -     vmslt.vx	v0, v14, a3
+ -      -      -      -      -      -      -      -      -      -      -      -     2.00    -      -      -     vmv.v.i	v14, 0
+ -      -      -      -      -     1.00    -      -      -      -      -      -      -      -      -      -     slli	t1, a6, 2
+ -      -      -      -      -     1.00    -      -      -      -      -      -      -      -      -      -     add	t2, a0, t1
+ -      -      -      -      -      -      -     1.00    -      -      -      -      -      -      -      -     mv	t3, a4
+ -      -      -      -      -      -     1.00    -      -      -      -      -      -      -      -      -     mv	t4, a5
+ -      -      -      -     1.00    -      -      -      -      -      -      -      -      -      -      -     vsetvli	zero, t0, e32, m2, ta, mu
+ -      -      -      -      -      -      -      -      -      -      -      -     2.00    -      -      -     vmv2r.v	v16, v14
+ -      -      -      -      -      -      -     1.00    -      -      -      -      -      -      -      -     slli	t5, t3, 2
+ -      -      -      -      -      -     1.00    -      -      -      -      -      -      -      -      -     add	t5, t5, t2
+ -      -      -      -      -      -      -      -      -      -      -      -      -      -     2.00    -     vle32.v	v16, (t5), v0.t
+ -      -      -      -      -      -      -      -      -      -      -     2.00    -      -      -      -     vfadd.vv	v12, v12, v16
+ -      -      -      -      -     1.00    -      -      -      -      -      -      -      -      -      -     addi	t4, t4, -1
+ -      -      -      -     1.00    -      -      -      -      -      -      -      -      -      -      -     addiw	t3, t3, 256
+ -      -      -      -      -      -     0.99   0.01    -      -      -      -      -      -      -      -     bnez	t4, 0
+ -      -      -      -      -      -     0.01   0.99    -      -      -      -      -      -      -      -     add	t1, t1, a1
+ -      -      -      -      -     1.00    -      -      -      -      -      -      -      -      -      -     add	a6, a6, a2
+ -      -      -      -      -      -      -      -      -      -      -      -      -      -      -     2.00   vse32.v	v12, (t1), v0.t
+ -      -      -      -      -      -     0.99   0.01    -      -      -      -      -      -      -      -     blt	a6, a7, 0
+ -      -      -      -     1.00    -      -      -      -      -      -      -      -      -      -      -     sub	t0, a7, a6
+ -      -      -      -      -      -     0.01   0.99    -      -      -      -      -      -      -      -     minu	t0, t0, a2
+ -      -      -      -     1.00    -      -      -      -      -      -      -      -      -      -      -     vsetvli	zero, t0, e64, m4, ta, ma
+ -      -      -      -      -      -      -      -      -      -      -     4.00    -      -      -      -     vadd.vx	v12, v8, a6
+ -      -      -      -     1.00    -      -      -      -      -      -      -      -      -      -      -     vsetvli	zero, zero, e32, m2, ta, ma
+ -      -      -      -      -      -      -      -      -      -      -     2.00    -      -      -      -     vnsrl.wi	v16, v12, 0
+ -      -      -      -      -      -      -      -      -      -      -     2.00    -      -      -      -     vadd.vx	v14, v16, a4
+ -      -      -      -      -      -      -      -      -      -      -      -     2.00    -      -      -     vmv.v.i	v12, 0
+ -      -      -      -      -      -      -      -      -      -      -     2.00    -      -      -      -     vmslt.vx	v0, v14, a3
+ -      -      -      -      -      -      -      -      -      -      -      -     2.00    -      -      -     vmv.v.i	v14, 0
+ -      -      -      -      -     1.00    -      -      -      -      -      -      -      -      -      -     slli	t1, a6, 2
+ -      -      -      -      -      -     0.99   0.01    -      -      -      -      -      -      -      -     add	t2, a0, t1
+ -      -      -      -      -      -     0.01   0.99    -      -      -      -      -      -      -      -     mv	t3, a4
+ -      -      -      -      -     1.00    -      -      -      -      -      -      -      -      -      -     mv	t4, a5
+ -      -      -      -     1.00    -      -      -      -      -      -      -      -      -      -      -     vsetvli	zero, t0, e32, m2, ta, mu
+ -      -      -      -      -      -      -      -      -      -      -      -     2.00    -      -      -     vmv2r.v	v16, v14
+ -      -      -      -      -      -      -     1.00    -      -      -      -      -      -      -      -     slli	t5, t3, 2
+ -      -      -      -      -      -     1.00    -      -      -      -      -      -      -      -      -     add	t5, t5, t2
+ -      -      -      -      -      -      -      -      -      -      -      -      -      -     2.00    -     vle32.v	v16, (t5), v0.t
+ -      -      -      -      -      -      -      -      -      -      -      -     2.00    -      -      -     vfadd.vv	v12, v12, v16
+ -      -      -      -      -     1.00    -      -      -      -      -      -      -      -      -      -     addi	t4, t4, -1
+ -      -      -      -     1.00    -      -      -      -      -      -      -      -      -      -      -     addiw	t3, t3, 256
+ -      -      -      -      -      -     0.99   0.01    -      -      -      -      -      -      -      -     bnez	t4, 0
+ -      -      -      -      -      -     0.01   0.99    -      -      -      -      -      -      -      -     add	t1, t1, a1
+ -      -      -      -      -     1.00    -      -      -      -      -      -      -      -      -      -     add	a6, a6, a2
+ -      -      -      -      -      -      -      -      -      -      -      -      -      -      -     2.00   vse32.v	v12, (t1), v0.t
+ -      -      -      -      -      -     0.99   0.01    -      -      -      -      -      -      -      -     blt	a6, a7, 0
+ -      -      -      -     1.00    -      -      -      -      -      -      -      -      -      -      -     sub	t0, a7, a6
+ -      -      -      -      -      -     0.01   0.99    -      -      -      -      -      -      -      -     minu	t0, t0, a2
+ -      -      -      -     1.00    -      -      -      -      -      -      -      -      -      -      -     vsetvli	zero, t0, e64, m4, ta, ma
+ -      -      -      -      -      -      -      -      -      -      -      -     4.00    -      -      -     vadd.vx	v12, v8, a6
+ -      -      -      -     1.00    -      -      -      -      -      -      -      -      -      -      -     vsetvli	zero, zero, e32, m2, ta, ma
+ -      -      -      -      -      -      -      -      -      -      -     2.00    -      -      -      -     vnsrl.wi	v16, v12, 0
+ -      -      -      -      -      -      -      -      -      -      -     2.00    -      -      -      -     vadd.vx	v14, v16, a4
+ -      -      -      -      -      -      -      -      -      -      -      -     2.00    -      -      -     vmv.v.i	v12, 0
+ -      -      -      -      -      -      -      -      -      -      -     2.00    -      -      -      -     vmslt.vx	v0, v14, a3
+ -      -      -      -      -      -      -      -      -      -      -      -     2.00    -      -      -     vmv.v.i	v14, 0
+ -      -      -      -      -     1.00    -      -      -      -      -      -      -      -      -      -     slli	t1, a6, 2
+ -      -      -      -      -     0.99    -     0.01    -      -      -      -      -      -      -      -     add	t2, a0, t1
+ -      -      -      -      -      -     0.01   0.99    -      -      -      -      -      -      -      -     mv	t3, a4
+ -      -      -      -      -     0.01   0.99    -      -      -      -      -      -      -      -      -     mv	t4, a5
+ -      -      -      -     1.00    -      -      -      -      -      -      -      -      -      -      -     vsetvli	zero, t0, e32, m2, ta, mu
+ -      -      -      -      -      -      -      -      -      -      -      -     2.00    -      -      -     vmv2r.v	v16, v14
+ -      -      -      -      -      -      -     1.00    -      -      -      -      -      -      -      -     slli	t5, t3, 2
+ -      -      -      -      -      -     1.00    -      -      -      -      -      -      -      -      -     add	t5, t5, t2
+ -      -      -      -      -      -      -      -      -      -      -      -      -      -     2.00    -     vle32.v	v16, (t5), v0.t
+ -      -      -      -      -      -      -      -      -      -      -     2.00    -      -      -      -     vfadd.vv	v12, v12, v16
+ -      -      -      -      -     1.00    -      -      -      -      -      -      -      -      -      -     addi	t4, t4, -1
+ -      -      -      -     1.00    -      -      -      -      -      -      -      -      -      -      -     addiw	t3, t3, 256
+ -      -      -      -      -      -     1.00    -      -      -      -      -      -      -      -      -     bnez	t4, 0
+ -      -      -      -      -      -      -     1.00    -      -      -      -      -      -      -      -     add	t1, t1, a1
+ -      -      -      -      -     1.00    -      -      -      -      -      -      -      -      -      -     add	a6, a6, a2
+ -      -      -      -      -      -      -      -      -      -      -      -      -      -      -     2.00   vse32.v	v12, (t1), v0.t
+ -      -      -      -      -      -     0.99   0.01    -      -      -      -      -      -      -      -     blt	a6, a7, 0
+ -      -      -      -     1.00    -      -      -      -      -      -      -      -      -      -      -     sub	t0, a7, a6
+ -      -      -      -      -      -     0.01   0.99    -      -      -      -      -      -      -      -     minu	t0, t0, a2
+ -      -      -      -     1.00    -      -      -      -      -      -      -      -      -      -      -     vsetvli	zero, t0, e64, m4, ta, ma
+ -      -      -      -      -      -      -      -      -      -      -     4.00    -      -      -      -     vadd.vx	v12, v8, a6
+ -      -      -      -     1.00    -      -      -      -      -      -      -      -      -      -      -     vsetvli	zero, zero, e32, m2, ta, ma
+ -      -      -      -      -      -      -      -      -      -      -     2.00    -      -      -      -     vnsrl.wi	v16, v12, 0
+ -      -      -      -      -      -      -      -      -      -      -     2.00    -      -      -      -     vadd.vx	v14, v16, a4
+ -      -      -      -      -      -      -      -      -      -      -      -     2.00    -      -      -     vmv.v.i	v12, 0
+ -      -      -      -      -      -      -      -      -      -      -     2.00    -      -      -      -     vmslt.vx	v0, v14, a3
+ -      -      -      -      -      -      -      -      -      -      -      -     2.00    -      -      -     vmv.v.i	v14, 0
+ -      -      -      -      -     1.00    -      -      -      -      -      -      -      -      -      -     slli	t1, a6, 2
+ -      -      -      -      -      -     1.00    -      -      -      -      -      -      -      -      -     add	t2, a0, t1
+ -      -      -      -      -      -      -     1.00    -      -      -      -      -      -      -      -     mv	t3, a4
+ -      -      -      -      -     1.00    -      -      -      -      -      -      -      -      -      -     mv	t4, a5
+ -      -      -      -     1.00    -      -      -      -      -      -      -      -      -      -      -     vsetvli	zero, t0, e32, m2, ta, mu
+ -      -      -      -      -      -      -      -      -      -      -      -     2.00    -      -      -     vmv2r.v	v16, v14
+ -      -      -      -      -      -      -     1.00    -      -      -      -      -      -      -      -     slli	t5, t3, 2
+ -      -      -      -      -      -     1.00    -      -      -      -      -      -      -      -      -     add	t5, t5, t2
+ -      -      -      -      -      -      -      -      -      -      -      -      -      -     2.00    -     vle32.v	v16, (t5), v0.t
+ -      -      -      -      -      -      -      -      -      -      -      -     2.00    -      -      -     vfadd.vv	v12, v12, v16
+ -      -      -      -      -     1.00    -      -      -      -      -      -      -      -      -      -     addi	t4, t4, -1
+ -      -      -      -     1.00    -      -      -      -      -      -      -      -      -      -      -     addiw	t3, t3, 256
+ -      -      -      -      -      -     0.99   0.01    -      -      -      -      -      -      -      -     bnez	t4, 0
+ -      -      -      -      -      -     0.01   0.99    -      -      -      -      -      -      -      -     add	t1, t1, a1
+ -      -      -      -      -     1.00    -      -      -      -      -      -      -      -      -      -     add	a6, a6, a2
+ -      -      -      -      -      -      -      -      -      -      -      -      -      -      -     2.00   vse32.v	v12, (t1), v0.t
+ -      -      -      -      -      -     0.99   0.01    -      -      -      -      -      -      -      -     blt	a6, a7, 0
+ -      -      -      -     1.00    -      -      -      -      -      -      -      -      -      -      -     sub	t0, a7, a6
+ -      -      -      -      -      -     0.01   0.99    -      -      -      -      -      -      -      -     minu	t0, t0, a2
+ -      -      -      -     1.00    -      -      -      -      -      -      -      -      -      -      -     vsetvli	zero, t0, e64, m4, ta, ma
+ -      -      -      -      -      -      -      -      -      -      -      -     4.00    -      -      -     vadd.vx	v12, v8, a6
+ -      -      -      -     1.00    -      -      -      -      -      -      -      -      -      -      -     vsetvli	zero, zero, e32, m2, ta, ma
+ -      -      -      -      -      -      -      -      -      -      -     2.00    -      -      -      -     vnsrl.wi	v16, v12, 0
+ -      -      -      -      -      -      -      -      -      -      -     2.00    -      -      -      -     vadd.vx	v14, v16, a4
+ -      -      -      -      -      -      -      -      -      -      -      -     2.00    -      -      -     vmv.v.i	v12, 0
+ -      -      -      -      -      -      -      -      -      -      -     2.00    -      -      -      -     vmslt.vx	v0, v14, a3
+ -      -      -      -      -      -      -      -      -      -      -      -     2.00    -      -      -     vmv.v.i	v14, 0
+ -      -      -      -      -     1.00    -      -      -      -      -      -      -      -      -      -     slli	t1, a6, 2
+ -      -      -      -      -     1.00    -      -      -      -      -      -      -      -      -      -     add	t2, a0, t1
+ -      -      -      -      -      -      -     1.00    -      -      -      -      -      -      -      -     mv	t3, a4
+ -      -      -      -      -      -     1.00    -      -      -      -      -      -      -      -      -     mv	t4, a5
+ -      -      -      -     1.00    -      -      -      -      -      -      -      -      -      -      -     vsetvli	zero, t0, e32, m2, ta, mu
+ -      -      -      -      -      -      -      -      -      -      -      -     2.00    -      -      -     vmv2r.v	v16, v14
+ -      -      -      -      -      -      -     1.00    -      -      -      -      -      -      -      -     slli	t5, t3, 2
+ -      -      -      -      -      -     1.00    -      -      -      -      -      -      -      -      -     add	t5, t5, t2
+ -      -      -      -      -      -      -      -      -      -      -      -      -      -     2.00    -     vle32.v	v16, (t5), v0.t
+ -      -      -      -      -      -      -      -      -      -      -     2.00    -      -      -      -     vfadd.vv	v12, v12, v16
+ -      -      -      -      -     1.00    -      -      -      -      -      -      -      -      -      -     addi	t4, t4, -1
+ -      -      -      -     1.00    -      -      -      -      -      -      -      -      -      -      -     addiw	t3, t3, 256
+ -      -      -      -      -      -     0.99   0.01    -      -      -      -      -      -      -      -     bnez	t4, 0
+ -      -      -      -      -      -     0.01   0.99    -      -      -      -      -      -      -      -     add	t1, t1, a1
+ -      -      -      -      -     1.00    -      -      -      -      -      -      -      -      -      -     add	a6, a6, a2
+ -      -      -      -      -      -      -      -      -      -      -      -      -      -      -     2.00   vse32.v	v12, (t1), v0.t
+ -      -      -      -      -      -     0.99   0.01    -      -      -      -      -      -      -      -     blt	a6, a7, 0
+ -      -      -      -     1.00    -      -      -      -      -      -      -      -      -      -      -     sub	t0, a7, a6
+ -      -      -      -      -      -     0.01   0.99    -      -      -      -      -      -      -      -     minu	t0, t0, a2
+ -      -      -      -     1.00    -      -      -      -      -      -      -      -      -      -      -     vsetvli	zero, t0, e64, m4, ta, ma
+ -      -      -      -      -      -      -      -      -      -      -     4.00    -      -      -      -     vadd.vx	v12, v8, a6
+ -      -      -      -     1.00    -      -      -      -      -      -      -      -      -      -      -     vsetvli	zero, zero, e32, m2, ta, ma
+ -      -      -      -      -      -      -      -      -      -      -     2.00    -      -      -      -     vnsrl.wi	v16, v12, 0
+ -      -      -      -      -      -      -      -      -      -      -     2.00    -      -      -      -     vadd.vx	v14, v16, a4
+ -      -      -      -      -      -      -      -      -      -      -      -     2.00    -      -      -     vmv.v.i	v12, 0
+ -      -      -      -      -      -      -      -      -      -      -     2.00    -      -      -      -     vmslt.vx	v0, v14, a3
+ -      -      -      -      -      -      -      -      -      -      -      -     2.00    -      -      -     vmv.v.i	v14, 0
+ -      -      -      -      -     1.00    -      -      -      -      -      -      -      -      -      -     slli	t1, a6, 2
+ -      -      -      -      -      -     0.99   0.01    -      -      -      -      -      -      -      -     add	t2, a0, t1
+ -      -      -      -      -      -     0.01   0.99    -      -      -      -      -      -      -      -     mv	t3, a4
+ -      -      -      -      -     1.00    -      -      -      -      -      -      -      -      -      -     mv	t4, a5
+ -      -      -      -     1.00    -      -      -      -      -      -      -      -      -      -      -     vsetvli	zero, t0, e32, m2, ta, mu
+ -      -      -      -      -      -      -      -      -      -      -      -     2.00    -      -      -     vmv2r.v	v16, v14
+ -      -      -      -      -      -      -     1.00    -      -      -      -      -      -      -      -     slli	t5, t3, 2
+ -      -      -      -      -      -     1.00    -      -      -      -      -      -      -      -      -     add	t5, t5, t2
+ -      -      -      -      -      -      -      -      -      -      -      -      -      -     2.00    -     vle32.v	v16, (t5), v0.t
+ -      -      -      -      -      -      -      -      -      -      -      -     2.00    -      -      -     vfadd.vv	v12, v12, v16
+ -      -      -      -      -     1.00    -      -      -      -      -      -      -      -      -      -     addi	t4, t4, -1
+ -      -      -      -     1.00    -      -      -      -      -      -      -      -      -      -      -     addiw	t3, t3, 256
+ -      -      -      -      -      -     0.99   0.01    -      -      -      -      -      -      -      -     bnez	t4, 0
+ -      -      -      -      -      -     0.01   0.99    -      -      -      -      -      -      -      -     add	t1, t1, a1
+ -      -      -      -      -     1.00    -      -      -      -      -      -      -      -      -      -     add	a6, a6, a2
+ -      -      -      -      -      -      -      -      -      -      -      -      -      -      -     2.00   vse32.v	v12, (t1), v0.t
+ -      -      -      -      -      -     0.99   0.01    -      -      -      -      -      -      -      -     blt	a6, a7, 0
+ -      -      -      -     1.00    -      -      -      -      -      -      -      -      -      -      -     sub	t0, a7, a6
+ -      -      -      -      -      -     0.01   0.99    -      -      -      -      -      -      -      -     minu	t0, t0, a2
+ -      -      -      -     1.00    -      -      -      -      -      -      -      -      -      -      -     vsetvli	zero, t0, e64, m4, ta, ma
+ -      -      -      -      -      -      -      -      -      -      -      -     4.00    -      -      -     vadd.vx	v12, v8, a6
+ -      -      -      -     1.00    -      -      -      -      -      -      -      -      -      -      -     vsetvli	zero, zero, e32, m2, ta, ma
+ -      -      -      -      -      -      -      -      -      -      -     2.00    -      -      -      -     vnsrl.wi	v16, v12, 0
+ -      -      -      -      -      -      -      -      -      -      -     2.00    -      -      -      -     vadd.vx	v14, v16, a4
+ -      -      -      -      -      -      -      -      -      -      -      -     2.00    -      -      -     vmv.v.i	v12, 0
+ -      -      -      -      -      -      -      -      -      -      -     2.00    -      -      -      -     vmslt.vx	v0, v14, a3
+ -      -      -      -      -      -      -      -      -      -      -      -     2.00    -      -      -     vmv.v.i	v14, 0
+ -      -      -      -      -     1.00    -      -      -      -      -      -      -      -      -      -     slli	t1, a6, 2
+ -      -      -      -      -     0.99    -     0.01    -      -      -      -      -      -      -      -     add	t2, a0, t1
+ -      -      -      -      -      -     0.01   0.99    -      -      -      -      -      -      -      -     mv	t3, a4
+ -      -      -      -      -     0.01   0.99    -      -      -      -      -      -      -      -      -     mv	t4, a5
+ -      -      -      -     1.00    -      -      -      -      -      -      -      -      -      -      -     vsetvli	zero, t0, e32, m2, ta, mu
+ -      -      -      -      -      -      -      -      -      -      -      -     2.00    -      -      -     vmv2r.v	v16, v14
+ -      -      -      -      -      -      -     1.00    -      -      -      -      -      -      -      -     slli	t5, t3, 2
+ -      -      -      -      -      -     1.00    -      -      -      -      -      -      -      -      -     add	t5, t5, t2
+ -      -      -      -      -      -      -      -      -      -      -      -      -      -     2.00    -     vle32.v	v16, (t5), v0.t
+ -      -      -      -      -      -      -      -      -      -      -     2.00    -      -      -      -     vfadd.vv	v12, v12, v16
+ -      -      -      -      -     1.00    -      -      -      -      -      -      -      -      -      -     addi	t4, t4, -1
+ -      -      -      -     1.00    -      -      -      -      -      -      -      -      -      -      -     addiw	t3, t3, 256
+ -      -      -      -      -      -     1.00    -      -      -      -      -      -      -      -      -     bnez	t4, 0
+ -      -      -      -      -      -      -     1.00    -      -      -      -      -      -      -      -     add	t1, t1, a1
+ -      -      -      -      -     1.00    -      -      -      -      -      -      -      -      -      -     add	a6, a6, a2
+ -      -      -      -      -      -      -      -      -      -      -      -      -      -      -     2.00   vse32.v	v12, (t1), v0.t
+ -      -      -      -      -      -     0.99   0.01    -      -      -      -      -      -      -      -     blt	a6, a7, 0
+ -      -      -      -     1.00    -      -      -      -      -      -      -      -      -      -      -     sub	t0, a7, a6
+ -      -      -      -      -      -     0.01   0.99    -      -      -      -      -      -      -      -     minu	t0, t0, a2
+ -      -      -      -     1.00    -      -      -      -      -      -      -      -      -      -      -     vsetvli	zero, t0, e64, m4, ta, ma
+ -      -      -      -      -      -      -      -      -      -      -     4.00    -      -      -      -     vadd.vx	v12, v8, a6
+ -      -      -      -     1.00    -      -      -      -      -      -      -      -      -      -      -     vsetvli	zero, zero, e32, m2, ta, ma
+ -      -      -      -      -      -      -      -      -      -      -     2.00    -      -      -      -     vnsrl.wi	v16, v12, 0
+ -      -      -      -      -      -      -      -      -      -      -     2.00    -      -      -      -     vadd.vx	v14, v16, a4
+ -      -      -      -      -      -      -      -      -      -      -      -     2.00    -      -      -     vmv.v.i	v12, 0
+ -      -      -      -      -      -      -      -      -      -      -     2.00    -      -      -      -     vmslt.vx	v0, v14, a3
+ -      -      -      -      -      -      -      -      -      -      -      -     2.00    -      -      -     vmv.v.i	v14, 0
+ -      -      -      -      -     1.00    -      -      -      -      -      -      -      -      -      -     slli	t1, a6, 2
+ -      -      -      -      -      -     1.00    -      -      -      -      -      -      -      -      -     add	t2, a0, t1
+ -      -      -      -      -      -      -     1.00    -      -      -      -      -      -      -      -     mv	t3, a4
+ -      -      -      -      -     1.00    -      -      -      -      -      -      -      -      -      -     mv	t4, a5
+ -      -      -      -     1.00    -      -      -      -      -      -      -      -      -      -      -     vsetvli	zero, t0, e32, m2, ta, mu
+ -      -      -      -      -      -      -      -      -      -      -      -     2.00    -      -      -     vmv2r.v	v16, v14
+ -      -      -      -      -      -      -     1.00    -      -      -      -      -      -      -      -     slli	t5, t3, 2
+ -      -      -      -      -      -     1.00    -      -      -      -      -      -      -      -      -     add	t5, t5, t2
+ -      -      -      -      -      -      -      -      -      -      -      -      -      -     2.00    -     vle32.v	v16, (t5), v0.t
+ -      -      -      -      -      -      -      -      -      -      -      -     2.00    -      -      -     vfadd.vv	v12, v12, v16
+ -      -      -      -      -     1.00    -      -      -      -      -      -      -      -      -      -     addi	t4, t4, -1
+ -      -      -      -     1.00    -      -      -      -      -      -      -      -      -      -      -     addiw	t3, t3, 256
+ -      -      -      -      -      -     0.99   0.01    -      -      -      -      -      -      -      -     bnez	t4, 0
+ -      -      -      -      -      -     0.01   0.99    -      -      -      -      -      -      -      -     add	t1, t1, a1
+ -      -      -      -      -     1.00    -      -      -      -      -      -      -      -      -      -     add	a6, a6, a2
+ -      -      -      -      -      -      -      -      -      -      -      -      -      -      -     2.00   vse32.v	v12, (t1), v0.t
+ -      -      -      -      -      -     0.99   0.01    -      -      -      -      -      -      -      -     blt	a6, a7, 0
+ -      -      -      -     1.00    -      -      -      -      -      -      -      -      -      -      -     sub	t0, a7, a6
+ -      -      -      -      -      -     0.01   0.99    -      -      -      -      -      -      -      -     minu	t0, t0, a2
+ -      -      -      -     1.00    -      -      -      -      -      -      -      -      -      -      -     vsetvli	zero, t0, e64, m4, ta, ma
+ -      -      -      -      -      -      -      -      -      -      -      -     4.00    -      -      -     vadd.vx	v12, v8, a6
+ -      -      -      -     1.00    -      -      -      -      -      -      -      -      -      -      -     vsetvli	zero, zero, e32, m2, ta, ma
+ -      -      -      -      -      -      -      -      -      -      -     2.00    -      -      -      -     vnsrl.wi	v16, v12, 0
+ -      -      -      -      -      -      -      -      -      -      -     2.00    -      -      -      -     vadd.vx	v14, v16, a4
+ -      -      -      -      -      -      -      -      -      -      -      -     2.00    -      -      -     vmv.v.i	v12, 0
+ -      -      -      -      -      -      -      -      -      -      -     2.00    -      -      -      -     vmslt.vx	v0, v14, a3
+ -      -      -      -      -      -      -      -      -      -      -      -     2.00    -      -      -     vmv.v.i	v14, 0
+ -      -      -      -      -     1.00    -      -      -      -      -      -      -      -      -      -     slli	t1, a6, 2
+ -      -      -      -      -     1.00    -      -      -      -      -      -      -      -      -      -     add	t2, a0, t1
+ -      -      -      -      -      -      -     1.00    -      -      -      -      -      -      -      -     mv	t3, a4
+ -      -      -      -      -      -     1.00    -      -      -      -      -      -      -      -      -     mv	t4, a5
+ -      -      -      -     1.00    -      -      -      -      -      -      -      -      -      -      -     vsetvli	zero, t0, e32, m2, ta, mu
+ -      -      -      -      -      -      -      -      -      -      -      -     2.00    -      -      -     vmv2r.v	v16, v14
+ -      -      -      -      -      -      -     1.00    -      -      -      -      -      -      -      -     slli	t5, t3, 2
+ -      -      -      -      -      -     1.00    -      -      -      -      -      -      -      -      -     add	t5, t5, t2
+ -      -      -      -      -      -      -      -      -      -      -      -      -      -     2.00    -     vle32.v	v16, (t5), v0.t
+ -      -      -      -      -      -      -      -      -      -      -     2.00    -      -      -      -     vfadd.vv	v12, v12, v16
+ -      -      -      -      -     1.00    -      -      -      -      -      -      -      -      -      -     addi	t4, t4, -1
+ -      -      -      -     1.00    -      -      -      -      -      -      -      -      -      -      -     addiw	t3, t3, 256
+ -      -      -      -      -      -     0.99   0.01    -      -      -      -      -      -      -      -     bnez	t4, 0
+ -      -      -      -      -      -     0.01   0.99    -      -      -      -      -      -      -      -     add	t1, t1, a1
+ -      -      -      -      -     1.00    -      -      -      -      -      -      -      -      -      -     add	a6, a6, a2
+ -      -      -      -      -      -      -      -      -      -      -      -      -      -      -     2.00   vse32.v	v12, (t1), v0.t
+ -      -      -      -      -      -     0.99   0.01    -      -      -      -      -      -      -      -     blt	a6, a7, 0
+ -      -      -      -     1.00    -      -      -      -      -      -      -      -      -      -      -     sub	t0, a7, a6
+ -      -      -      -      -      -     0.01   0.99    -      -      -      -      -      -      -      -     minu	t0, t0, a2
+ -      -      -      -     1.00    -      -      -      -      -      -      -      -      -      -      -     vsetvli	zero, t0, e64, m4, ta, ma
+ -      -      -      -      -      -      -      -      -      -      -     4.00    -      -      -      -     vadd.vx	v12, v8, a6
+ -      -      -      -     1.00    -      -      -      -      -      -      -      -      -      -      -     vsetvli	zero, zero, e32, m2, ta, ma
+ -      -      -      -      -      -      -      -      -      -      -     2.00    -      -      -      -     vnsrl.wi	v16, v12, 0
+ -      -      -      -      -      -      -      -      -      -      -     2.00    -      -      -      -     vadd.vx	v14, v16, a4
+ -      -      -      -      -      -      -      -      -      -      -      -     2.00    -      -      -     vmv.v.i	v12, 0
+ -      -      -      -      -      -      -      -      -      -      -     2.00    -      -      -      -     vmslt.vx	v0, v14, a3
+ -      -      -      -      -      -      -      -      -      -      -      -     2.00    -      -      -     vmv.v.i	v14, 0
+ -      -      -      -      -     1.00    -      -      -      -      -      -      -      -      -      -     slli	t1, a6, 2
+ -      -      -      -      -      -     1.00    -      -      -      -      -      -      -      -      -     add	t2, a0, t1
+ -      -      -      -      -      -      -     1.00    -      -      -      -      -      -      -      -     mv	t3, a4
+ -      -      -      -      -     1.00    -      -      -      -      -      -      -      -      -      -     mv	t4, a5
+ -      -      -      -     1.00    -      -      -      -      -      -      -      -      -      -      -     vsetvli	zero, t0, e32, m2, ta, mu
+ -      -      -      -      -      -      -      -      -      -      -      -     2.00    -      -      -     vmv2r.v	v16, v14
+ -      -      -      -      -      -      -     1.00    -      -      -      -      -      -      -      -     slli	t5, t3, 2
+ -      -      -      -      -      -     1.00    -      -      -      -      -      -      -      -      -     add	t5, t5, t2
+ -      -      -      -      -      -      -      -      -      -      -      -      -      -     2.00    -     vle32.v	v16, (t5), v0.t
+ -      -      -      -      -      -      -      -      -      -      -      -     2.00    -      -      -     vfadd.vv	v12, v12, v16
+ -      -      -      -      -     1.00    -      -      -      -      -      -      -      -      -      -     addi	t4, t4, -1
+ -      -      -      -     1.00    -      -      -      -      -      -      -      -      -      -      -     addiw	t3, t3, 256
+ -      -      -      -      -      -     0.99   0.01    -      -      -      -      -      -      -      -     bnez	t4, 0
+ -      -      -      -      -      -     0.01   0.99    -      -      -      -      -      -      -      -     add	t1, t1, a1
+ -      -      -      -      -     1.00    -      -      -      -      -      -      -      -      -      -     add	a6, a6, a2
+ -      -      -      -      -      -      -      -      -      -      -      -      -      -      -     2.00   vse32.v	v12, (t1), v0.t
+ -      -      -      -      -      -     0.99   0.01    -      -      -      -      -      -      -      -     blt	a6, a7, 0
+ -      -      -      -     1.00    -      -      -      -      -      -      -      -      -      -      -     sub	t0, a7, a6
+ -      -      -      -      -      -     0.01   0.99    -      -      -      -      -      -      -      -     minu	t0, t0, a2
+ -      -      -      -     1.00    -      -      -      -      -      -      -      -      -      -      -     vsetvli	zero, t0, e64, m4, ta, ma
+ -      -      -      -      -      -      -      -      -      -      -      -     4.00    -      -      -     vadd.vx	v12, v8, a6
+ -      -      -      -     1.00    -      -      -      -      -      -      -      -      -      -      -     vsetvli	zero, zero, e32, m2, ta, ma
+ -      -      -      -      -      -      -      -      -      -      -     2.00    -      -      -      -     vnsrl.wi	v16, v12, 0
+ -      -      -      -      -      -      -      -      -      -      -     2.00    -      -      -      -     vadd.vx	v14, v16, a4
+ -      -      -      -      -      -      -      -      -      -      -      -     2.00    -      -      -     vmv.v.i	v12, 0
+ -      -      -      -      -      -      -      -      -      -      -     2.00    -      -      -      -     vmslt.vx	v0, v14, a3
+ -      -      -      -      -      -      -      -      -      -      -      -     2.00    -      -      -     vmv.v.i	v14, 0
+ -      -      -      -      -     1.00    -      -      -      -      -      -      -      -      -      -     slli	t1, a6, 2
+ -      -      -      -      -     1.00    -      -      -      -      -      -      -      -      -      -     add	t2, a0, t1
+ -      -      -      -      -      -      -     1.00    -      -      -      -      -      -      -      -     mv	t3, a4
+ -      -      -      -      -      -     1.00    -      -      -      -      -      -      -      -      -     mv	t4, a5
+ -      -      -      -     1.00    -      -      -      -      -      -      -      -      -      -      -     vsetvli	zero, t0, e32, m2, ta, mu
+ -      -      -      -      -      -      -      -      -      -      -      -     2.00    -      -      -     vmv2r.v	v16, v14
+ -      -      -      -      -      -      -     1.00    -      -      -      -      -      -      -      -     slli	t5, t3, 2
+ -      -      -      -      -      -     1.00    -      -      -      -      -      -      -      -      -     add	t5, t5, t2
+ -      -      -      -      -      -      -      -      -      -      -      -      -      -     2.00    -     vle32.v	v16, (t5), v0.t
+ -      -      -      -      -      -      -      -      -      -      -     2.00    -      -      -      -     vfadd.vv	v12, v12, v16
+ -      -      -      -      -     1.00    -      -      -      -      -      -      -      -      -      -     addi	t4, t4, -1
+ -      -      -      -     1.00    -      -      -      -      -      -      -      -      -      -      -     addiw	t3, t3, 256
+ -      -      -      -      -      -     0.99   0.01    -      -      -      -      -      -      -      -     bnez	t4, 0
+ -      -      -      -      -      -     0.01   0.99    -      -      -      -      -      -      -      -     add	t1, t1, a1
+ -      -      -      -      -     1.00    -      -      -      -      -      -      -      -      -      -     add	a6, a6, a2
+ -      -      -      -      -      -      -      -      -      -      -      -      -      -      -     2.00   vse32.v	v12, (t1), v0.t
+ -      -      -      -      -      -     0.99   0.01    -      -      -      -      -      -      -      -     blt	a6, a7, 0
+ -      -      -      -     1.00    -      -      -      -      -      -      -      -      -      -      -     sub	t0, a7, a6
+ -      -      -      -      -      -     0.01   0.99    -      -      -      -      -      -      -      -     minu	t0, t0, a2
+ -      -      -      -     1.00    -      -      -      -      -      -      -      -      -      -      -     vsetvli	zero, t0, e64, m4, ta, ma
+ -      -      -      -      -      -      -      -      -      -      -     4.00    -      -      -      -     vadd.vx	v12, v8, a6
+ -      -      -      -     1.00    -      -      -      -      -      -      -      -      -      -      -     vsetvli	zero, zero, e32, m2, ta, ma
+ -      -      -      -      -      -      -      -      -      -      -     2.00    -      -      -      -     vnsrl.wi	v16, v12, 0
+ -      -      -      -      -      -      -      -      -      -      -     2.00    -      -      -      -     vadd.vx	v14, v16, a4
+ -      -      -      -      -      -      -      -      -      -      -      -     2.00    -      -      -     vmv.v.i	v12, 0
+ -      -      -      -      -      -      -      -      -      -      -     2.00    -      -      -      -     vmslt.vx	v0, v14, a3
+ -      -      -      -      -      -      -      -      -      -      -      -     2.00    -      -      -     vmv.v.i	v14, 0
+ -      -      -      -      -     1.00    -      -      -      -      -      -      -      -      -      -     slli	t1, a6, 2
+ -      -      -      -      -      -     1.00    -      -      -      -      -      -      -      -      -     add	t2, a0, t1
+ -      -      -      -      -      -      -     1.00    -      -      -      -      -      -      -      -     mv	t3, a4
+ -      -      -      -      -     1.00    -      -      -      -      -      -      -      -      -      -     mv	t4, a5
+ -      -      -      -     1.00    -      -      -      -      -      -      -      -      -      -      -     vsetvli	zero, t0, e32, m2, ta, mu
+ -      -      -      -      -      -      -      -      -      -      -      -     2.00    -      -      -     vmv2r.v	v16, v14
+ -      -      -      -      -      -      -     1.00    -      -      -      -      -      -      -      -     slli	t5, t3, 2
+ -      -      -      -      -      -     1.00    -      -      -      -      -      -      -      -      -     add	t5, t5, t2
+ -      -      -      -      -      -      -      -      -      -      -      -      -      -     2.00    -     vle32.v	v16, (t5), v0.t
+ -      -      -      -      -      -      -      -      -      -      -      -     2.00    -      -      -     vfadd.vv	v12, v12, v16
+ -      -      -      -      -     1.00    -      -      -      -      -      -      -      -      -      -     addi	t4, t4, -1
+ -      -      -      -     1.00    -      -      -      -      -      -      -      -      -      -      -     addiw	t3, t3, 256
+ -      -      -      -      -      -     0.99   0.01    -      -      -      -      -      -      -      -     bnez	t4, 0
+ -      -      -      -      -      -     0.01   0.99    -      -      -      -      -      -      -      -     add	t1, t1, a1
+ -      -      -      -      -     1.00    -      -      -      -      -      -      -      -      -      -     add	a6, a6, a2
+ -      -      -      -      -      -      -      -      -      -      -      -      -      -      -     2.00   vse32.v	v12, (t1), v0.t
+ -      -      -      -      -      -     0.99   0.01    -      -      -      -      -      -      -      -     blt	a6, a7, 0
+ -      -      -      -     1.00    -      -      -      -      -      -      -      -      -      -      -     sub	t0, a7, a6
+ -      -      -      -      -      -     0.01   0.99    -      -      -      -      -      -      -      -     minu	t0, t0, a2
+ -      -      -      -     1.00    -      -      -      -      -      -      -      -      -      -      -     vsetvli	zero, t0, e64, m4, ta, ma
+ -      -      -      -      -      -      -      -      -      -      -      -     4.00    -      -      -     vadd.vx	v12, v8, a6
+ -      -      -      -     1.00    -      -      -      -      -      -      -      -      -      -      -     vsetvli	zero, zero, e32, m2, ta, ma
+ -      -      -      -      -      -      -      -      -      -      -     2.00    -      -      -      -     vnsrl.wi	v16, v12, 0
+ -      -      -      -      -      -      -      -      -      -      -     2.00    -      -      -      -     vadd.vx	v14, v16, a4
+ -      -      -      -      -      -      -      -      -      -      -      -     2.00    -      -      -     vmv.v.i	v12, 0
+ -      -      -      -      -      -      -      -      -      -      -     2.00    -      -      -      -     vmslt.vx	v0, v14, a3
+ -      -      -      -      -      -      -      -      -      -      -      -     2.00    -      -      -     vmv.v.i	v14, 0
+ -      -      -      -      -     1.00    -      -      -      -      -      -      -      -      -      -     slli	t1, a6, 2
+ -      -      -      -      -     1.00    -      -      -      -      -      -      -      -      -      -     add	t2, a0, t1
+ -      -      -      -      -      -      -     1.00    -      -      -      -      -      -      -      -     mv	t3, a4
+ -      -      -      -      -      -     1.00    -      -      -      -      -      -      -      -      -     mv	t4, a5
+ -      -      -      -     1.00    -      -      -      -      -      -      -      -      -      -      -     vsetvli	zero, t0, e32, m2, ta, mu
+ -      -      -      -      -      -      -      -      -      -      -      -     2.00    -      -      -     vmv2r.v	v16, v14
+ -      -      -      -      -      -      -     1.00    -      -      -      -      -      -      -      -     slli	t5, t3, 2
+ -      -      -      -      -      -     1.00    -      -      -      -      -      -      -      -      -     add	t5, t5, t2
+ -      -      -      -      -      -      -      -      -      -      -      -      -      -     2.00    -     vle32.v	v16, (t5), v0.t
+ -      -      -      -      -      -      -      -      -      -      -     2.00    -      -      -      -     vfadd.vv	v12, v12, v16
+ -      -      -      -      -     1.00    -      -      -      -      -      -      -      -      -      -     addi	t4, t4, -1
+ -      -      -      -     1.00    -      -      -      -      -      -      -      -      -      -      -     addiw	t3, t3, 256
+ -      -      -      -      -      -     0.99   0.01    -      -      -      -      -      -      -      -     bnez	t4, 0
+ -      -      -      -      -      -     0.01   0.99    -      -      -      -      -      -      -      -     add	t1, t1, a1
+ -      -      -      -      -     1.00    -      -      -      -      -      -      -      -      -      -     add	a6, a6, a2
+ -      -      -      -      -      -      -      -      -      -      -      -      -      -      -     2.00   vse32.v	v12, (t1), v0.t
+ -      -      -      -      -      -     0.99   0.01    -      -      -      -      -      -      -      -     blt	a6, a7, 0
+ -      -      -      -     1.00    -      -      -      -      -      -      -      -      -      -      -     sub	t0, a7, a6
+ -      -      -      -      -      -     0.01   0.99    -      -      -      -      -      -      -      -     minu	t0, t0, a2
+ -      -      -      -     1.00    -      -      -      -      -      -      -      -      -      -      -     vsetvli	zero, t0, e64, m4, ta, ma
+ -      -      -      -      -      -      -      -      -      -      -     4.00    -      -      -      -     vadd.vx	v12, v8, a6
+ -      -      -      -     1.00    -      -      -      -      -      -      -      -      -      -      -     vsetvli	zero, zero, e32, m2, ta, ma
+ -      -      -      -      -      -      -      -      -      -      -     2.00    -      -      -      -     vnsrl.wi	v16, v12, 0
+ -      -      -      -      -      -      -      -      -      -      -     2.00    -      -      -      -     vadd.vx	v14, v16, a4
+ -      -      -      -      -      -      -      -      -      -      -      -     2.00    -      -      -     vmv.v.i	v12, 0
+ -      -      -      -      -      -      -      -      -      -      -     2.00    -      -      -      -     vmslt.vx	v0, v14, a3
+ -      -      -      -      -      -      -      -      -      -      -      -     2.00    -      -      -     vmv.v.i	v14, 0
+ -      -      -      -      -     1.00    -      -      -      -      -      -      -      -      -      -     slli	t1, a6, 2
+ -      -      -      -      -      -     1.00    -      -      -      -      -      -      -      -      -     add	t2, a0, t1
+ -      -      -      -      -      -      -     1.00    -      -      -      -      -      -      -      -     mv	t3, a4
+ -      -      -      -      -     1.00    -      -      -      -      -      -      -      -      -      -     mv	t4, a5
+ -      -      -      -     1.00    -      -      -      -      -      -      -      -      -      -      -     vsetvli	zero, t0, e32, m2, ta, mu
+ -      -      -      -      -      -      -      -      -      -      -      -     2.00    -      -      -     vmv2r.v	v16, v14
+ -      -      -      -      -      -      -     1.00    -      -      -      -      -      -      -      -     slli	t5, t3, 2
+ -      -      -      -      -      -     1.00    -      -      -      -      -      -      -      -      -     add	t5, t5, t2
+ -      -      -      -      -      -      -      -      -      -      -      -      -      -     2.00    -     vle32.v	v16, (t5), v0.t
+ -      -      -      -      -      -      -      -      -      -      -      -     2.00    -      -      -     vfadd.vv	v12, v12, v16
+ -      -      -      -      -     1.00    -      -      -      -      -      -      -      -      -      -     addi	t4, t4, -1
+ -      -      -      -     1.00    -      -      -      -      -      -      -      -      -      -      -     addiw	t3, t3, 256
+ -      -      -      -      -      -     0.99   0.01    -      -      -      -      -      -      -      -     bnez	t4, 0
+ -      -      -      -      -      -     0.01   0.99    -      -      -      -      -      -      -      -     add	t1, t1, a1
+ -      -      -      -      -     1.00    -      -      -      -      -      -      -      -      -      -     add	a6, a6, a2
+ -      -      -      -      -      -      -      -      -      -      -      -      -      -      -     2.00   vse32.v	v12, (t1), v0.t
+ -      -      -      -      -      -     0.99   0.01    -      -      -      -      -      -      -      -     blt	a6, a7, 0
+ -      -      -      -     1.00    -      -      -      -      -      -      -      -      -      -      -     sub	t0, a7, a6
+ -      -      -      -      -      -     0.01   0.99    -      -      -      -      -      -      -      -     minu	t0, t0, a2
+ -      -      -      -     1.00    -      -      -      -      -      -      -      -      -      -      -     vsetvli	zero, t0, e64, m4, ta, ma
+ -      -      -      -      -      -      -      -      -      -      -      -     4.00    -      -      -     vadd.vx	v12, v8, a6
+ -      -      -      -     1.00    -      -      -      -      -      -      -      -      -      -      -     vsetvli	zero, zero, e32, m2, ta, ma
+ -      -      -      -      -      -      -      -      -      -      -     2.00    -      -      -      -     vnsrl.wi	v16, v12, 0
+ -      -      -      -      -      -      -      -      -      -      -     2.00    -      -      -      -     vadd.vx	v14, v16, a4
+ -      -      -      -      -      -      -      -      -      -      -      -     2.00    -      -      -     vmv.v.i	v12, 0
+ -      -      -      -      -      -      -      -      -      -      -     2.00    -      -      -      -     vmslt.vx	v0, v14, a3
+ -      -      -      -      -      -      -      -      -      -      -      -     2.00    -      -      -     vmv.v.i	v14, 0
+ -      -      -      -      -     1.00    -      -      -      -      -      -      -      -      -      -     slli	t1, a6, 2
+ -      -      -      -      -     1.00    -      -      -      -      -      -      -      -      -      -     add	t2, a0, t1
+ -      -      -      -      -      -      -     1.00    -      -      -      -      -      -      -      -     mv	t3, a4
+ -      -      -      -      -      -     1.00    -      -      -      -      -      -      -      -      -     mv	t4, a5
+ -      -      -      -     1.00    -      -      -      -      -      -      -      -      -      -      -     vsetvli	zero, t0, e32, m2, ta, mu
+ -      -      -      -      -      -      -      -      -      -      -      -     2.00    -      -      -     vmv2r.v	v16, v14
+ -      -      -      -      -      -      -     1.00    -      -      -      -      -      -      -      -     slli	t5, t3, 2
+ -      -      -      -      -      -     1.00    -      -      -      -      -      -      -      -      -     add	t5, t5, t2
+ -      -      -      -      -      -      -      -      -      -      -      -      -      -     2.00    -     vle32.v	v16, (t5), v0.t
+ -      -      -      -      -      -      -      -      -      -      -     2.00    -      -      -      -     vfadd.vv	v12, v12, v16
+ -      -      -      -      -     1.00    -      -      -      -      -      -      -      -      -      -     addi	t4, t4, -1
+ -      -      -      -     1.00    -      -      -      -      -      -      -      -      -      -      -     addiw	t3, t3, 256
+ -      -      -      -      -      -     0.99   0.01    -      -      -      -      -      -      -      -     bnez	t4, 0
+ -      -      -      -      -      -     0.01   0.99    -      -      -      -      -      -      -      -     add	t1, t1, a1
+ -      -      -      -      -     1.00    -      -      -      -      -      -      -      -      -      -     add	a6, a6, a2
+ -      -      -      -      -      -      -      -      -      -      -      -      -      -      -     2.00   vse32.v	v12, (t1), v0.t
+ -      -      -      -      -      -     0.99   0.01    -      -      -      -      -      -      -      -     blt	a6, a7, 0
+ -      -      -      -     1.00    -      -      -      -      -      -      -      -      -      -      -     sub	t0, a7, a6
+ -      -      -      -      -      -     0.01   0.99    -      -      -      -      -      -      -      -     minu	t0, t0, a2
+ -      -      -      -     1.00    -      -      -      -      -      -      -      -      -      -      -     vsetvli	zero, t0, e64, m4, ta, ma
+ -      -      -      -      -      -      -      -      -      -      -     4.00    -      -      -      -     vadd.vx	v12, v8, a6
+ -      -      -      -     1.00    -      -      -      -      -      -      -      -      -      -      -     vsetvli	zero, zero, e32, m2, ta, ma
+ -      -      -      -      -      -      -      -      -      -      -     2.00    -      -      -      -     vnsrl.wi	v16, v12, 0
+ -      -      -      -      -      -      -      -      -      -      -     2.00    -      -      -      -     vadd.vx	v14, v16, a4
+ -      -      -      -      -      -      -      -      -      -      -      -     2.00    -      -      -     vmv.v.i	v12, 0
+ -      -      -      -      -      -      -      -      -      -      -     2.00    -      -      -      -     vmslt.vx	v0, v14, a3
+ -      -      -      -      -      -      -      -      -      -      -      -     2.00    -      -      -     vmv.v.i	v14, 0
+ -      -      -      -      -     1.00    -      -      -      -      -      -      -      -      -      -     slli	t1, a6, 2
+ -      -      -      -      -      -     1.00    -      -      -      -      -      -      -      -      -     add	t2, a0, t1
+ -      -      -      -      -      -      -     1.00    -      -      -      -      -      -      -      -     mv	t3, a4
+ -      -      -      -      -     1.00    -      -      -      -      -      -      -      -      -      -     mv	t4, a5
+ -      -      -      -     1.00    -      -      -      -      -      -      -      -      -      -      -     vsetvli	zero, t0, e32, m2, ta, mu
+ -      -      -      -      -      -      -      -      -      -      -      -     2.00    -      -      -     vmv2r.v	v16, v14
+ -      -      -      -      -      -      -     1.00    -      -      -      -      -      -      -      -     slli	t5, t3, 2
+ -      -      -      -      -      -     1.00    -      -      -      -      -      -      -      -      -     add	t5, t5, t2
+ -      -      -      -      -      -      -      -      -      -      -      -      -      -     2.00    -     vle32.v	v16, (t5), v0.t
+ -      -      -      -      -      -      -      -      -      -      -      -     2.00    -      -      -     vfadd.vv	v12, v12, v16
+ -      -      -      -      -     1.00    -      -      -      -      -      -      -      -      -      -     addi	t4, t4, -1
+ -      -      -      -     1.00    -      -      -      -      -      -      -      -      -      -      -     addiw	t3, t3, 256
+ -      -      -      -      -      -     0.99   0.01    -      -      -      -      -      -      -      -     bnez	t4, 0
+ -      -      -      -      -      -     0.01   0.99    -      -      -      -      -      -      -      -     add	t1, t1, a1
+ -      -      -      -      -     1.00    -      -      -      -      -      -      -      -      -      -     add	a6, a6, a2
+ -      -      -      -      -      -      -      -      -      -      -      -      -      -      -     2.00   vse32.v	v12, (t1), v0.t
+ -      -      -      -      -      -     0.99   0.01    -      -      -      -      -      -      -      -     blt	a6, a7, 0
+ -      -      -      -     1.00    -      -      -      -      -      -      -      -      -      -      -     sub	t0, a7, a6
+ -      -      -      -      -      -     0.01   0.99    -      -      -      -      -      -      -      -     minu	t0, t0, a2
+ -      -      -      -     1.00    -      -      -      -      -      -      -      -      -      -      -     vsetvli	zero, t0, e64, m4, ta, ma
+ -      -      -      -      -      -      -      -      -      -      -      -     4.00    -      -      -     vadd.vx	v12, v8, a6
+ -      -      -      -     1.00    -      -      -      -      -      -      -      -      -      -      -     vsetvli	zero, zero, e32, m2, ta, ma
+ -      -      -      -      -      -      -      -      -      -      -     2.00    -      -      -      -     vnsrl.wi	v16, v12, 0
+ -      -      -      -      -      -      -      -      -      -      -     2.00    -      -      -      -     vadd.vx	v14, v16, a4
+ -      -      -      -      -      -      -      -      -      -      -      -     2.00    -      -      -     vmv.v.i	v12, 0
+ -      -      -      -      -      -      -      -      -      -      -     2.00    -      -      -      -     vmslt.vx	v0, v14, a3
+ -      -      -      -      -      -      -      -      -      -      -      -     2.00    -      -      -     vmv.v.i	v14, 0
+ -      -      -      -      -     1.00    -      -      -      -      -      -      -      -      -      -     slli	t1, a6, 2
+ -      -      -      -      -     1.00    -      -      -      -      -      -      -      -      -      -     add	t2, a0, t1
+ -      -      -      -      -      -      -     1.00    -      -      -      -      -      -      -      -     mv	t3, a4
+ -      -      -      -      -      -     1.00    -      -      -      -      -      -      -      -      -     mv	t4, a5
+ -      -      -      -     1.00    -      -      -      -      -      -      -      -      -      -      -     vsetvli	zero, t0, e32, m2, ta, mu
+ -      -      -      -      -      -      -      -      -      -      -      -     2.00    -      -      -     vmv2r.v	v16, v14
+ -      -      -      -      -      -      -     1.00    -      -      -      -      -      -      -      -     slli	t5, t3, 2
+ -      -      -      -      -      -     1.00    -      -      -      -      -      -      -      -      -     add	t5, t5, t2
+ -      -      -      -      -      -      -      -      -      -      -      -      -      -     2.00    -     vle32.v	v16, (t5), v0.t
+ -      -      -      -      -      -      -      -      -      -      -     2.00    -      -      -      -     vfadd.vv	v12, v12, v16
+ -      -      -      -      -     1.00    -      -      -      -      -      -      -      -      -      -     addi	t4, t4, -1
+ -      -      -      -     1.00    -      -      -      -      -      -      -      -      -      -      -     addiw	t3, t3, 256
+ -      -      -      -      -      -     0.99   0.01    -      -      -      -      -      -      -      -     bnez	t4, 0
+ -      -      -      -      -      -     0.01   0.99    -      -      -      -      -      -      -      -     add	t1, t1, a1
+ -      -      -      -      -     1.00    -      -      -      -      -      -      -      -      -      -     add	a6, a6, a2
+ -      -      -      -      -      -      -      -      -      -      -      -      -      -      -     2.00   vse32.v	v12, (t1), v0.t
+ -      -      -      -      -      -     0.99   0.01    -      -      -      -      -      -      -      -     blt	a6, a7, 0
+ -      -      -      -     1.00    -      -      -      -      -      -      -      -      -      -      -     sub	t0, a7, a6
+ -      -      -      -      -      -     0.01   0.99    -      -      -      -      -      -      -      -     minu	t0, t0, a2
+ -      -      -      -     1.00    -      -      -      -      -      -      -      -      -      -      -     vsetvli	zero, t0, e64, m4, ta, ma
+ -      -      -      -      -      -      -      -      -      -      -     4.00    -      -      -      -     vadd.vx	v12, v8, a6
+ -      -      -      -     1.00    -      -      -      -      -      -      -      -      -      -      -     vsetvli	zero, zero, e32, m2, ta, ma
+ -      -      -      -      -      -      -      -      -      -      -     2.00    -      -      -      -     vnsrl.wi	v16, v12, 0
+ -      -      -      -      -      -      -      -      -      -      -     2.00    -      -      -      -     vadd.vx	v14, v16, a4
+ -      -      -      -      -      -      -      -      -      -      -      -     2.00    -      -      -     vmv.v.i	v12, 0
+ -      -      -      -      -      -      -      -      -      -      -     2.00    -      -      -      -     vmslt.vx	v0, v14, a3
+ -      -      -      -      -      -      -      -      -      -      -      -     2.00    -      -      -     vmv.v.i	v14, 0
+ -      -      -      -      -     1.00    -      -      -      -      -      -      -      -      -      -     slli	t1, a6, 2
+ -      -      -      -      -      -     1.00    -      -      -      -      -      -      -      -      -     add	t2, a0, t1
+ -      -      -      -      -      -      -     1.00    -      -      -      -      -      -      -      -     mv	t3, a4
+ -      -      -      -      -     1.00    -      -      -      -      -      -      -      -      -      -     mv	t4, a5
+ -      -      -      -     1.00    -      -      -      -      -      -      -      -      -      -      -     vsetvli	zero, t0, e32, m2, ta, mu
+ -      -      -      -      -      -      -      -      -      -      -      -     2.00    -      -      -     vmv2r.v	v16, v14
+ -      -      -      -      -      -      -     1.00    -      -      -      -      -      -      -      -     slli	t5, t3, 2
+ -      -      -      -      -      -     1.00    -      -      -      -      -      -      -      -      -     add	t5, t5, t2
+ -      -      -      -      -      -      -      -      -      -      -      -      -      -     2.00    -     vle32.v	v16, (t5), v0.t
+ -      -      -      -      -      -      -      -      -      -      -      -     2.00    -      -      -     vfadd.vv	v12, v12, v16
+ -      -      -      -      -     1.00    -      -      -      -      -      -      -      -      -      -     addi	t4, t4, -1
+ -      -      -      -     1.00    -      -      -      -      -      -      -      -      -      -      -     addiw	t3, t3, 256
+ -      -      -      -      -      -     0.99   0.01    -      -      -      -      -      -      -      -     bnez	t4, 0
+ -      -      -      -      -      -     0.01   0.99    -      -      -      -      -      -      -      -     add	t1, t1, a1
+ -      -      -      -      -     1.00    -      -      -      -      -      -      -      -      -      -     add	a6, a6, a2
+ -      -      -      -      -      -      -      -      -      -      -      -      -      -      -     2.00   vse32.v	v12, (t1), v0.t
+ -      -      -      -      -      -     0.99   0.01    -      -      -      -      -      -      -      -     blt	a6, a7, 0
+ -      -      -      -     1.00    -      -      -      -      -      -      -      -      -      -      -     sub	t0, a7, a6
+ -      -      -      -      -      -     0.01   0.99    -      -      -      -      -      -      -      -     minu	t0, t0, a2
+ -      -      -      -     1.00    -      -      -      -      -      -      -      -      -      -      -     vsetvli	zero, t0, e64, m4, ta, ma
+ -      -      -      -      -      -      -      -      -      -      -      -     4.00    -      -      -     vadd.vx	v12, v8, a6
+ -      -      -      -     1.00    -      -      -      -      -      -      -      -      -      -      -     vsetvli	zero, zero, e32, m2, ta, ma
+ -      -      -      -      -      -      -      -      -      -      -     2.00    -      -      -      -     vnsrl.wi	v16, v12, 0
+ -      -      -      -      -      -      -      -      -      -      -     2.00    -      -      -      -     vadd.vx	v14, v16, a4
+ -      -      -      -      -      -      -      -      -      -      -      -     2.00    -      -      -     vmv.v.i	v12, 0
+ -      -      -      -      -      -      -      -      -      -      -     2.00    -      -      -      -     vmslt.vx	v0, v14, a3
+ -      -      -      -      -      -      -      -      -      -      -      -     2.00    -      -      -     vmv.v.i	v14, 0
+ -      -      -      -      -     1.00    -      -      -      -      -      -      -      -      -      -     slli	t1, a6, 2
+ -      -      -      -      -     1.00    -      -      -      -      -      -      -      -      -      -     add	t2, a0, t1
+ -      -      -      -      -      -      -     1.00    -      -      -      -      -      -      -      -     mv	t3, a4
+ -      -      -      -      -      -     1.00    -      -      -      -      -      -      -      -      -     mv	t4, a5
+ -      -      -      -     1.00    -      -      -      -      -      -      -      -      -      -      -     vsetvli	zero, t0, e32, m2, ta, mu
+ -      -      -      -      -      -      -      -      -      -      -      -     2.00    -      -      -     vmv2r.v	v16, v14
+ -      -      -      -      -      -      -     1.00    -      -      -      -      -      -      -      -     slli	t5, t3, 2
+ -      -      -      -      -      -     1.00    -      -      -      -      -      -      -      -      -     add	t5, t5, t2
+ -      -      -      -      -      -      -      -      -      -      -      -      -      -     2.00    -     vle32.v	v16, (t5), v0.t
+ -      -      -      -      -      -      -      -      -      -      -     2.00    -      -      -      -     vfadd.vv	v12, v12, v16
+ -      -      -      -      -     1.00    -      -      -      -      -      -      -      -      -      -     addi	t4, t4, -1
+ -      -      -      -     1.00    -      -      -      -      -      -      -      -      -      -      -     addiw	t3, t3, 256
+ -      -      -      -      -      -     0.99   0.01    -      -      -      -      -      -      -      -     bnez	t4, 0
+ -      -      -      -      -      -     0.01   0.99    -      -      -      -      -      -      -      -     add	t1, t1, a1
+ -      -      -      -      -     1.00    -      -      -      -      -      -      -      -      -      -     add	a6, a6, a2
+ -      -      -      -      -      -      -      -      -      -      -      -      -      -      -     2.00   vse32.v	v12, (t1), v0.t
+ -      -      -      -      -      -     0.99   0.01    -      -      -      -      -      -      -      -     blt	a6, a7, 0
+ -      -      -      -     1.00    -      -      -      -      -      -      -      -      -      -      -     sub	t0, a7, a6
+ -      -      -      -      -      -     0.01   0.99    -      -      -      -      -      -      -      -     minu	t0, t0, a2
+ -      -      -      -     1.00    -      -      -      -      -      -      -      -      -      -      -     vsetvli	zero, t0, e64, m4, ta, ma
+ -      -      -      -      -      -      -      -      -      -      -     4.00    -      -      -      -     vadd.vx	v12, v8, a6
+ -      -      -      -     1.00    -      -      -      -      -      -      -      -      -      -      -     vsetvli	zero, zero, e32, m2, ta, ma
+ -      -      -      -      -      -      -      -      -      -      -     2.00    -      -      -      -     vnsrl.wi	v16, v12, 0
+ -      -      -      -      -      -      -      -      -      -      -     2.00    -      -      -      -     vadd.vx	v14, v16, a4
+ -      -      -      -      -      -      -      -      -      -      -      -     2.00    -      -      -     vmv.v.i	v12, 0
+ -      -      -      -      -      -      -      -      -      -      -     2.00    -      -      -      -     vmslt.vx	v0, v14, a3
+ -      -      -      -      -      -      -      -      -      -      -      -     2.00    -      -      -     vmv.v.i	v14, 0
+ -      -      -      -      -     1.00    -      -      -      -      -      -      -      -      -      -     slli	t1, a6, 2
+ -      -      -      -      -      -     1.00    -      -      -      -      -      -      -      -      -     add	t2, a0, t1
+ -      -      -      -      -      -      -     1.00    -      -      -      -      -      -      -      -     mv	t3, a4
+ -      -      -      -      -     1.00    -      -      -      -      -      -      -      -      -      -     mv	t4, a5
+ -      -      -      -     1.00    -      -      -      -      -      -      -      -      -      -      -     vsetvli	zero, t0, e32, m2, ta, mu
+ -      -      -      -      -      -      -      -      -      -      -      -     2.00    -      -      -     vmv2r.v	v16, v14
+ -      -      -      -      -      -      -     1.00    -      -      -      -      -      -      -      -     slli	t5, t3, 2
+ -      -      -      -      -      -     1.00    -      -      -      -      -      -      -      -      -     add	t5, t5, t2
+ -      -      -      -      -      -      -      -      -      -      -      -      -      -     2.00    -     vle32.v	v16, (t5), v0.t
+ -      -      -      -      -      -      -      -      -      -      -      -     2.00    -      -      -     vfadd.vv	v12, v12, v16
+ -      -      -      -      -     1.00    -      -      -      -      -      -      -      -      -      -     addi	t4, t4, -1
+ -      -      -      -     1.00    -      -      -      -      -      -      -      -      -      -      -     addiw	t3, t3, 256
+ -      -      -      -      -      -     0.99   0.01    -      -      -      -      -      -      -      -     bnez	t4, 0
+ -      -      -      -      -      -     0.01   0.99    -      -      -      -      -      -      -      -     add	t1, t1, a1
+ -      -      -      -      -     1.00    -      -      -      -      -      -      -      -      -      -     add	a6, a6, a2
+ -      -      -      -      -      -      -      -      -      -      -      -      -      -      -     2.00   vse32.v	v12, (t1), v0.t
+ -      -      -      -      -      -     0.99   0.01    -      -      -      -      -      -      -      -     blt	a6, a7, 0
+ -      -      -      -     1.00    -      -      -      -      -      -      -      -      -      -      -     sub	t0, a7, a6
+ -      -      -      -      -      -     0.01   0.99    -      -      -      -      -      -      -      -     minu	t0, t0, a2
+ -      -      -      -     1.00    -      -      -      -      -      -      -      -      -      -      -     vsetvli	zero, t0, e64, m4, ta, ma
+ -      -      -      -      -      -      -      -      -      -      -      -     4.00    -      -      -     vadd.vx	v12, v8, a6
+ -      -      -      -     1.00    -      -      -      -      -      -      -      -      -      -      -     vsetvli	zero, zero, e32, m2, ta, ma
+ -      -      -      -      -      -      -      -      -      -      -     2.00    -      -      -      -     vnsrl.wi	v16, v12, 0
+ -      -      -      -      -      -      -      -      -      -      -     2.00    -      -      -      -     vadd.vx	v14, v16, a4
+ -      -      -      -      -      -      -      -      -      -      -      -     2.00    -      -      -     vmv.v.i	v12, 0
+ -      -      -      -      -      -      -      -      -      -      -     2.00    -      -      -      -     vmslt.vx	v0, v14, a3
+ -      -      -      -      -      -      -      -      -      -      -      -     2.00    -      -      -     vmv.v.i	v14, 0
+ -      -      -      -      -     1.00    -      -      -      -      -      -      -      -      -      -     slli	t1, a6, 2
+ -      -      -      -      -     1.00    -      -      -      -      -      -      -      -      -      -     add	t2, a0, t1
+ -      -      -      -      -      -      -     1.00    -      -      -      -      -      -      -      -     mv	t3, a4
+ -      -      -      -      -      -     1.00    -      -      -      -      -      -      -      -      -     mv	t4, a5
+ -      -      -      -     1.00    -      -      -      -      -      -      -      -      -      -      -     vsetvli	zero, t0, e32, m2, ta, mu
+ -      -      -      -      -      -      -      -      -      -      -      -     2.00    -      -      -     vmv2r.v	v16, v14
+ -      -      -      -      -      -      -     1.00    -      -      -      -      -      -      -      -     slli	t5, t3, 2
+ -      -      -      -      -      -     1.00    -      -      -      -      -      -      -      -      -     add	t5, t5, t2
+ -      -      -      -      -      -      -      -      -      -      -      -      -      -     2.00    -     vle32.v	v16, (t5), v0.t
+ -      -      -      -      -      -      -      -      -      -      -     2.00    -      -      -      -     vfadd.vv	v12, v12, v16
+ -      -      -      -      -     1.00    -      -      -      -      -      -      -      -      -      -     addi	t4, t4, -1
+ -      -      -      -     1.00    -      -      -      -      -      -      -      -      -      -      -     addiw	t3, t3, 256
+ -      -      -      -      -      -     0.99   0.01    -      -      -      -      -      -      -      -     bnez	t4, 0
+ -      -      -      -      -      -     0.01   0.99    -      -      -      -      -      -      -      -     add	t1, t1, a1
+ -      -      -      -      -     1.00    -      -      -      -      -      -      -      -      -      -     add	a6, a6, a2
+ -      -      -      -      -      -      -      -      -      -      -      -      -      -      -     2.00   vse32.v	v12, (t1), v0.t
+ -      -      -      -      -      -     0.99   0.01    -      -      -      -      -      -      -      -     blt	a6, a7, 0
+ -      -      -      -     1.00    -      -      -      -      -      -      -      -      -      -      -     sub	t0, a7, a6
+ -      -      -      -      -      -     0.01   0.99    -      -      -      -      -      -      -      -     minu	t0, t0, a2
+ -      -      -      -     1.00    -      -      -      -      -      -      -      -      -      -      -     vsetvli	zero, t0, e64, m4, ta, ma
+ -      -      -      -      -      -      -      -      -      -      -     4.00    -      -      -      -     vadd.vx	v12, v8, a6
+ -      -      -      -     1.00    -      -      -      -      -      -      -      -      -      -      -     vsetvli	zero, zero, e32, m2, ta, ma
+ -      -      -      -      -      -      -      -      -      -      -     2.00    -      -      -      -     vnsrl.wi	v16, v12, 0
+ -      -      -      -      -      -      -      -      -      -      -     2.00    -      -      -      -     vadd.vx	v14, v16, a4
+ -      -      -      -      -      -      -      -      -      -      -      -     2.00    -      -      -     vmv.v.i	v12, 0
+ -      -      -      -      -      -      -      -      -      -      -     2.00    -      -      -      -     vmslt.vx	v0, v14, a3
+ -      -      -      -      -      -      -      -      -      -      -      -     2.00    -      -      -     vmv.v.i	v14, 0
+ -      -      -      -      -     1.00    -      -      -      -      -      -      -      -      -      -     slli	t1, a6, 2
+ -      -      -      -      -      -     1.00    -      -      -      -      -      -      -      -      -     add	t2, a0, t1
+ -      -      -      -      -      -      -     1.00    -      -      -      -      -      -      -      -     mv	t3, a4
+ -      -      -      -      -     1.00    -      -      -      -      -      -      -      -      -      -     mv	t4, a5
+ -      -      -      -     1.00    -      -      -      -      -      -      -      -      -      -      -     vsetvli	zero, t0, e32, m2, ta, mu
+ -      -      -      -      -      -      -      -      -      -      -      -     2.00    -      -      -     vmv2r.v	v16, v14
+ -      -      -      -      -      -      -     1.00    -      -      -      -      -      -      -      -     slli	t5, t3, 2
+ -      -      -      -      -      -     1.00    -      -      -      -      -      -      -      -      -     add	t5, t5, t2
+ -      -      -      -      -      -      -      -      -      -      -      -      -      -     2.00    -     vle32.v	v16, (t5), v0.t
+ -      -      -      -      -      -      -      -      -      -      -     0.02   1.98    -      -      -     vfadd.vv	v12, v12, v16
+ -      -      -      -      -     1.00    -      -      -      -      -      -      -      -      -      -     addi	t4, t4, -1
+ -      -      -      -     1.00    -      -      -      -      -      -      -      -      -      -      -     addiw	t3, t3, 256
+ -      -      -      -      -      -     0.99   0.01    -      -      -      -      -      -      -      -     bnez	t4, 0
+ -      -      -      -      -      -     0.01   0.99    -      -      -      -      -      -      -      -     add	t1, t1, a1
+ -      -      -      -      -     1.00    -      -      -      -      -      -      -      -      -      -     add	a6, a6, a2
+ -      -      -      -      -      -      -      -      -      -      -      -      -      -      -     2.00   vse32.v	v12, (t1), v0.t
+ -      -      -      -      -      -     0.99   0.01    -      -      -      -      -      -      -      -     blt	a6, a7, 0
+ -      -      -      -     1.00    -      -      -      -      -      -      -      -      -      -      -     sub	t0, a7, a6
+ -      -      -      -      -      -     0.01   0.99    -      -      -      -      -      -      -      -     minu	t0, t0, a2
+ -      -      -      -     1.00    -      -      -      -      -      -      -      -      -      -      -     vsetvli	zero, t0, e64, m4, ta, ma
+ -      -      -      -      -      -      -      -      -      -      -      -     4.00    -      -      -     vadd.vx	v12, v8, a6
+ -      -      -      -     1.00    -      -      -      -      -      -      -      -      -      -      -     vsetvli	zero, zero, e32, m2, ta, ma
+ -      -      -      -      -      -      -      -      -      -      -     2.00    -      -      -      -     vnsrl.wi	v16, v12, 0
+ -      -      -      -      -      -      -      -      -      -      -     2.00    -      -      -      -     vadd.vx	v14, v16, a4
+ -      -      -      -      -      -      -      -      -      -      -      -     2.00    -      -      -     vmv.v.i	v12, 0
+ -      -      -      -      -      -      -      -      -      -      -     2.00    -      -      -      -     vmslt.vx	v0, v14, a3
+ -      -      -      -      -      -      -      -      -      -      -      -     2.00    -      -      -     vmv.v.i	v14, 0
+ -      -      -      -      -     1.00    -      -      -      -      -      -      -      -      -      -     slli	t1, a6, 2
+ -      -      -      -      -     1.00    -      -      -      -      -      -      -      -      -      -     add	t2, a0, t1
+ -      -      -      -      -      -      -     1.00    -      -      -      -      -      -      -      -     mv	t3, a4
+ -      -      -      -      -      -     1.00    -      -      -      -      -      -      -      -      -     mv	t4, a5
+ -      -      -      -     1.00    -      -      -      -      -      -      -      -      -      -      -     vsetvli	zero, t0, e32, m2, ta, mu
+ -      -      -      -      -      -      -      -      -      -      -      -     2.00    -      -      -     vmv2r.v	v16, v14
+ -      -      -      -      -      -      -     1.00    -      -      -      -      -      -      -      -     slli	t5, t3, 2
+ -      -      -      -      -      -     1.00    -      -      -      -      -      -      -      -      -     add	t5, t5, t2
+ -      -      -      -      -      -      -      -      -      -      -      -      -      -     2.00    -     vle32.v	v16, (t5), v0.t
+ -      -      -      -      -      -      -      -      -      -      -     1.98   0.02    -      -      -     vfadd.vv	v12, v12, v16
+ -      -      -      -      -     1.00    -      -      -      -      -      -      -      -      -      -     addi	t4, t4, -1
+ -      -      -      -     1.00    -      -      -      -      -      -      -      -      -      -      -     addiw	t3, t3, 256
+ -      -      -      -      -      -     0.99   0.01    -      -      -      -      -      -      -      -     bnez	t4, 0
+ -      -      -      -      -      -     0.01   0.99    -      -      -      -      -      -      -      -     add	t1, t1, a1
+ -      -      -      -      -     1.00    -      -      -      -      -      -      -      -      -      -     add	a6, a6, a2
+ -      -      -      -      -      -      -      -      -      -      -      -      -      -      -     2.00   vse32.v	v12, (t1), v0.t
+ -      -      -      -      -      -     0.99   0.01    -      -      -      -      -      -      -      -     blt	a6, a7, 0
+ -      -      -      -      -      -     0.01   0.99    -      -      -      -      -      -      -      -     j	0
+ -      -      -      -      -      -     0.99   0.01    -      -      -      -      -      -      -      -     ret
+warning: found a return instruction in the input assembly sequence.
+note: program counter updates are ignored.

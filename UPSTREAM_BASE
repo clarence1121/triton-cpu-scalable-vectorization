@@ -1,0 +1,4 @@
+repository=https://github.com/triton-lang/triton-cpu
+commit=a00d6c44ec55906cf2e66107621265d410b5f6a0
+project_commit=b51e0d142781d502635bf832dc1b4730c94d8ac6
+llvm_codegen=LLVM 24

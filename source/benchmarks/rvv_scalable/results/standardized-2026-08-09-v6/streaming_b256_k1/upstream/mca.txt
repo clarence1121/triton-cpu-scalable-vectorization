@@ -1,0 +1,1147 @@
+Iterations:        100
+Instructions:      54900
+Total Cycles:      35334
+Total uOps:        54900
+
+Dispatch Width:    4
+uOps Per Cycle:    1.55
+IPC:               1.55
+Block RThroughput: 328.0
+
+
+Instruction Info:
+[1]: #uOps
+[2]: Latency
+[3]: RThroughput
+[4]: MayLoad
+[5]: MayStore
+[6]: HasSideEffects (U)
+
+[1]    [2]    [3]    [4]    [5]    [6]    Instructions:
+ 1      1     0.25                        addi	sp, sp, -16
+ 1      1     1.00                  U     csrr	a5, vlenb
+ 1      1     0.25                        li	a6, 176
+ 1      2     1.00                        mul	a5, a5, a6
+ 1      1     0.25                        sub	sp, sp, a5
+ 1      1     0.25                        li	a5, 32
+ 1      1     1.00                  U     vsetvli	zero, a5, e32, m8, ta, ma
+ 1      4     4.00                        vid.v	v8
+ 1      1     0.25                        li	a6, 224
+ 1      4     4.00                        vadd.vx	v16, v8, a6
+ 1      1     0.25                        slliw	a4, a4, 8
+ 1      4     4.00                        vor.vx	v16, v16, a4
+ 1      1     1.00                  U     csrr	a6, vlenb
+ 1      1     0.25                        li	a7, 48
+ 1      2     1.00                        mul	a6, a6, a7
+ 1      1     0.25                        add	a6, a6, sp
+ 1      1     0.25                        addi	a6, a6, 16
+ 1      8     8.00           *            vs8r.v	v16, (a6)
+ 1      1     0.25                        li	a6, 192
+ 1      4     4.00                        vadd.vx	v16, v8, a6
+ 1      4     4.00                        vor.vx	v16, v16, a4
+ 1      1     1.00                  U     csrr	a6, vlenb
+ 1      1     0.25                        li	a7, 40
+ 1      2     1.00                        mul	a6, a6, a7
+ 1      1     0.25                        add	a6, a6, sp
+ 1      1     0.25                        addi	a6, a6, 16
+ 1      8     8.00           *            vs8r.v	v16, (a6)
+ 1      1     0.25                        li	a6, 160
+ 1      4     4.00                        vadd.vx	v16, v8, a6
+ 1      4     4.00                        vor.vx	v16, v16, a4
+ 1      1     1.00                  U     csrr	a6, vlenb
+ 1      1     0.25                        slli	a6, a6, 5
+ 1      1     0.25                        add	a6, a6, sp
+ 1      1     0.25                        addi	a6, a6, 16
+ 1      8     8.00           *            vs8r.v	v16, (a6)
+ 1      1     0.25                        li	a6, 128
+ 1      4     4.00                        vadd.vx	v16, v8, a6
+ 1      4     4.00                        vor.vx	v16, v16, a4
+ 1      1     1.00                  U     csrr	a6, vlenb
+ 1      1     0.25                        li	a7, 24
+ 1      2     1.00                        mul	a6, a6, a7
+ 1      1     0.25                        add	a6, a6, sp
+ 1      1     0.25                        addi	a6, a6, 16
+ 1      8     8.00           *            vs8r.v	v16, (a6)
+ 1      1     0.25                        li	a6, 96
+ 1      4     4.00                        vadd.vx	v16, v8, a6
+ 1      4     4.00                        vor.vx	v24, v16, a4
+ 1      1     0.25                        li	a6, 64
+ 1      4     4.00                        vadd.vx	v16, v8, a6
+ 1      4     4.00                        vor.vx	v16, v16, a4
+ 1      4     4.00                        vor.vx	v0, v8, a4
+ 1      1     1.00                  U     csrr	a6, vlenb
+ 1      1     0.25                        slli	a7, a6, 6
+ 1      1     0.25                        sub	a6, a7, a6
+ 1      1     0.25                        add	a6, a6, sp
+ 1      1     0.25                        addi	a6, a6, 16
+ 1      8     8.00           *            vs8r.v	v0, (a6)
+ 1      4     4.00                        vadd.vx	v8, v8, a5
+ 1      4     4.00                        vor.vx	v8, v8, a4
+ 1      1     0.25                        sext.w	a2, a2
+ 1      1     1.00                  U     csrr	a5, vlenb
+ 1      1     0.25                        slli	a5, a5, 4
+ 1      1     0.25                        add	a5, a5, sp
+ 1      1     0.25                        addi	a5, a5, 16
+ 1      8     8.00           *            vs8r.v	v24, (a5)
+ 1      1     1.00                  U     csrr	a5, vlenb
+ 1      1     0.25                        slli	a5, a5, 3
+ 1      1     0.25                        add	a5, a5, sp
+ 1      1     0.25                        addi	a5, a5, 16
+ 1      8     8.00           *            vs8r.v	v16, (a5)
+ 1      1     0.25                        addi	a5, sp, 16
+ 1      8     8.00           *            vs8r.v	v8, (a5)
+ 1      1     0.50                        blez	a2, 0
+ 1      2     8.00                        vmslt.vx	v7, v16, a3
+ 1      1     1.00                  U     csrr	a5, vlenb
+ 1      1     0.25                        li	a6, 62
+ 1      2     1.00                        mul	a5, a5, a6
+ 1      1     0.25                        add	a5, a5, sp
+ 1      1     0.25                        addi	a5, a5, 16
+ 1      8     1.00           *            vs1r.v	v7, (a5)
+ 1      2     8.00                        vmslt.vx	v16, v8, a3
+ 1      1     1.00                  U     csrr	a5, vlenb
+ 1      1     0.25                        li	a6, 61
+ 1      2     1.00                        mul	a5, a5, a6
+ 1      1     0.25                        add	a5, a5, sp
+ 1      1     0.25                        addi	a5, a5, 16
+ 1      8     1.00           *            vs1r.v	v16, (a5)
+ 1      2     8.00                        vmslt.vx	v8, v24, a3
+ 1      1     1.00                  U     csrr	a5, vlenb
+ 1      1     0.25                        li	a6, 60
+ 1      2     1.00                        mul	a5, a5, a6
+ 1      1     0.25                        add	a5, a5, sp
+ 1      1     0.25                        addi	a5, a5, 16
+ 1      8     1.00           *            vs1r.v	v8, (a5)
+ 1      1     1.00                  U     csrr	a5, vlenb
+ 1      1     0.25                        li	a6, 24
+ 1      2     1.00                        mul	a5, a5, a6
+ 1      1     0.25                        add	a5, a5, sp
+ 1      1     0.25                        addi	a5, a5, 16
+ 1      8     8.00    *                   vl8r.v	v16, (a5)
+ 1      2     8.00                        vmslt.vx	v8, v16, a3
+ 1      1     1.00                  U     csrr	a5, vlenb
+ 1      1     0.25                        li	a6, 59
+ 1      2     1.00                        mul	a5, a5, a6
+ 1      1     0.25                        add	a5, a5, sp
+ 1      1     0.25                        addi	a5, a5, 16
+ 1      8     1.00           *            vs1r.v	v8, (a5)
+ 1      1     1.00                  U     csrr	a5, vlenb
+ 1      1     0.25                        slli	a5, a5, 5
+ 1      1     0.25                        add	a5, a5, sp
+ 1      1     0.25                        addi	a5, a5, 16
+ 1      8     8.00    *                   vl8r.v	v16, (a5)
+ 1      2     8.00                        vmslt.vx	v8, v16, a3
+ 1      1     1.00                  U     csrr	a5, vlenb
+ 1      1     0.25                        li	a6, 58
+ 1      2     1.00                        mul	a5, a5, a6
+ 1      1     0.25                        add	a5, a5, sp
+ 1      1     0.25                        addi	a5, a5, 16
+ 1      8     1.00           *            vs1r.v	v8, (a5)
+ 1      1     1.00                  U     csrr	a5, vlenb
+ 1      1     0.25                        li	a6, 40
+ 1      2     1.00                        mul	a5, a5, a6
+ 1      1     0.25                        add	a5, a5, sp
+ 1      1     0.25                        addi	a5, a5, 16
+ 1      8     8.00    *                   vl8r.v	v16, (a5)
+ 1      2     8.00                        vmslt.vx	v8, v16, a3
+ 1      1     1.00                  U     csrr	a5, vlenb
+ 1      1     0.25                        li	a6, 57
+ 1      2     1.00                        mul	a5, a5, a6
+ 1      1     0.25                        add	a5, a5, sp
+ 1      1     0.25                        addi	a5, a5, 16
+ 1      8     1.00           *            vs1r.v	v8, (a5)
+ 1      4     4.00                        vmv.v.i	v8, 0
+ 1      2     4.00                        vmv8r.v	v24, v8
+ 1      1     1.00                  U     csrr	a5, vlenb
+ 1      1     0.25                        slli	a5, a5, 7
+ 1      1     0.25                        add	a5, a5, sp
+ 1      1     0.25                        addi	a5, a5, 16
+ 1      8     8.00           *            vs8r.v	v8, (a5)
+ 1      1     1.00                  U     csrr	a5, vlenb
+ 1      1     0.25                        li	a6, 136
+ 1      2     1.00                        mul	a5, a5, a6
+ 1      1     0.25                        add	a5, a5, sp
+ 1      1     0.25                        addi	a5, a5, 16
+ 1      8     8.00           *            vs8r.v	v8, (a5)
+ 1      1     1.00                  U     csrr	a5, vlenb
+ 1      1     0.25                        li	a6, 144
+ 1      2     1.00                        mul	a5, a5, a6
+ 1      1     0.25                        add	a5, a5, sp
+ 1      1     0.25                        addi	a5, a5, 16
+ 1      8     8.00           *            vs8r.v	v8, (a5)
+ 1      1     1.00                  U     csrr	a5, vlenb
+ 1      1     0.25                        li	a6, 48
+ 1      2     1.00                        mul	a5, a5, a6
+ 1      1     0.25                        add	a5, a5, sp
+ 1      1     0.25                        addi	a5, a5, 16
+ 1      8     8.00    *                   vl8r.v	v16, (a5)
+ 1      2     8.00                        vmslt.vx	v8, v16, a3
+ 1      1     1.00                  U     csrr	a5, vlenb
+ 1      1     0.25                        li	a6, 56
+ 1      2     1.00                        mul	a5, a5, a6
+ 1      1     0.25                        add	a5, a5, sp
+ 1      1     0.25                        addi	a5, a5, 16
+ 1      8     1.00           *            vs1r.v	v8, (a5)
+ 1      1     1.00                  U     csrr	a5, vlenb
+ 1      1     0.25                        li	a6, 152
+ 1      2     1.00                        mul	a5, a5, a6
+ 1      1     0.25                        add	a5, a5, sp
+ 1      1     0.25                        addi	a5, a5, 16
+ 1      8     8.00           *            vs8r.v	v24, (a5)
+ 1      1     1.00                  U     csrr	a5, vlenb
+ 1      1     0.25                        li	a6, 160
+ 1      2     1.00                        mul	a5, a5, a6
+ 1      1     0.25                        add	a5, a5, sp
+ 1      1     0.25                        addi	a5, a5, 16
+ 1      8     8.00           *            vs8r.v	v24, (a5)
+ 1      2     4.00                        vmv8r.v	v16, v24
+ 1      1     1.00                  U     csrr	a5, vlenb
+ 1      1     0.25                        li	a6, 168
+ 1      2     1.00                        mul	a5, a5, a6
+ 1      1     0.25                        add	a5, a5, sp
+ 1      1     0.25                        addi	a5, a5, 16
+ 1      8     8.00           *            vs8r.v	v24, (a5)
+ 1      1     0.25                        mv	a5, a4
+ 1      1     1.00                  U     csrr	a6, vlenb
+ 1      1     0.25                        li	a7, 112
+ 1      2     1.00                        mul	a6, a6, a7
+ 1      1     0.25                        add	a6, a6, sp
+ 1      1     0.25                        addi	a6, a6, 16
+ 1      8     8.00           *            vs8r.v	v16, (a6)
+ 1      1     1.00                  U     csrr	a6, vlenb
+ 1      1     0.25                        li	a7, 120
+ 1      2     1.00                        mul	a6, a6, a7
+ 1      1     0.25                        add	a6, a6, sp
+ 1      1     0.25                        addi	a6, a6, 16
+ 1      8     8.00           *            vs8r.v	v24, (a6)
+ 1      1     1.00                  U     csrr	a6, vlenb
+ 1      1     0.25                        li	a7, 56
+ 1      2     1.00                        mul	a6, a6, a7
+ 1      1     0.25                        add	a6, a6, sp
+ 1      1     0.25                        addi	a6, a6, 16
+ 1      8     1.00    *                   vl1r.v	v0, (a6)
+ 1      1     1.00                  U     vsetvli	zero, zero, e32, m8, ta, mu
+ 1      4     4.00                        vmv.v.i	v8, 0
+ 1      4     4.00                        vmv.v.i	v16, 0
+ 1      1     0.25                        slli	a6, a5, 2
+ 1      1     0.25                        add	a6, a6, a0
+ 1      1     0.25                        addi	a7, a6, 896
+ 1      4     4.00                        vmv.v.i	v24, 0
+ 1      8     8.00    *                   vle32.v	v16, (a7), v0.t
+ 1      1     1.00                  U     csrr	a7, vlenb
+ 1      1     0.25                        li	t0, 104
+ 1      2     1.00                        mul	a7, a7, t0
+ 1      1     0.25                        add	a7, a7, sp
+ 1      1     0.25                        addi	a7, a7, 16
+ 1      8     8.00           *            vs8r.v	v16, (a7)
+ 1      1     1.00                  U     csrr	a7, vlenb
+ 1      1     0.25                        li	t0, 57
+ 1      2     1.00                        mul	a7, a7, t0
+ 1      1     0.25                        add	a7, a7, sp
+ 1      1     0.25                        addi	a7, a7, 16
+ 1      8     1.00    *                   vl1r.v	v0, (a7)
+ 1      1     0.25                        addi	a7, a6, 768
+ 1      8     8.00    *                   vle32.v	v24, (a7), v0.t
+ 1      1     1.00                  U     csrr	a7, vlenb
+ 1      1     0.25                        li	t0, 96
+ 1      2     1.00                        mul	a7, a7, t0
+ 1      1     0.25                        add	a7, a7, sp
+ 1      1     0.25                        addi	a7, a7, 16
+ 1      8     8.00           *            vs8r.v	v24, (a7)
+ 1      4     4.00                        vmv.v.i	v16, 0
+ 1      1     1.00                  U     csrr	a7, vlenb
+ 1      1     0.25                        li	t0, 58
+ 1      2     1.00                        mul	a7, a7, t0
+ 1      1     0.25                        add	a7, a7, sp
+ 1      1     0.25                        addi	a7, a7, 16
+ 1      8     1.00    *                   vl1r.v	v0, (a7)
+ 1      1     0.25                        addi	a7, a6, 640
+ 1      8     8.00    *                   vle32.v	v16, (a7), v0.t
+ 1      1     1.00                  U     csrr	a7, vlenb
+ 1      1     0.25                        li	t0, 88
+ 1      2     1.00                        mul	a7, a7, t0
+ 1      1     0.25                        add	a7, a7, sp
+ 1      1     0.25                        addi	a7, a7, 16
+ 1      8     8.00           *            vs8r.v	v16, (a7)
+ 1      4     4.00                        vmv.v.i	v16, 0
+ 1      1     1.00                  U     csrr	a7, vlenb
+ 1      1     0.25                        li	t0, 59
+ 1      2     1.00                        mul	a7, a7, t0
+ 1      1     0.25                        add	a7, a7, sp
+ 1      1     0.25                        addi	a7, a7, 16
+ 1      8     1.00    *                   vl1r.v	v0, (a7)
+ 1      1     0.25                        addi	a7, a6, 512
+ 1      8     8.00    *                   vle32.v	v16, (a7), v0.t
+ 1      1     1.00                  U     csrr	a7, vlenb
+ 1      1     0.25                        li	t0, 80
+ 1      2     1.00                        mul	a7, a7, t0
+ 1      1     0.25                        add	a7, a7, sp
+ 1      1     0.25                        addi	a7, a7, 16
+ 1      8     8.00           *            vs8r.v	v16, (a7)
+ 1      4     4.00                        vmv.v.i	v16, 0
+ 1      1     1.00                  U     csrr	a7, vlenb
+ 1      1     0.25                        li	t0, 60
+ 1      2     1.00                        mul	a7, a7, t0
+ 1      1     0.25                        add	a7, a7, sp
+ 1      1     0.25                        addi	a7, a7, 16
+ 1      8     1.00    *                   vl1r.v	v0, (a7)
+ 1      1     0.25                        addi	a7, a6, 384
+ 1      8     8.00    *                   vle32.v	v16, (a7), v0.t
+ 1      1     1.00                  U     csrr	a7, vlenb
+ 1      1     0.25                        li	t0, 72
+ 1      2     1.00                        mul	a7, a7, t0
+ 1      1     0.25                        add	a7, a7, sp
+ 1      1     0.25                        addi	a7, a7, 16
+ 1      8     8.00           *            vs8r.v	v16, (a7)
+ 1      4     4.00                        vmv.v.i	v24, 0
+ 1      1     1.00                  U     csrr	a7, vlenb
+ 1      1     0.25                        li	t0, 61
+ 1      2     1.00                        mul	a7, a7, t0
+ 1      1     0.25                        add	a7, a7, sp
+ 1      1     0.25                        addi	a7, a7, 16
+ 1      8     1.00    *                   vl1r.v	v0, (a7)
+ 1      1     0.25                        addi	a7, a6, 128
+ 1      8     8.00    *                   vle32.v	v24, (a7), v0.t
+ 1      4     4.00                        vmv.v.i	v16, 0
+ 1      1     1.00                  U     csrr	a7, vlenb
+ 1      1     0.25                        slli	t0, a7, 6
+ 1      1     0.25                        sub	a7, t0, a7
+ 1      1     0.25                        add	a7, a7, sp
+ 1      1     0.25                        addi	a7, a7, 16
+ 1      8     8.00    *                   vl8r.v	v0, (a7)
+ 1      2     8.00                        vmslt.vx	v8, v0, a3
+ 1      1     1.00                  U     csrr	a7, vlenb
+ 1      1     0.25                        li	t0, 71
+ 1      2     1.00                        mul	a7, a7, t0
+ 1      1     0.25                        add	a7, a7, sp
+ 1      1     0.25                        addi	a7, a7, 16
+ 1      8     1.00           *            vs1r.v	v8, (a7)
+ 1      1     1.00                  U     csrr	a7, vlenb
+ 1      1     0.25                        li	t0, 62
+ 1      2     1.00                        mul	a7, a7, t0
+ 1      1     0.25                        add	a7, a7, sp
+ 1      1     0.25                        addi	a7, a7, 16
+ 1      8     1.00    *                   vl1r.v	v0, (a7)
+ 1      1     0.25                        addi	a7, a6, 256
+ 1      8     8.00    *                   vle32.v	v16, (a7), v0.t
+ 1      4     4.00                        vmv.v.i	v8, 0
+ 1      1     1.00                  U     csrr	a7, vlenb
+ 1      1     0.25                        li	t0, 71
+ 1      2     1.00                        mul	a7, a7, t0
+ 1      1     0.25                        add	a7, a7, sp
+ 1      1     0.25                        addi	a7, a7, 16
+ 1      8     1.00    *                   vl1r.v	v0, (a7)
+ 1      8     8.00    *                   vle32.v	v8, (a6), v0.t
+ 1      1     1.00                  U     csrr	a6, vlenb
+ 1      1     0.25                        slli	a6, a6, 7
+ 1      1     0.25                        add	a6, a6, sp
+ 1      1     0.25                        addi	a6, a6, 16
+ 1      8     8.00    *                   vl8r.v	v0, (a6)
+ 1      6     4.00                        vfadd.vv	v0, v0, v8
+ 1      1     1.00                  U     csrr	a6, vlenb
+ 1      1     0.25                        slli	a6, a6, 7
+ 1      1     0.25                        add	a6, a6, sp
+ 1      1     0.25                        addi	a6, a6, 16
+ 1      8     8.00           *            vs8r.v	v0, (a6)
+ 1      1     1.00                  U     csrr	a6, vlenb
+ 1      1     0.25                        li	a7, 144
+ 1      2     1.00                        mul	a6, a6, a7
+ 1      1     0.25                        add	a6, a6, sp
+ 1      1     0.25                        addi	a6, a6, 16
+ 1      8     8.00    *                   vl8r.v	v8, (a6)
+ 1      6     4.00                        vfadd.vv	v8, v8, v16
+ 1      1     1.00                  U     csrr	a6, vlenb
+ 1      1     0.25                        li	a7, 144
+ 1      2     1.00                        mul	a6, a6, a7
+ 1      1     0.25                        add	a6, a6, sp
+ 1      1     0.25                        addi	a6, a6, 16
+ 1      8     8.00           *            vs8r.v	v8, (a6)
+ 1      1     1.00                  U     csrr	a6, vlenb
+ 1      1     0.25                        li	a7, 112
+ 1      2     1.00                        mul	a6, a6, a7
+ 1      1     0.25                        add	a6, a6, sp
+ 1      1     0.25                        addi	a6, a6, 16
+ 1      8     8.00    *                   vl8r.v	v16, (a6)
+ 1      1     1.00                  U     csrr	a6, vlenb
+ 1      1     0.25                        li	a7, 136
+ 1      2     1.00                        mul	a6, a6, a7
+ 1      1     0.25                        add	a6, a6, sp
+ 1      1     0.25                        addi	a6, a6, 16
+ 1      8     8.00    *                   vl8r.v	v8, (a6)
+ 1      6     4.00                        vfadd.vv	v8, v8, v24
+ 1      1     1.00                  U     csrr	a6, vlenb
+ 1      1     0.25                        li	a7, 136
+ 1      2     1.00                        mul	a6, a6, a7
+ 1      1     0.25                        add	a6, a6, sp
+ 1      1     0.25                        addi	a6, a6, 16
+ 1      8     8.00           *            vs8r.v	v8, (a6)
+ 1      1     1.00                  U     csrr	a6, vlenb
+ 1      1     0.25                        li	a7, 120
+ 1      2     1.00                        mul	a6, a6, a7
+ 1      1     0.25                        add	a6, a6, sp
+ 1      1     0.25                        addi	a6, a6, 16
+ 1      8     8.00    *                   vl8r.v	v24, (a6)
+ 1      1     1.00                  U     csrr	a6, vlenb
+ 1      1     0.25                        li	a7, 152
+ 1      2     1.00                        mul	a6, a6, a7
+ 1      1     0.25                        add	a6, a6, sp
+ 1      1     0.25                        addi	a6, a6, 16
+ 1      8     8.00    *                   vl8r.v	v8, (a6)
+ 1      1     1.00                  U     csrr	a6, vlenb
+ 1      1     0.25                        li	a7, 72
+ 1      2     1.00                        mul	a6, a6, a7
+ 1      1     0.25                        add	a6, a6, sp
+ 1      1     0.25                        addi	a6, a6, 16
+ 1      8     8.00    *                   vl8r.v	v0, (a6)
+ 1      6     4.00                        vfadd.vv	v8, v8, v0
+ 1      1     1.00                  U     csrr	a6, vlenb
+ 1      1     0.25                        li	a7, 152
+ 1      2     1.00                        mul	a6, a6, a7
+ 1      1     0.25                        add	a6, a6, sp
+ 1      1     0.25                        addi	a6, a6, 16
+ 1      8     8.00           *            vs8r.v	v8, (a6)
+ 1      1     1.00                  U     csrr	a6, vlenb
+ 1      1     0.25                        li	a7, 160
+ 1      2     1.00                        mul	a6, a6, a7
+ 1      1     0.25                        add	a6, a6, sp
+ 1      1     0.25                        addi	a6, a6, 16
+ 1      8     8.00    *                   vl8r.v	v8, (a6)
+ 1      1     1.00                  U     csrr	a6, vlenb
+ 1      1     0.25                        li	a7, 80
+ 1      2     1.00                        mul	a6, a6, a7
+ 1      1     0.25                        add	a6, a6, sp
+ 1      1     0.25                        addi	a6, a6, 16
+ 1      8     8.00    *                   vl8r.v	v0, (a6)
+ 1      6     4.00                        vfadd.vv	v8, v8, v0
+ 1      1     1.00                  U     csrr	a6, vlenb
+ 1      1     0.25                        li	a7, 160
+ 1      2     1.00                        mul	a6, a6, a7
+ 1      1     0.25                        add	a6, a6, sp
+ 1      1     0.25                        addi	a6, a6, 16
+ 1      8     8.00           *            vs8r.v	v8, (a6)
+ 1      1     1.00                  U     csrr	a6, vlenb
+ 1      1     0.25                        li	a7, 88
+ 1      2     1.00                        mul	a6, a6, a7
+ 1      1     0.25                        add	a6, a6, sp
+ 1      1     0.25                        addi	a6, a6, 16
+ 1      8     8.00    *                   vl8r.v	v8, (a6)
+ 1      6     4.00                        vfadd.vv	v16, v16, v8
+ 1      1     1.00                  U     csrr	a6, vlenb
+ 1      1     0.25                        li	a7, 168
+ 1      2     1.00                        mul	a6, a6, a7
+ 1      1     0.25                        add	a6, a6, sp
+ 1      1     0.25                        addi	a6, a6, 16
+ 1      8     8.00    *                   vl8r.v	v8, (a6)
+ 1      1     1.00                  U     csrr	a6, vlenb
+ 1      1     0.25                        li	a7, 96
+ 1      2     1.00                        mul	a6, a6, a7
+ 1      1     0.25                        add	a6, a6, sp
+ 1      1     0.25                        addi	a6, a6, 16
+ 1      8     8.00    *                   vl8r.v	v0, (a6)
+ 1      6     4.00                        vfadd.vv	v8, v8, v0
+ 1      1     1.00                  U     csrr	a6, vlenb
+ 1      1     0.25                        li	a7, 168
+ 1      2     1.00                        mul	a6, a6, a7
+ 1      1     0.25                        add	a6, a6, sp
+ 1      1     0.25                        addi	a6, a6, 16
+ 1      8     8.00           *            vs8r.v	v8, (a6)
+ 1      1     1.00                  U     csrr	a6, vlenb
+ 1      1     0.25                        li	a7, 104
+ 1      2     1.00                        mul	a6, a6, a7
+ 1      1     0.25                        add	a6, a6, sp
+ 1      1     0.25                        addi	a6, a6, 16
+ 1      8     8.00    *                   vl8r.v	v8, (a6)
+ 1      6     4.00                        vfadd.vv	v24, v24, v8
+ 1      1     0.25                        addi	a2, a2, -1
+ 1      1     0.25                        addiw	a5, a5, 256
+ 1      1     0.50                        bnez	a2, 0
+ 1      1     0.50                        j	0
+ 1      1     1.00                  U     csrr	a0, vlenb
+ 1      1     0.25                        slli	a2, a0, 6
+ 1      1     0.25                        sub	a0, a2, a0
+ 1      1     0.25                        add	a0, a0, sp
+ 1      1     0.25                        addi	a0, a0, 16
+ 1      8     8.00    *                   vl8r.v	v8, (a0)
+ 1      1     1.00                  U     vsetvli	zero, zero, e32, m8, ta, ma
+ 1      2     8.00                        vmslt.vx	v0, v8, a3
+ 1      1     0.25                        slli	a4, a4, 2
+ 1      1     0.25                        add	a1, a1, a4
+ 1      1     1.00                  U     csrr	a0, vlenb
+ 1      1     0.25                        slli	a0, a0, 7
+ 1      1     0.25                        add	a0, a0, sp
+ 1      1     0.25                        addi	a0, a0, 16
+ 1      8     8.00    *                   vl8r.v	v8, (a0)
+ 1      8     8.00           *            vse32.v	v8, (a1), v0.t
+ 1      1     0.25                        addi	a0, sp, 16
+ 1      8     8.00    *                   vl8r.v	v8, (a0)
+ 1      2     8.00                        vmslt.vx	v0, v8, a3
+ 1      1     0.25                        addi	a0, a1, 128
+ 1      1     1.00                  U     csrr	a2, vlenb
+ 1      1     0.25                        li	a4, 136
+ 1      2     1.00                        mul	a2, a2, a4
+ 1      1     0.25                        add	a2, a2, sp
+ 1      1     0.25                        addi	a2, a2, 16
+ 1      8     8.00    *                   vl8r.v	v8, (a2)
+ 1      8     8.00           *            vse32.v	v8, (a0), v0.t
+ 1      1     1.00                  U     csrr	a0, vlenb
+ 1      1     0.25                        slli	a0, a0, 3
+ 1      1     0.25                        add	a0, a0, sp
+ 1      1     0.25                        addi	a0, a0, 16
+ 1      8     8.00    *                   vl8r.v	v8, (a0)
+ 1      2     8.00                        vmslt.vx	v0, v8, a3
+ 1      1     0.25                        addi	a0, a1, 256
+ 1      1     1.00                  U     csrr	a2, vlenb
+ 1      1     0.25                        li	a4, 144
+ 1      2     1.00                        mul	a2, a2, a4
+ 1      1     0.25                        add	a2, a2, sp
+ 1      1     0.25                        addi	a2, a2, 16
+ 1      8     8.00    *                   vl8r.v	v8, (a2)
+ 1      8     8.00           *            vse32.v	v8, (a0), v0.t
+ 1      1     1.00                  U     csrr	a0, vlenb
+ 1      1     0.25                        slli	a0, a0, 4
+ 1      1     0.25                        add	a0, a0, sp
+ 1      1     0.25                        addi	a0, a0, 16
+ 1      8     8.00    *                   vl8r.v	v8, (a0)
+ 1      2     8.00                        vmslt.vx	v0, v8, a3
+ 1      1     0.25                        addi	a0, a1, 384
+ 1      1     1.00                  U     csrr	a2, vlenb
+ 1      1     0.25                        li	a4, 152
+ 1      2     1.00                        mul	a2, a2, a4
+ 1      1     0.25                        add	a2, a2, sp
+ 1      1     0.25                        addi	a2, a2, 16
+ 1      8     8.00    *                   vl8r.v	v8, (a2)
+ 1      8     8.00           *            vse32.v	v8, (a0), v0.t
+ 1      1     1.00                  U     csrr	a0, vlenb
+ 1      1     0.25                        li	a2, 24
+ 1      2     1.00                        mul	a0, a0, a2
+ 1      1     0.25                        add	a0, a0, sp
+ 1      1     0.25                        addi	a0, a0, 16
+ 1      8     8.00    *                   vl8r.v	v8, (a0)
+ 1      2     8.00                        vmslt.vx	v0, v8, a3
+ 1      1     1.00                  U     csrr	a0, vlenb
+ 1      1     0.25                        slli	a0, a0, 5
+ 1      1     0.25                        add	a0, a0, sp
+ 1      1     0.25                        addi	a0, a0, 16
+ 1      8     8.00    *                   vl8r.v	v8, (a0)
+ 1      2     8.00                        vmslt.vx	v7, v8, a3
+ 1      1     0.25                        addi	a0, a1, 512
+ 1      1     1.00                  U     csrr	a2, vlenb
+ 1      1     0.25                        li	a4, 160
+ 1      2     1.00                        mul	a2, a2, a4
+ 1      1     0.25                        add	a2, a2, sp
+ 1      1     0.25                        addi	a2, a2, 16
+ 1      8     8.00    *                   vl8r.v	v8, (a2)
+ 1      8     8.00           *            vse32.v	v8, (a0), v0.t
+ 1      2     0.50                        vmv1r.v	v0, v7
+ 1      1     1.00                  U     csrr	a0, vlenb
+ 1      1     0.25                        li	a2, 40
+ 1      2     1.00                        mul	a0, a0, a2
+ 1      1     0.25                        add	a0, a0, sp
+ 1      1     0.25                        addi	a0, a0, 16
+ 1      8     8.00    *                   vl8r.v	v8, (a0)
+ 1      2     8.00                        vmslt.vx	v7, v8, a3
+ 1      1     0.25                        addi	a0, a1, 640
+ 1      8     8.00           *            vse32.v	v16, (a0), v0.t
+ 1      2     0.50                        vmv1r.v	v0, v7
+ 1      1     1.00                  U     csrr	a0, vlenb
+ 1      1     0.25                        li	a2, 48
+ 1      2     1.00                        mul	a0, a0, a2
+ 1      1     0.25                        add	a0, a0, sp
+ 1      1     0.25                        addi	a0, a0, 16
+ 1      8     8.00    *                   vl8r.v	v16, (a0)
+ 1      2     8.00                        vmslt.vx	v8, v16, a3
+ 1      1     0.25                        addi	a0, a1, 768
+ 1      1     1.00                  U     csrr	a2, vlenb
+ 1      1     0.25                        li	a3, 168
+ 1      2     1.00                        mul	a2, a2, a3
+ 1      1     0.25                        add	a2, a2, sp
+ 1      1     0.25                        addi	a2, a2, 16
+ 1      8     8.00    *                   vl8r.v	v16, (a2)
+ 1      8     8.00           *            vse32.v	v16, (a0), v0.t
+ 1      2     0.50                        vmv1r.v	v0, v8
+ 1      1     0.25                        addi	a0, a1, 896
+ 1      8     8.00           *            vse32.v	v24, (a0), v0.t
+ 1      1     1.00                  U     csrr	a0, vlenb
+ 1      1     0.25                        li	a1, 176
+ 1      2     1.00                        mul	a0, a0, a1
+ 1      1     0.25                        add	sp, sp, a0
+ 1      1     0.25                        addi	sp, sp, 16
+ 1      1     0.50                        ret
+
+
+Resources:
+[0]   - SiFiveP600Div
+[1]   - SiFiveP600FEXQ0
+[2]   - SiFiveP600FEXQ1
+[3]   - SiFiveP600FloatDiv
+[4]   - SiFiveP600IEXQ0
+[5]   - SiFiveP600IEXQ1
+[6]   - SiFiveP600IEXQ2
+[7]   - SiFiveP600IEXQ3
+[8.0] - SiFiveP600LDST
+[8.1] - SiFiveP600LDST
+[9]   - SiFiveP600VDiv
+[10]  - SiFiveP600VEXQ0
+[11]  - SiFiveP600VEXQ1
+[12]  - SiFiveP600VFloatDiv
+[13]  - SiFiveP600VLD
+[14]  - SiFiveP600VST
+
+
+Resource pressure per iteration:
+[0]    [1]    [2]    [3]    [4]    [5]    [6]    [7]    [8.0]  [8.1]  [9]    [10]   [11]   [12]   [13]   [14]   
+ -      -      -      -     104.00 101.01 98.99  99.00   -      -      -     228.01 190.99  -     328.00 288.00 
+
+Resource pressure by instruction:
+[0]    [1]    [2]    [3]    [4]    [5]    [6]    [7]    [8.0]  [8.1]  [9]    [10]   [11]   [12]   [13]   [14]   Instructions:
+ -      -      -      -      -      -      -     1.00    -      -      -      -      -      -      -      -     addi	sp, sp, -16
+ -      -      -      -     1.00    -      -      -      -      -      -      -      -      -      -      -     csrr	a5, vlenb
+ -      -      -      -      -     0.99   0.01    -      -      -      -      -      -      -      -      -     li	a6, 176
+ -      -      -      -      -     1.00    -      -      -      -      -      -      -      -      -      -     mul	a5, a5, a6
+ -      -      -      -      -     0.99    -     0.01    -      -      -      -      -      -      -      -     sub	sp, sp, a5
+ -      -      -      -      -      -     0.99   0.01    -      -      -      -      -      -      -      -     li	a5, 32
+ -      -      -      -     1.00    -      -      -      -      -      -      -      -      -      -      -     vsetvli	zero, a5, e32, m8, ta, ma
+ -      -      -      -      -      -      -      -      -      -      -     4.00   4.00    -      -      -     vid.v	v8
+ -      -      -      -      -      -     0.01   0.99    -      -      -      -      -      -      -      -     li	a6, 224
+ -      -      -      -      -      -      -      -      -      -      -     4.08   3.92    -      -      -     vadd.vx	v16, v8, a6
+ -      -      -      -      -     0.01   0.99    -      -      -      -      -      -      -      -      -     slliw	a4, a4, 8
+ -      -      -      -      -      -      -      -      -      -      -     3.92   4.08    -      -      -     vor.vx	v16, v16, a4
+ -      -      -      -     1.00    -      -      -      -      -      -      -      -      -      -      -     csrr	a6, vlenb
+ -      -      -      -      -      -     0.01   0.99    -      -      -      -      -      -      -      -     li	a7, 48
+ -      -      -      -      -     1.00    -      -      -      -      -      -      -      -      -      -     mul	a6, a6, a7
+ -      -      -      -      -     0.01   0.99    -      -      -      -      -      -      -      -      -     add	a6, a6, sp
+ -      -      -      -     0.99    -     0.01    -      -      -      -      -      -      -      -      -     addi	a6, a6, 16
+ -      -      -      -      -      -      -      -      -      -      -      -      -      -      -     8.00   vs8r.v	v16, (a6)
+ -      -      -      -      -      -     0.99   0.01    -      -      -      -      -      -      -      -     li	a6, 192
+ -      -      -      -      -      -      -      -      -      -      -     4.00   4.00    -      -      -     vadd.vx	v16, v8, a6
+ -      -      -      -      -      -      -      -      -      -      -     3.92   4.08    -      -      -     vor.vx	v16, v16, a4
+ -      -      -      -     1.00    -      -      -      -      -      -      -      -      -      -      -     csrr	a6, vlenb
+ -      -      -      -      -      -     0.01   0.99    -      -      -      -      -      -      -      -     li	a7, 40
+ -      -      -      -      -     1.00    -      -      -      -      -      -      -      -      -      -     mul	a6, a6, a7
+ -      -      -      -      -     0.01    -     0.99    -      -      -      -      -      -      -      -     add	a6, a6, sp
+ -      -      -      -      -     0.99   0.01    -      -      -      -      -      -      -      -      -     addi	a6, a6, 16
+ -      -      -      -      -      -      -      -      -      -      -      -      -      -      -     8.00   vs8r.v	v16, (a6)
+ -      -      -      -      -      -     0.99   0.01    -      -      -      -      -      -      -      -     li	a6, 160
+ -      -      -      -      -      -      -      -      -      -      -     0.16   7.84    -      -      -     vadd.vx	v16, v8, a6
+ -      -      -      -      -      -      -      -      -      -      -     3.92   4.08    -      -      -     vor.vx	v16, v16, a4
+ -      -      -      -     1.00    -      -      -      -      -      -      -      -      -      -      -     csrr	a6, vlenb
+ -      -      -      -      -      -      -     1.00    -      -      -      -      -      -      -      -     slli	a6, a6, 5
+ -      -      -      -     0.01   0.99    -      -      -      -      -      -      -      -      -      -     add	a6, a6, sp
+ -      -      -      -      -     0.01   0.99    -      -      -      -      -      -      -      -      -     addi	a6, a6, 16
+ -      -      -      -      -      -      -      -      -      -      -      -      -      -      -     8.00   vs8r.v	v16, (a6)
+ -      -      -      -      -      -     1.00    -      -      -      -      -      -      -      -      -     li	a6, 128
+ -      -      -      -      -      -      -      -      -      -      -     4.08   3.92    -      -      -     vadd.vx	v16, v8, a6
+ -      -      -      -      -      -      -      -      -      -      -      -     8.00    -      -      -     vor.vx	v16, v16, a4
+ -      -      -      -     1.00    -      -      -      -      -      -      -      -      -      -      -     csrr	a6, vlenb
+ -      -      -      -      -      -      -     1.00    -      -      -      -      -      -      -      -     li	a7, 24
+ -      -      -      -      -     1.00    -      -      -      -      -      -      -      -      -      -     mul	a6, a6, a7
+ -      -      -      -     0.99    -      -     0.01    -      -      -      -      -      -      -      -     add	a6, a6, sp
+ -      -      -      -      -     0.01    -     0.99    -      -      -      -      -      -      -      -     addi	a6, a6, 16
+ -      -      -      -      -      -      -      -      -      -      -      -      -      -      -     8.00   vs8r.v	v16, (a6)
+ -      -      -      -      -      -     0.99   0.01    -      -      -      -      -      -      -      -     li	a6, 96
+ -      -      -      -      -      -      -      -      -      -      -     4.00   4.00    -      -      -     vadd.vx	v16, v8, a6
+ -      -      -      -      -      -      -      -      -      -      -     3.92   4.08    -      -      -     vor.vx	v24, v16, a4
+ -      -      -      -      -     0.99   0.01    -      -      -      -      -      -      -      -      -     li	a6, 64
+ -      -      -      -      -      -      -      -      -      -      -     0.16   7.84    -      -      -     vadd.vx	v16, v8, a6
+ -      -      -      -      -      -      -      -      -      -      -     3.92   4.08    -      -      -     vor.vx	v16, v16, a4
+ -      -      -      -      -      -      -      -      -      -      -     4.08   3.92    -      -      -     vor.vx	v0, v8, a4
+ -      -      -      -     1.00    -      -      -      -      -      -      -      -      -      -      -     csrr	a6, vlenb
+ -      -      -      -      -      -     0.01   0.99    -      -      -      -      -      -      -      -     slli	a7, a6, 6
+ -      -      -      -     0.01    -     0.99    -      -      -      -      -      -      -      -      -     sub	a6, a7, a6
+ -      -      -      -      -      -     0.01   0.99    -      -      -      -      -      -      -      -     add	a6, a6, sp
+ -      -      -      -      -     1.00    -      -      -      -      -      -      -      -      -      -     addi	a6, a6, 16
+ -      -      -      -      -      -      -      -      -      -      -      -      -      -      -     8.00   vs8r.v	v0, (a6)
+ -      -      -      -      -      -      -      -      -      -      -      -     8.00    -      -      -     vadd.vx	v8, v8, a5
+ -      -      -      -      -      -      -      -      -      -      -     4.00   4.00    -      -      -     vor.vx	v8, v8, a4
+ -      -      -      -      -     0.99    -     0.01    -      -      -      -      -      -      -      -     sext.w	a2, a2
+ -      -      -      -     1.00    -      -      -      -      -      -      -      -      -      -      -     csrr	a5, vlenb
+ -      -      -      -      -      -     0.99   0.01    -      -      -      -      -      -      -      -     slli	a5, a5, 4
+ -      -      -      -     0.98    -     0.01   0.01    -      -      -      -      -      -      -      -     add	a5, a5, sp
+ -      -      -      -      -     0.01   0.01   0.98    -      -      -      -      -      -      -      -     addi	a5, a5, 16
+ -      -      -      -      -      -      -      -      -      -      -      -      -      -      -     8.00   vs8r.v	v24, (a5)
+ -      -      -      -     1.00    -      -      -      -      -      -      -      -      -      -      -     csrr	a5, vlenb
+ -      -      -      -      -     0.01   0.99    -      -      -      -      -      -      -      -      -     slli	a5, a5, 3
+ -      -      -      -     0.01   0.99    -      -      -      -      -      -      -      -      -      -     add	a5, a5, sp
+ -      -      -      -      -      -     0.01   0.99    -      -      -      -      -      -      -      -     addi	a5, a5, 16
+ -      -      -      -      -      -      -      -      -      -      -      -      -      -      -     8.00   vs8r.v	v16, (a5)
+ -      -      -      -      -      -     0.99   0.01    -      -      -      -      -      -      -      -     addi	a5, sp, 16
+ -      -      -      -      -      -      -      -      -      -      -      -      -      -      -     8.00   vs8r.v	v8, (a5)
+ -      -      -      -      -      -     0.01   0.99    -      -      -      -      -      -      -      -     blez	a2, 0
+ -      -      -      -      -      -      -      -      -      -      -     8.00    -      -      -      -     vmslt.vx	v7, v16, a3
+ -      -      -      -     1.00    -      -      -      -      -      -      -      -      -      -      -     csrr	a5, vlenb
+ -      -      -      -      -     1.00    -      -      -      -      -      -      -      -      -      -     li	a6, 62
+ -      -      -      -      -     1.00    -      -      -      -      -      -      -      -      -      -     mul	a5, a5, a6
+ -      -      -      -      -      -     0.01   0.99    -      -      -      -      -      -      -      -     add	a5, a5, sp
+ -      -      -      -      -      -     1.00    -      -      -      -      -      -      -      -      -     addi	a5, a5, 16
+ -      -      -      -      -      -      -      -      -      -      -      -      -      -      -     1.00   vs1r.v	v7, (a5)
+ -      -      -      -      -      -      -      -      -      -      -     8.00    -      -      -      -     vmslt.vx	v16, v8, a3
+ -      -      -      -     1.00    -      -      -      -      -      -      -      -      -      -      -     csrr	a5, vlenb
+ -      -      -      -      -      -     0.98   0.02    -      -      -      -      -      -      -      -     li	a6, 61
+ -      -      -      -      -     1.00    -      -      -      -      -      -      -      -      -      -     mul	a5, a5, a6
+ -      -      -      -     0.49   0.01   0.50    -      -      -      -      -      -      -      -      -     add	a5, a5, sp
+ -      -      -      -      -      -     0.02   0.98    -      -      -      -      -      -      -      -     addi	a5, a5, 16
+ -      -      -      -      -      -      -      -      -      -      -      -      -      -      -     1.00   vs1r.v	v16, (a5)
+ -      -      -      -      -      -      -      -      -      -      -     8.00    -      -      -      -     vmslt.vx	v8, v24, a3
+ -      -      -      -     1.00    -      -      -      -      -      -      -      -      -      -      -     csrr	a5, vlenb
+ -      -      -      -      -      -     0.49   0.51    -      -      -      -      -      -      -      -     li	a6, 60
+ -      -      -      -      -     1.00    -      -      -      -      -      -      -      -      -      -     mul	a5, a5, a6
+ -      -      -      -      -     0.01   0.99    -      -      -      -      -      -      -      -      -     add	a5, a5, sp
+ -      -      -      -     0.01   0.98    -     0.01    -      -      -      -      -      -      -      -     addi	a5, a5, 16
+ -      -      -      -      -      -      -      -      -      -      -      -      -      -      -     1.00   vs1r.v	v8, (a5)
+ -      -      -      -     1.00    -      -      -      -      -      -      -      -      -      -      -     csrr	a5, vlenb
+ -      -      -      -     0.49    -      -     0.51    -      -      -      -      -      -      -      -     li	a6, 24
+ -      -      -      -      -     1.00    -      -      -      -      -      -      -      -      -      -     mul	a5, a5, a6
+ -      -      -      -      -      -     0.01   0.99    -      -      -      -      -      -      -      -     add	a5, a5, sp
+ -      -      -      -      -      -     0.50   0.50    -      -      -      -      -      -      -      -     addi	a5, a5, 16
+ -      -      -      -      -      -      -      -      -      -      -      -      -      -     8.00    -     vl8r.v	v16, (a5)
+ -      -      -      -      -      -      -      -      -      -      -     8.00    -      -      -      -     vmslt.vx	v8, v16, a3
+ -      -      -      -     1.00    -      -      -      -      -      -      -      -      -      -      -     csrr	a5, vlenb
+ -      -      -      -      -      -     0.49   0.51    -      -      -      -      -      -      -      -     li	a6, 59
+ -      -      -      -      -     1.00    -      -      -      -      -      -      -      -      -      -     mul	a5, a5, a6
+ -      -      -      -      -      -     1.00    -      -      -      -      -      -      -      -      -     add	a5, a5, sp
+ -      -      -      -     0.99    -      -     0.01    -      -      -      -      -      -      -      -     addi	a5, a5, 16
+ -      -      -      -      -      -      -      -      -      -      -      -      -      -      -     1.00   vs1r.v	v8, (a5)
+ -      -      -      -     1.00    -      -      -      -      -      -      -      -      -      -      -     csrr	a5, vlenb
+ -      -      -      -     0.01    -      -     0.99    -      -      -      -      -      -      -      -     slli	a5, a5, 5
+ -      -      -      -      -     0.01   0.99    -      -      -      -      -      -      -      -      -     add	a5, a5, sp
+ -      -      -      -      -     0.50   0.01   0.49    -      -      -      -      -      -      -      -     addi	a5, a5, 16
+ -      -      -      -      -      -      -      -      -      -      -      -      -      -     8.00    -     vl8r.v	v16, (a5)
+ -      -      -      -      -      -      -      -      -      -      -     8.00    -      -      -      -     vmslt.vx	v8, v16, a3
+ -      -      -      -     1.00    -      -      -      -      -      -      -      -      -      -      -     csrr	a5, vlenb
+ -      -      -      -      -     0.50    -     0.50    -      -      -      -      -      -      -      -     li	a6, 58
+ -      -      -      -      -     1.00    -      -      -      -      -      -      -      -      -      -     mul	a5, a5, a6
+ -      -      -      -      -      -     0.50   0.50    -      -      -      -      -      -      -      -     add	a5, a5, sp
+ -      -      -      -      -      -     0.50   0.50    -      -      -      -      -      -      -      -     addi	a5, a5, 16
+ -      -      -      -      -      -      -      -      -      -      -      -      -      -      -     1.00   vs1r.v	v8, (a5)
+ -      -      -      -     1.00    -      -      -      -      -      -      -      -      -      -      -     csrr	a5, vlenb
+ -      -      -      -      -      -     0.99   0.01    -      -      -      -      -      -      -      -     li	a6, 40
+ -      -      -      -      -     1.00    -      -      -      -      -      -      -      -      -      -     mul	a5, a5, a6
+ -      -      -      -     0.01    -      -     0.99    -      -      -      -      -      -      -      -     add	a5, a5, sp
+ -      -      -      -      -     0.49   0.50   0.01    -      -      -      -      -      -      -      -     addi	a5, a5, 16
+ -      -      -      -      -      -      -      -      -      -      -      -      -      -     8.00    -     vl8r.v	v16, (a5)
+ -      -      -      -      -      -      -      -      -      -      -     8.00    -      -      -      -     vmslt.vx	v8, v16, a3
+ -      -      -      -     1.00    -      -      -      -      -      -      -      -      -      -      -     csrr	a5, vlenb
+ -      -      -      -      -     0.50   0.50    -      -      -      -      -      -      -      -      -     li	a6, 57
+ -      -      -      -      -     1.00    -      -      -      -      -      -      -      -      -      -     mul	a5, a5, a6
+ -      -      -      -     0.50    -     0.01   0.49    -      -      -      -      -      -      -      -     add	a5, a5, sp
+ -      -      -      -      -     0.01   0.49   0.50    -      -      -      -      -      -      -      -     addi	a5, a5, 16
+ -      -      -      -      -      -      -      -      -      -      -      -      -      -      -     1.00   vs1r.v	v8, (a5)
+ -      -      -      -      -      -      -      -      -      -      -      -     8.00    -      -      -     vmv.v.i	v8, 0
+ -      -      -      -      -      -      -      -      -      -      -      -     8.00    -      -      -     vmv8r.v	v24, v8
+ -      -      -      -     1.00    -      -      -      -      -      -      -      -      -      -      -     csrr	a5, vlenb
+ -      -      -      -     0.49    -     0.50   0.01    -      -      -      -      -      -      -      -     slli	a5, a5, 7
+ -      -      -      -      -     0.01    -     0.99    -      -      -      -      -      -      -      -     add	a5, a5, sp
+ -      -      -      -      -     0.99   0.01    -      -      -      -      -      -      -      -      -     addi	a5, a5, 16
+ -      -      -      -      -      -      -      -      -      -      -      -      -      -      -     8.00   vs8r.v	v8, (a5)
+ -      -      -      -     1.00    -      -      -      -      -      -      -      -      -      -      -     csrr	a5, vlenb
+ -      -      -      -      -      -     1.00    -      -      -      -      -      -      -      -      -     li	a6, 136
+ -      -      -      -      -     1.00    -      -      -      -      -      -      -      -      -      -     mul	a5, a5, a6
+ -      -      -      -      -      -     0.51   0.49    -      -      -      -      -      -      -      -     add	a5, a5, sp
+ -      -      -      -      -      -     0.50   0.50    -      -      -      -      -      -      -      -     addi	a5, a5, 16
+ -      -      -      -      -      -      -      -      -      -      -      -      -      -      -     8.00   vs8r.v	v8, (a5)
+ -      -      -      -     1.00    -      -      -      -      -      -      -      -      -      -      -     csrr	a5, vlenb
+ -      -      -      -      -      -      -     1.00    -      -      -      -      -      -      -      -     li	a6, 144
+ -      -      -      -      -     1.00    -      -      -      -      -      -      -      -      -      -     mul	a5, a5, a6
+ -      -      -      -      -      -     0.99   0.01    -      -      -      -      -      -      -      -     add	a5, a5, sp
+ -      -      -      -      -      -     0.01   0.99    -      -      -      -      -      -      -      -     addi	a5, a5, 16
+ -      -      -      -      -      -      -      -      -      -      -      -      -      -      -     8.00   vs8r.v	v8, (a5)
+ -      -      -      -     1.00    -      -      -      -      -      -      -      -      -      -      -     csrr	a5, vlenb
+ -      -      -      -      -      -     0.99   0.01    -      -      -      -      -      -      -      -     li	a6, 48
+ -      -      -      -      -     1.00    -      -      -      -      -      -      -      -      -      -     mul	a5, a5, a6
+ -      -      -      -     1.00    -      -      -      -      -      -      -      -      -      -      -     add	a5, a5, sp
+ -      -      -      -      -      -     0.01   0.99    -      -      -      -      -      -      -      -     addi	a5, a5, 16
+ -      -      -      -      -      -      -      -      -      -      -      -      -      -     8.00    -     vl8r.v	v16, (a5)
+ -      -      -      -      -      -      -      -      -      -      -     8.00    -      -      -      -     vmslt.vx	v8, v16, a3
+ -      -      -      -     1.00    -      -      -      -      -      -      -      -      -      -      -     csrr	a5, vlenb
+ -      -      -      -      -      -     0.99   0.01    -      -      -      -      -      -      -      -     li	a6, 56
+ -      -      -      -      -     1.00    -      -      -      -      -      -      -      -      -      -     mul	a5, a5, a6
+ -      -      -      -      -     0.01   0.49   0.50    -      -      -      -      -      -      -      -     add	a5, a5, sp
+ -      -      -      -      -     0.50   0.50    -      -      -      -      -      -      -      -      -     addi	a5, a5, 16
+ -      -      -      -      -      -      -      -      -      -      -      -      -      -      -     1.00   vs1r.v	v8, (a5)
+ -      -      -      -     1.00    -      -      -      -      -      -      -      -      -      -      -     csrr	a5, vlenb
+ -      -      -      -      -     0.49   0.01   0.50    -      -      -      -      -      -      -      -     li	a6, 152
+ -      -      -      -      -     1.00    -      -      -      -      -      -      -      -      -      -     mul	a5, a5, a6
+ -      -      -      -      -      -     0.01   0.99    -      -      -      -      -      -      -      -     add	a5, a5, sp
+ -      -      -      -      -      -     1.00    -      -      -      -      -      -      -      -      -     addi	a5, a5, 16
+ -      -      -      -      -      -      -      -      -      -      -      -      -      -      -     8.00   vs8r.v	v24, (a5)
+ -      -      -      -     1.00    -      -      -      -      -      -      -      -      -      -      -     csrr	a5, vlenb
+ -      -      -      -      -      -      -     1.00    -      -      -      -      -      -      -      -     li	a6, 160
+ -      -      -      -      -     1.00    -      -      -      -      -      -      -      -      -      -     mul	a5, a5, a6
+ -      -      -      -     0.01    -     0.49   0.50    -      -      -      -      -      -      -      -     add	a5, a5, sp
+ -      -      -      -      -      -     0.51   0.49    -      -      -      -      -      -      -      -     addi	a5, a5, 16
+ -      -      -      -      -      -      -      -      -      -      -      -      -      -      -     8.00   vs8r.v	v24, (a5)
+ -      -      -      -      -      -      -      -      -      -      -      -     8.00    -      -      -     vmv8r.v	v16, v24
+ -      -      -      -     1.00    -      -      -      -      -      -      -      -      -      -      -     csrr	a5, vlenb
+ -      -      -      -      -      -     0.99   0.01    -      -      -      -      -      -      -      -     li	a6, 168
+ -      -      -      -      -     1.00    -      -      -      -      -      -      -      -      -      -     mul	a5, a5, a6
+ -      -      -      -     0.99   0.01    -      -      -      -      -      -      -      -      -      -     add	a5, a5, sp
+ -      -      -      -      -      -     0.01   0.99    -      -      -      -      -      -      -      -     addi	a5, a5, 16
+ -      -      -      -      -      -      -      -      -      -      -      -      -      -      -     8.00   vs8r.v	v24, (a5)
+ -      -      -      -      -      -     0.99   0.01    -      -      -      -      -      -      -      -     mv	a5, a4
+ -      -      -      -     1.00    -      -      -      -      -      -      -      -      -      -      -     csrr	a6, vlenb
+ -      -      -      -      -     0.99    -     0.01    -      -      -      -      -      -      -      -     li	a7, 112
+ -      -      -      -      -     1.00    -      -      -      -      -      -      -      -      -      -     mul	a6, a6, a7
+ -      -      -      -      -      -     1.00    -      -      -      -      -      -      -      -      -     add	a6, a6, sp
+ -      -      -      -      -      -     0.99   0.01    -      -      -      -      -      -      -      -     addi	a6, a6, 16
+ -      -      -      -      -      -      -      -      -      -      -      -      -      -      -     8.00   vs8r.v	v16, (a6)
+ -      -      -      -     1.00    -      -      -      -      -      -      -      -      -      -      -     csrr	a6, vlenb
+ -      -      -      -      -      -      -     1.00    -      -      -      -      -      -      -      -     li	a7, 120
+ -      -      -      -      -     1.00    -      -      -      -      -      -      -      -      -      -     mul	a6, a6, a7
+ -      -      -      -      -     0.99   0.01    -      -      -      -      -      -      -      -      -     add	a6, a6, sp
+ -      -      -      -     0.01    -      -     0.99    -      -      -      -      -      -      -      -     addi	a6, a6, 16
+ -      -      -      -      -      -      -      -      -      -      -      -      -      -      -     8.00   vs8r.v	v24, (a6)
+ -      -      -      -     1.00    -      -      -      -      -      -      -      -      -      -      -     csrr	a6, vlenb
+ -      -      -      -      -      -      -     1.00    -      -      -      -      -      -      -      -     li	a7, 56
+ -      -      -      -      -     1.00    -      -      -      -      -      -      -      -      -      -     mul	a6, a6, a7
+ -      -      -      -      -      -      -     1.00    -      -      -      -      -      -      -      -     add	a6, a6, sp
+ -      -      -      -     0.01   0.99    -      -      -      -      -      -      -      -      -      -     addi	a6, a6, 16
+ -      -      -      -      -      -      -      -      -      -      -      -      -      -     1.00    -     vl1r.v	v0, (a6)
+ -      -      -      -     1.00    -      -      -      -      -      -      -      -      -      -      -     vsetvli	zero, zero, e32, m8, ta, mu
+ -      -      -      -      -      -      -      -      -      -      -      -     8.00    -      -      -     vmv.v.i	v8, 0
+ -      -      -      -      -      -      -      -      -      -      -      -     8.00    -      -      -     vmv.v.i	v16, 0
+ -      -      -      -      -     0.01   0.99    -      -      -      -      -      -      -      -      -     slli	a6, a5, 2
+ -      -      -      -     0.99    -     0.01    -      -      -      -      -      -      -      -      -     add	a6, a6, a0
+ -      -      -      -      -      -     0.99   0.01    -      -      -      -      -      -      -      -     addi	a7, a6, 896
+ -      -      -      -      -      -      -      -      -      -      -      -     8.00    -      -      -     vmv.v.i	v24, 0
+ -      -      -      -      -      -      -      -      -      -      -      -      -      -     8.00    -     vle32.v	v16, (a7), v0.t
+ -      -      -      -     1.00    -      -      -      -      -      -      -      -      -      -      -     csrr	a7, vlenb
+ -      -      -      -      -     0.01    -     0.99    -      -      -      -      -      -      -      -     li	t0, 104
+ -      -      -      -      -     1.00    -      -      -      -      -      -      -      -      -      -     mul	a7, a7, t0
+ -      -      -      -      -      -      -     1.00    -      -      -      -      -      -      -      -     add	a7, a7, sp
+ -      -      -      -      -      -     1.00    -      -      -      -      -      -      -      -      -     addi	a7, a7, 16
+ -      -      -      -      -      -      -      -      -      -      -      -      -      -      -     8.00   vs8r.v	v16, (a7)
+ -      -      -      -     1.00    -      -      -      -      -      -      -      -      -      -      -     csrr	a7, vlenb
+ -      -      -      -      -      -     1.00    -      -      -      -      -      -      -      -      -     li	t0, 57
+ -      -      -      -      -     1.00    -      -      -      -      -      -      -      -      -      -     mul	a7, a7, t0
+ -      -      -      -      -      -     0.99   0.01    -      -      -      -      -      -      -      -     add	a7, a7, sp
+ -      -      -      -     0.01   0.99    -      -      -      -      -      -      -      -      -      -     addi	a7, a7, 16
+ -      -      -      -      -      -      -      -      -      -      -      -      -      -     1.00    -     vl1r.v	v0, (a7)
+ -      -      -      -     0.99    -      -     0.01    -      -      -      -      -      -      -      -     addi	a7, a6, 768
+ -      -      -      -      -      -      -      -      -      -      -      -      -      -     8.00    -     vle32.v	v24, (a7), v0.t
+ -      -      -      -     1.00    -      -      -      -      -      -      -      -      -      -      -     csrr	a7, vlenb
+ -      -      -      -      -      -     0.01   0.99    -      -      -      -      -      -      -      -     li	t0, 96
+ -      -      -      -      -     1.00    -      -      -      -      -      -      -      -      -      -     mul	a7, a7, t0
+ -      -      -      -      -      -     0.99   0.01    -      -      -      -      -      -      -      -     add	a7, a7, sp
+ -      -      -      -     0.01    -      -     0.99    -      -      -      -      -      -      -      -     addi	a7, a7, 16
+ -      -      -      -      -      -      -      -      -      -      -      -      -      -      -     8.00   vs8r.v	v24, (a7)
+ -      -      -      -      -      -      -      -      -      -      -     3.92   4.08    -      -      -     vmv.v.i	v16, 0
+ -      -      -      -     1.00    -      -      -      -      -      -      -      -      -      -      -     csrr	a7, vlenb
+ -      -      -      -      -     0.01    -     0.99    -      -      -      -      -      -      -      -     li	t0, 58
+ -      -      -      -      -     1.00    -      -      -      -      -      -      -      -      -      -     mul	a7, a7, t0
+ -      -      -      -      -      -     1.00    -      -      -      -      -      -      -      -      -     add	a7, a7, sp
+ -      -      -      -     0.99   0.01    -      -      -      -      -      -      -      -      -      -     addi	a7, a7, 16
+ -      -      -      -      -      -      -      -      -      -      -      -      -      -     1.00    -     vl1r.v	v0, (a7)
+ -      -      -      -      -      -     0.01   0.99    -      -      -      -      -      -      -      -     addi	a7, a6, 640
+ -      -      -      -      -      -      -      -      -      -      -      -      -      -     8.00    -     vle32.v	v16, (a7), v0.t
+ -      -      -      -     1.00    -      -      -      -      -      -      -      -      -      -      -     csrr	a7, vlenb
+ -      -      -      -      -      -     0.99   0.01    -      -      -      -      -      -      -      -     li	t0, 88
+ -      -      -      -      -     1.00    -      -      -      -      -      -      -      -      -      -     mul	a7, a7, t0
+ -      -      -      -      -      -     1.00    -      -      -      -      -      -      -      -      -     add	a7, a7, sp
+ -      -      -      -      -     0.99    -     0.01    -      -      -      -      -      -      -      -     addi	a7, a7, 16
+ -      -      -      -      -      -      -      -      -      -      -      -      -      -      -     8.00   vs8r.v	v16, (a7)
+ -      -      -      -      -      -      -      -      -      -      -     4.00   4.00    -      -      -     vmv.v.i	v16, 0
+ -      -      -      -     1.00    -      -      -      -      -      -      -      -      -      -      -     csrr	a7, vlenb
+ -      -      -      -      -      -      -     1.00    -      -      -      -      -      -      -      -     li	t0, 59
+ -      -      -      -      -     1.00    -      -      -      -      -      -      -      -      -      -     mul	a7, a7, t0
+ -      -      -      -      -      -     0.01   0.99    -      -      -      -      -      -      -      -     add	a7, a7, sp
+ -      -      -      -      -     0.01   0.99    -      -      -      -      -      -      -      -      -     addi	a7, a7, 16
+ -      -      -      -      -      -      -      -      -      -      -      -      -      -     1.00    -     vl1r.v	v0, (a7)
+ -      -      -      -      -      -     0.01   0.99    -      -      -      -      -      -      -      -     addi	a7, a6, 512
+ -      -      -      -      -      -      -      -      -      -      -      -      -      -     8.00    -     vle32.v	v16, (a7), v0.t
+ -      -      -      -     1.00    -      -      -      -      -      -      -      -      -      -      -     csrr	a7, vlenb
+ -      -      -      -      -      -     0.99   0.01    -      -      -      -      -      -      -      -     li	t0, 80
+ -      -      -      -      -     1.00    -      -      -      -      -      -      -      -      -      -     mul	a7, a7, t0
+ -      -      -      -     1.00    -      -      -      -      -      -      -      -      -      -      -     add	a7, a7, sp
+ -      -      -      -      -      -      -     1.00    -      -      -      -      -      -      -      -     addi	a7, a7, 16
+ -      -      -      -      -      -      -      -      -      -      -      -      -      -      -     8.00   vs8r.v	v16, (a7)
+ -      -      -      -      -      -      -      -      -      -      -     4.00   4.00    -      -      -     vmv.v.i	v16, 0
+ -      -      -      -     1.00    -      -      -      -      -      -      -      -      -      -      -     csrr	a7, vlenb
+ -      -      -      -      -      -     1.00    -      -      -      -      -      -      -      -      -     li	t0, 60
+ -      -      -      -      -     1.00    -      -      -      -      -      -      -      -      -      -     mul	a7, a7, t0
+ -      -      -      -      -     0.99    -     0.01    -      -      -      -      -      -      -      -     add	a7, a7, sp
+ -      -      -      -      -      -     0.01   0.99    -      -      -      -      -      -      -      -     addi	a7, a7, 16
+ -      -      -      -      -      -      -      -      -      -      -      -      -      -     1.00    -     vl1r.v	v0, (a7)
+ -      -      -      -      -      -      -     1.00    -      -      -      -      -      -      -      -     addi	a7, a6, 384
+ -      -      -      -      -      -      -      -      -      -      -      -      -      -     8.00    -     vle32.v	v16, (a7), v0.t
+ -      -      -      -     1.00    -      -      -      -      -      -      -      -      -      -      -     csrr	a7, vlenb
+ -      -      -      -      -      -     1.00    -      -      -      -      -      -      -      -      -     li	t0, 72
+ -      -      -      -      -     1.00    -      -      -      -      -      -      -      -      -      -     mul	a7, a7, t0
+ -      -      -      -      -      -     0.01   0.99    -      -      -      -      -      -      -      -     add	a7, a7, sp
+ -      -      -      -     0.99    -      -     0.01    -      -      -      -      -      -      -      -     addi	a7, a7, 16
+ -      -      -      -      -      -      -      -      -      -      -      -      -      -      -     8.00   vs8r.v	v16, (a7)
+ -      -      -      -      -      -      -      -      -      -      -     4.00   4.00    -      -      -     vmv.v.i	v24, 0
+ -      -      -      -     1.00    -      -      -      -      -      -      -      -      -      -      -     csrr	a7, vlenb
+ -      -      -      -      -      -     0.99   0.01    -      -      -      -      -      -      -      -     li	t0, 61
+ -      -      -      -      -     1.00    -      -      -      -      -      -      -      -      -      -     mul	a7, a7, t0
+ -      -      -      -      -      -     0.01   0.99    -      -      -      -      -      -      -      -     add	a7, a7, sp
+ -      -      -      -      -      -     0.99   0.01    -      -      -      -      -      -      -      -     addi	a7, a7, 16
+ -      -      -      -      -      -      -      -      -      -      -      -      -      -     1.00    -     vl1r.v	v0, (a7)
+ -      -      -      -     0.01    -     0.99    -      -      -      -      -      -      -      -      -     addi	a7, a6, 128
+ -      -      -      -      -      -      -      -      -      -      -      -      -      -     8.00    -     vle32.v	v24, (a7), v0.t
+ -      -      -      -      -      -      -      -      -      -      -     4.00   4.00    -      -      -     vmv.v.i	v16, 0
+ -      -      -      -     1.00    -      -      -      -      -      -      -      -      -      -      -     csrr	a7, vlenb
+ -      -      -      -      -     1.00    -      -      -      -      -      -      -      -      -      -     slli	t0, a7, 6
+ -      -      -      -      -      -     1.00    -      -      -      -      -      -      -      -      -     sub	a7, t0, a7
+ -      -      -      -      -      -      -     1.00    -      -      -      -      -      -      -      -     add	a7, a7, sp
+ -      -      -      -      -     0.99   0.01    -      -      -      -      -      -      -      -      -     addi	a7, a7, 16
+ -      -      -      -      -      -      -      -      -      -      -      -      -      -     8.00    -     vl8r.v	v0, (a7)
+ -      -      -      -      -      -      -      -      -      -      -     8.00    -      -      -      -     vmslt.vx	v8, v0, a3
+ -      -      -      -     1.00    -      -      -      -      -      -      -      -      -      -      -     csrr	a7, vlenb
+ -      -      -      -      -     0.01    -     0.99    -      -      -      -      -      -      -      -     li	t0, 71
+ -      -      -      -      -     1.00    -      -      -      -      -      -      -      -      -      -     mul	a7, a7, t0
+ -      -      -      -      -      -     0.01   0.99    -      -      -      -      -      -      -      -     add	a7, a7, sp
+ -      -      -      -      -     0.99    -     0.01    -      -      -      -      -      -      -      -     addi	a7, a7, 16
+ -      -      -      -      -      -      -      -      -      -      -      -      -      -      -     1.00   vs1r.v	v8, (a7)
+ -      -      -      -     1.00    -      -      -      -      -      -      -      -      -      -      -     csrr	a7, vlenb
+ -      -      -      -      -      -     0.99   0.01    -      -      -      -      -      -      -      -     li	t0, 62
+ -      -      -      -      -     1.00    -      -      -      -      -      -      -      -      -      -     mul	a7, a7, t0
+ -      -      -      -      -     0.01    -     0.99    -      -      -      -      -      -      -      -     add	a7, a7, sp
+ -      -      -      -      -     0.99    -     0.01    -      -      -      -      -      -      -      -     addi	a7, a7, 16
+ -      -      -      -      -      -      -      -      -      -      -      -      -      -     1.00    -     vl1r.v	v0, (a7)
+ -      -      -      -     0.01    -     0.99    -      -      -      -      -      -      -      -      -     addi	a7, a6, 256
+ -      -      -      -      -      -      -      -      -      -      -      -      -      -     8.00    -     vle32.v	v16, (a7), v0.t
+ -      -      -      -      -      -      -      -      -      -      -     4.00   4.00    -      -      -     vmv.v.i	v8, 0
+ -      -      -      -     1.00    -      -      -      -      -      -      -      -      -      -      -     csrr	a7, vlenb
+ -      -      -      -      -      -     0.01   0.99    -      -      -      -      -      -      -      -     li	t0, 71
+ -      -      -      -      -     1.00    -      -      -      -      -      -      -      -      -      -     mul	a7, a7, t0
+ -      -      -      -      -      -     0.01   0.99    -      -      -      -      -      -      -      -     add	a7, a7, sp
+ -      -      -      -     0.01    -      -     0.99    -      -      -      -      -      -      -      -     addi	a7, a7, 16
+ -      -      -      -      -      -      -      -      -      -      -      -      -      -     1.00    -     vl1r.v	v0, (a7)
+ -      -      -      -      -      -      -      -      -      -      -      -      -      -     8.00    -     vle32.v	v8, (a6), v0.t
+ -      -      -      -     1.00    -      -      -      -      -      -      -      -      -      -      -     csrr	a6, vlenb
+ -      -      -      -      -      -     0.99   0.01    -      -      -      -      -      -      -      -     slli	a6, a6, 7
+ -      -      -      -      -      -     1.00    -      -      -      -      -      -      -      -      -     add	a6, a6, sp
+ -      -      -      -      -      -     0.99   0.01    -      -      -      -      -      -      -      -     addi	a6, a6, 16
+ -      -      -      -      -      -      -      -      -      -      -      -      -      -     8.00    -     vl8r.v	v0, (a6)
+ -      -      -      -      -      -      -      -      -      -      -      -     8.00    -      -      -     vfadd.vv	v0, v0, v8
+ -      -      -      -     1.00    -      -      -      -      -      -      -      -      -      -      -     csrr	a6, vlenb
+ -      -      -      -     0.99   0.01    -      -      -      -      -      -      -      -      -      -     slli	a6, a6, 7
+ -      -      -      -      -      -     1.00    -      -      -      -      -      -      -      -      -     add	a6, a6, sp
+ -      -      -      -      -     0.01    -     0.99    -      -      -      -      -      -      -      -     addi	a6, a6, 16
+ -      -      -      -      -      -      -      -      -      -      -      -      -      -      -     8.00   vs8r.v	v0, (a6)
+ -      -      -      -     1.00    -      -      -      -      -      -      -      -      -      -      -     csrr	a6, vlenb
+ -      -      -      -      -     0.99    -     0.01    -      -      -      -      -      -      -      -     li	a7, 144
+ -      -      -      -      -     1.00    -      -      -      -      -      -      -      -      -      -     mul	a6, a6, a7
+ -      -      -      -      -      -      -     1.00    -      -      -      -      -      -      -      -     add	a6, a6, sp
+ -      -      -      -      -      -     0.01   0.99    -      -      -      -      -      -      -      -     addi	a6, a6, 16
+ -      -      -      -      -      -      -      -      -      -      -      -      -      -     8.00    -     vl8r.v	v8, (a6)
+ -      -      -      -      -      -      -      -      -      -      -     4.00   4.00    -      -      -     vfadd.vv	v8, v8, v16
+ -      -      -      -     1.00    -      -      -      -      -      -      -      -      -      -      -     csrr	a6, vlenb
+ -      -      -      -      -      -     1.00    -      -      -      -      -      -      -      -      -     li	a7, 144
+ -      -      -      -      -     1.00    -      -      -      -      -      -      -      -      -      -     mul	a6, a6, a7
+ -      -      -      -     0.01    -     0.99    -      -      -      -      -      -      -      -      -     add	a6, a6, sp
+ -      -      -      -     0.99    -      -     0.01    -      -      -      -      -      -      -      -     addi	a6, a6, 16
+ -      -      -      -      -      -      -      -      -      -      -      -      -      -      -     8.00   vs8r.v	v8, (a6)
+ -      -      -      -     1.00    -      -      -      -      -      -      -      -      -      -      -     csrr	a6, vlenb
+ -      -      -      -      -      -     1.00    -      -      -      -      -      -      -      -      -     li	a7, 112
+ -      -      -      -      -     1.00    -      -      -      -      -      -      -      -      -      -     mul	a6, a6, a7
+ -      -      -      -      -      -      -     1.00    -      -      -      -      -      -      -      -     add	a6, a6, sp
+ -      -      -      -      -      -     1.00    -      -      -      -      -      -      -      -      -     addi	a6, a6, 16
+ -      -      -      -      -      -      -      -      -      -      -      -      -      -     8.00    -     vl8r.v	v16, (a6)
+ -      -      -      -     1.00    -      -      -      -      -      -      -      -      -      -      -     csrr	a6, vlenb
+ -      -      -      -      -     1.00    -      -      -      -      -      -      -      -      -      -     li	a7, 136
+ -      -      -      -      -     1.00    -      -      -      -      -      -      -      -      -      -     mul	a6, a6, a7
+ -      -      -      -      -      -     1.00    -      -      -      -      -      -      -      -      -     add	a6, a6, sp
+ -      -      -      -      -      -      -     1.00    -      -      -      -      -      -      -      -     addi	a6, a6, 16
+ -      -      -      -      -      -      -      -      -      -      -      -      -      -     8.00    -     vl8r.v	v8, (a6)
+ -      -      -      -      -      -      -      -      -      -      -     4.00   4.00    -      -      -     vfadd.vv	v8, v8, v24
+ -      -      -      -     1.00    -      -      -      -      -      -      -      -      -      -      -     csrr	a6, vlenb
+ -      -      -      -      -      -      -     1.00    -      -      -      -      -      -      -      -     li	a7, 136
+ -      -      -      -      -     1.00    -      -      -      -      -      -      -      -      -      -     mul	a6, a6, a7
+ -      -      -      -      -      -     1.00    -      -      -      -      -      -      -      -      -     add	a6, a6, sp
+ -      -      -      -     1.00    -      -      -      -      -      -      -      -      -      -      -     addi	a6, a6, 16
+ -      -      -      -      -      -      -      -      -      -      -      -      -      -      -     8.00   vs8r.v	v8, (a6)
+ -      -      -      -     1.00    -      -      -      -      -      -      -      -      -      -      -     csrr	a6, vlenb
+ -      -      -      -      -      -      -     1.00    -      -      -      -      -      -      -      -     li	a7, 120
+ -      -      -      -      -     1.00    -      -      -      -      -      -      -      -      -      -     mul	a6, a6, a7
+ -      -      -      -      -      -      -     1.00    -      -      -      -      -      -      -      -     add	a6, a6, sp
+ -      -      -      -      -      -     1.00    -      -      -      -      -      -      -      -      -     addi	a6, a6, 16
+ -      -      -      -      -      -      -      -      -      -      -      -      -      -     8.00    -     vl8r.v	v24, (a6)
+ -      -      -      -     1.00    -      -      -      -      -      -      -      -      -      -      -     csrr	a6, vlenb
+ -      -      -      -      -      -     1.00    -      -      -      -      -      -      -      -      -     li	a7, 152
+ -      -      -      -      -     1.00    -      -      -      -      -      -      -      -      -      -     mul	a6, a6, a7
+ -      -      -      -     1.00    -      -      -      -      -      -      -      -      -      -      -     add	a6, a6, sp
+ -      -      -      -      -      -      -     1.00    -      -      -      -      -      -      -      -     addi	a6, a6, 16
+ -      -      -      -      -      -      -      -      -      -      -      -      -      -     8.00    -     vl8r.v	v8, (a6)
+ -      -      -      -     1.00    -      -      -      -      -      -      -      -      -      -      -     csrr	a6, vlenb
+ -      -      -      -      -      -     1.00    -      -      -      -      -      -      -      -      -     li	a7, 72
+ -      -      -      -      -     1.00    -      -      -      -      -      -      -      -      -      -     mul	a6, a6, a7
+ -      -      -      -      -      -      -     1.00    -      -      -      -      -      -      -      -     add	a6, a6, sp
+ -      -      -      -      -      -     1.00    -      -      -      -      -      -      -      -      -     addi	a6, a6, 16
+ -      -      -      -      -      -      -      -      -      -      -      -      -      -     8.00    -     vl8r.v	v0, (a6)
+ -      -      -      -      -      -      -      -      -      -      -     4.00   4.00    -      -      -     vfadd.vv	v8, v8, v0
+ -      -      -      -     1.00    -      -      -      -      -      -      -      -      -      -      -     csrr	a6, vlenb
+ -      -      -      -      -     1.00    -      -      -      -      -      -      -      -      -      -     li	a7, 152
+ -      -      -      -      -     1.00    -      -      -      -      -      -      -      -      -      -     mul	a6, a6, a7
+ -      -      -      -      -      -      -     1.00    -      -      -      -      -      -      -      -     add	a6, a6, sp
+ -      -      -      -      -      -     1.00    -      -      -      -      -      -      -      -      -     addi	a6, a6, 16
+ -      -      -      -      -      -      -      -      -      -      -      -      -      -      -     8.00   vs8r.v	v8, (a6)
+ -      -      -      -     1.00    -      -      -      -      -      -      -      -      -      -      -     csrr	a6, vlenb
+ -      -      -      -      -      -      -     1.00    -      -      -      -      -      -      -      -     li	a7, 160
+ -      -      -      -      -     1.00    -      -      -      -      -      -      -      -      -      -     mul	a6, a6, a7
+ -      -      -      -      -      -     1.00    -      -      -      -      -      -      -      -      -     add	a6, a6, sp
+ -      -      -      -     1.00    -      -      -      -      -      -      -      -      -      -      -     addi	a6, a6, 16
+ -      -      -      -      -      -      -      -      -      -      -      -      -      -     8.00    -     vl8r.v	v8, (a6)
+ -      -      -      -     1.00    -      -      -      -      -      -      -      -      -      -      -     csrr	a6, vlenb
+ -      -      -      -      -      -      -     1.00    -      -      -      -      -      -      -      -     li	a7, 80
+ -      -      -      -      -     1.00    -      -      -      -      -      -      -      -      -      -     mul	a6, a6, a7
+ -      -      -      -      -      -      -     1.00    -      -      -      -      -      -      -      -     add	a6, a6, sp
+ -      -      -      -      -      -      -     1.00    -      -      -      -      -      -      -      -     addi	a6, a6, 16
+ -      -      -      -      -      -      -      -      -      -      -      -      -      -     8.00    -     vl8r.v	v0, (a6)
+ -      -      -      -      -      -      -      -      -      -      -     4.00   4.00    -      -      -     vfadd.vv	v8, v8, v0
+ -      -      -      -     1.00    -      -      -      -      -      -      -      -      -      -      -     csrr	a6, vlenb
+ -      -      -      -      -      -     1.00    -      -      -      -      -      -      -      -      -     li	a7, 160
+ -      -      -      -      -     1.00    -      -      -      -      -      -      -      -      -      -     mul	a6, a6, a7
+ -      -      -      -      -      -     1.00    -      -      -      -      -      -      -      -      -     add	a6, a6, sp
+ -      -      -      -     1.00    -      -      -      -      -      -      -      -      -      -      -     addi	a6, a6, 16
+ -      -      -      -      -      -      -      -      -      -      -      -      -      -      -     8.00   vs8r.v	v8, (a6)
+ -      -      -      -     1.00    -      -      -      -      -      -      -      -      -      -      -     csrr	a6, vlenb
+ -      -      -      -      -      -     1.00    -      -      -      -      -      -      -      -      -     li	a7, 88
+ -      -      -      -      -     1.00    -      -      -      -      -      -      -      -      -      -     mul	a6, a6, a7
+ -      -      -      -      -      -      -     1.00    -      -      -      -      -      -      -      -     add	a6, a6, sp
+ -      -      -      -      -      -     1.00    -      -      -      -      -      -      -      -      -     addi	a6, a6, 16
+ -      -      -      -      -      -      -      -      -      -      -      -      -      -     8.00    -     vl8r.v	v8, (a6)
+ -      -      -      -      -      -      -      -      -      -      -     4.00   4.00    -      -      -     vfadd.vv	v16, v16, v8
+ -      -      -      -     1.00    -      -      -      -      -      -      -      -      -      -      -     csrr	a6, vlenb
+ -      -      -      -      -     1.00    -      -      -      -      -      -      -      -      -      -     li	a7, 168
+ -      -      -      -      -     1.00    -      -      -      -      -      -      -      -      -      -     mul	a6, a6, a7
+ -      -      -      -      -      -     1.00    -      -      -      -      -      -      -      -      -     add	a6, a6, sp
+ -      -      -      -      -      -      -     1.00    -      -      -      -      -      -      -      -     addi	a6, a6, 16
+ -      -      -      -      -      -      -      -      -      -      -      -      -      -     8.00    -     vl8r.v	v8, (a6)
+ -      -      -      -     1.00    -      -      -      -      -      -      -      -      -      -      -     csrr	a6, vlenb
+ -      -      -      -      -      -      -     1.00    -      -      -      -      -      -      -      -     li	a7, 96
+ -      -      -      -      -     1.00    -      -      -      -      -      -      -      -      -      -     mul	a6, a6, a7
+ -      -      -      -      -      -     1.00    -      -      -      -      -      -      -      -      -     add	a6, a6, sp
+ -      -      -      -     1.00    -      -      -      -      -      -      -      -      -      -      -     addi	a6, a6, 16
+ -      -      -      -      -      -      -      -      -      -      -      -      -      -     8.00    -     vl8r.v	v0, (a6)
+ -      -      -      -      -      -      -      -      -      -      -     4.00   4.00    -      -      -     vfadd.vv	v8, v8, v0
+ -      -      -      -     1.00    -      -      -      -      -      -      -      -      -      -      -     csrr	a6, vlenb
+ -      -      -      -      -      -      -     1.00    -      -      -      -      -      -      -      -     li	a7, 168
+ -      -      -      -      -     1.00    -      -      -      -      -      -      -      -      -      -     mul	a6, a6, a7
+ -      -      -      -      -      -      -     1.00    -      -      -      -      -      -      -      -     add	a6, a6, sp
+ -      -      -      -      -      -      -     1.00    -      -      -      -      -      -      -      -     addi	a6, a6, 16
+ -      -      -      -      -      -      -      -      -      -      -      -      -      -      -     8.00   vs8r.v	v8, (a6)
+ -      -      -      -     1.00    -      -      -      -      -      -      -      -      -      -      -     csrr	a6, vlenb
+ -      -      -      -      -      -     1.00    -      -      -      -      -      -      -      -      -     li	a7, 104
+ -      -      -      -      -     1.00    -      -      -      -      -      -      -      -      -      -     mul	a6, a6, a7
+ -      -      -      -      -      -     1.00    -      -      -      -      -      -      -      -      -     add	a6, a6, sp
+ -      -      -      -      -     1.00    -      -      -      -      -      -      -      -      -      -     addi	a6, a6, 16
+ -      -      -      -      -      -      -      -      -      -      -      -      -      -     8.00    -     vl8r.v	v8, (a6)
+ -      -      -      -      -      -      -      -      -      -      -     3.92   4.08    -      -      -     vfadd.vv	v24, v24, v8
+ -      -      -      -      -      -     1.00    -      -      -      -      -      -      -      -      -     addi	a2, a2, -1
+ -      -      -      -     1.00    -      -      -      -      -      -      -      -      -      -      -     addiw	a5, a5, 256
+ -      -      -      -      -      -     0.02   0.98    -      -      -      -      -      -      -      -     bnez	a2, 0
+ -      -      -      -      -      -     0.98   0.02    -      -      -      -      -      -      -      -     j	0
+ -      -      -      -     1.00    -      -      -      -      -      -      -      -      -      -      -     csrr	a0, vlenb
+ -      -      -      -      -     1.00    -      -      -      -      -      -      -      -      -      -     slli	a2, a0, 6
+ -      -      -      -     1.00    -      -      -      -      -      -      -      -      -      -      -     sub	a0, a2, a0
+ -      -      -      -      -      -     1.00    -      -      -      -      -      -      -      -      -     add	a0, a0, sp
+ -      -      -      -      -      -      -     1.00    -      -      -      -      -      -      -      -     addi	a0, a0, 16
+ -      -      -      -      -      -      -      -      -      -      -      -      -      -     8.00    -     vl8r.v	v8, (a0)
+ -      -      -      -     1.00    -      -      -      -      -      -      -      -      -      -      -     vsetvli	zero, zero, e32, m8, ta, ma
+ -      -      -      -      -      -      -      -      -      -      -     8.00    -      -      -      -     vmslt.vx	v0, v8, a3
+ -      -      -      -      -      -      -     1.00    -      -      -      -      -      -      -      -     slli	a4, a4, 2
+ -      -      -      -      -     1.00    -      -      -      -      -      -      -      -      -      -     add	a1, a1, a4
+ -      -      -      -     1.00    -      -      -      -      -      -      -      -      -      -      -     csrr	a0, vlenb
+ -      -      -      -      -      -     1.00    -      -      -      -      -      -      -      -      -     slli	a0, a0, 7
+ -      -      -      -      -     1.00    -      -      -      -      -      -      -      -      -      -     add	a0, a0, sp
+ -      -      -      -      -      -      -     1.00    -      -      -      -      -      -      -      -     addi	a0, a0, 16
+ -      -      -      -      -      -      -      -      -      -      -      -      -      -     8.00    -     vl8r.v	v8, (a0)
+ -      -      -      -      -      -      -      -      -      -      -      -      -      -      -     8.00   vse32.v	v8, (a1), v0.t
+ -      -      -      -      -      -     1.00    -      -      -      -      -      -      -      -      -     addi	a0, sp, 16
+ -      -      -      -      -      -      -      -      -      -      -      -      -      -     8.00    -     vl8r.v	v8, (a0)
+ -      -      -      -      -      -      -      -      -      -      -     8.00    -      -      -      -     vmslt.vx	v0, v8, a3
+ -      -      -      -      -     1.00    -      -      -      -      -      -      -      -      -      -     addi	a0, a1, 128
+ -      -      -      -     1.00    -      -      -      -      -      -      -      -      -      -      -     csrr	a2, vlenb
+ -      -      -      -      -      -      -     1.00    -      -      -      -      -      -      -      -     li	a4, 136
+ -      -      -      -      -     1.00    -      -      -      -      -      -      -      -      -      -     mul	a2, a2, a4
+ -      -      -      -      -      -     1.00    -      -      -      -      -      -      -      -      -     add	a2, a2, sp
+ -      -      -      -      -      -      -     1.00    -      -      -      -      -      -      -      -     addi	a2, a2, 16
+ -      -      -      -      -      -      -      -      -      -      -      -      -      -     8.00    -     vl8r.v	v8, (a2)
+ -      -      -      -      -      -      -      -      -      -      -      -      -      -      -     8.00   vse32.v	v8, (a0), v0.t
+ -      -      -      -     1.00    -      -      -      -      -      -      -      -      -      -      -     csrr	a0, vlenb
+ -      -      -      -      -      -     1.00    -      -      -      -      -      -      -      -      -     slli	a0, a0, 3
+ -      -      -      -      -     1.00    -      -      -      -      -      -      -      -      -      -     add	a0, a0, sp
+ -      -      -      -      -      -     1.00    -      -      -      -      -      -      -      -      -     addi	a0, a0, 16
+ -      -      -      -      -      -      -      -      -      -      -      -      -      -     8.00    -     vl8r.v	v8, (a0)
+ -      -      -      -      -      -      -      -      -      -      -     8.00    -      -      -      -     vmslt.vx	v0, v8, a3
+ -      -      -      -     1.00    -      -      -      -      -      -      -      -      -      -      -     addi	a0, a1, 256
+ -      -      -      -     1.00    -      -      -      -      -      -      -      -      -      -      -     csrr	a2, vlenb
+ -      -      -      -      -      -      -     1.00    -      -      -      -      -      -      -      -     li	a4, 144
+ -      -      -      -      -     1.00    -      -      -      -      -      -      -      -      -      -     mul	a2, a2, a4
+ -      -      -      -      -     1.00    -      -      -      -      -      -      -      -      -      -     add	a2, a2, sp
+ -      -      -      -      -     1.00    -      -      -      -      -      -      -      -      -      -     addi	a2, a2, 16
+ -      -      -      -      -      -      -      -      -      -      -      -      -      -     8.00    -     vl8r.v	v8, (a2)
+ -      -      -      -      -      -      -      -      -      -      -      -      -      -      -     8.00   vse32.v	v8, (a0), v0.t
+ -      -      -      -     1.00    -      -      -      -      -      -      -      -      -      -      -     csrr	a0, vlenb
+ -      -      -      -      -      -      -     1.00    -      -      -      -      -      -      -      -     slli	a0, a0, 4
+ -      -      -      -      -      -      -     1.00    -      -      -      -      -      -      -      -     add	a0, a0, sp
+ -      -      -      -      -      -      -     1.00    -      -      -      -      -      -      -      -     addi	a0, a0, 16
+ -      -      -      -      -      -      -      -      -      -      -      -      -      -     8.00    -     vl8r.v	v8, (a0)
+ -      -      -      -      -      -      -      -      -      -      -     8.00    -      -      -      -     vmslt.vx	v0, v8, a3
+ -      -      -      -      -      -     1.00    -      -      -      -      -      -      -      -      -     addi	a0, a1, 384
+ -      -      -      -     1.00    -      -      -      -      -      -      -      -      -      -      -     csrr	a2, vlenb
+ -      -      -      -      -      -     1.00    -      -      -      -      -      -      -      -      -     li	a4, 152
+ -      -      -      -      -     1.00    -      -      -      -      -      -      -      -      -      -     mul	a2, a2, a4
+ -      -      -      -      -      -     1.00    -      -      -      -      -      -      -      -      -     add	a2, a2, sp
+ -      -      -      -      -      -     1.00    -      -      -      -      -      -      -      -      -     addi	a2, a2, 16
+ -      -      -      -      -      -      -      -      -      -      -      -      -      -     8.00    -     vl8r.v	v8, (a2)
+ -      -      -      -      -      -      -      -      -      -      -      -      -      -      -     8.00   vse32.v	v8, (a0), v0.t
+ -      -      -      -     1.00    -      -      -      -      -      -      -      -      -      -      -     csrr	a0, vlenb
+ -      -      -      -      -      -      -     1.00    -      -      -      -      -      -      -      -     li	a2, 24
+ -      -      -      -      -     1.00    -      -      -      -      -      -      -      -      -      -     mul	a0, a0, a2
+ -      -      -      -      -      -     1.00    -      -      -      -      -      -      -      -      -     add	a0, a0, sp
+ -      -      -      -      -      -     1.00    -      -      -      -      -      -      -      -      -     addi	a0, a0, 16
+ -      -      -      -      -      -      -      -      -      -      -      -      -      -     8.00    -     vl8r.v	v8, (a0)
+ -      -      -      -      -      -      -      -      -      -      -     8.00    -      -      -      -     vmslt.vx	v0, v8, a3
+ -      -      -      -     1.00    -      -      -      -      -      -      -      -      -      -      -     csrr	a0, vlenb
+ -      -      -      -      -      -      -     1.00    -      -      -      -      -      -      -      -     slli	a0, a0, 5
+ -      -      -      -      -     1.00    -      -      -      -      -      -      -      -      -      -     add	a0, a0, sp
+ -      -      -      -      -     1.00    -      -      -      -      -      -      -      -      -      -     addi	a0, a0, 16
+ -      -      -      -      -      -      -      -      -      -      -      -      -      -     8.00    -     vl8r.v	v8, (a0)
+ -      -      -      -      -      -      -      -      -      -      -     8.00    -      -      -      -     vmslt.vx	v7, v8, a3
+ -      -      -      -     1.00    -      -      -      -      -      -      -      -      -      -      -     addi	a0, a1, 512
+ -      -      -      -     1.00    -      -      -      -      -      -      -      -      -      -      -     csrr	a2, vlenb
+ -      -      -      -      -      -      -     1.00    -      -      -      -      -      -      -      -     li	a4, 160
+ -      -      -      -      -     1.00    -      -      -      -      -      -      -      -      -      -     mul	a2, a2, a4
+ -      -      -      -      -      -     1.00    -      -      -      -      -      -      -      -      -     add	a2, a2, sp
+ -      -      -      -      -      -     1.00    -      -      -      -      -      -      -      -      -     addi	a2, a2, 16
+ -      -      -      -      -      -      -      -      -      -      -      -      -      -     8.00    -     vl8r.v	v8, (a2)
+ -      -      -      -      -      -      -      -      -      -      -      -      -      -      -     8.00   vse32.v	v8, (a0), v0.t
+ -      -      -      -      -      -      -      -      -      -      -      -     1.00    -      -      -     vmv1r.v	v0, v7
+ -      -      -      -     1.00    -      -      -      -      -      -      -      -      -      -      -     csrr	a0, vlenb
+ -      -      -      -      -      -      -     1.00    -      -      -      -      -      -      -      -     li	a2, 40
+ -      -      -      -      -     1.00    -      -      -      -      -      -      -      -      -      -     mul	a0, a0, a2
+ -      -      -      -      -     1.00    -      -      -      -      -      -      -      -      -      -     add	a0, a0, sp
+ -      -      -      -      -      -     1.00    -      -      -      -      -      -      -      -      -     addi	a0, a0, 16
+ -      -      -      -      -      -      -      -      -      -      -      -      -      -     8.00    -     vl8r.v	v8, (a0)
+ -      -      -      -      -      -      -      -      -      -      -     8.00    -      -      -      -     vmslt.vx	v7, v8, a3
+ -      -      -      -      -      -      -     1.00    -      -      -      -      -      -      -      -     addi	a0, a1, 640
+ -      -      -      -      -      -      -      -      -      -      -      -      -      -      -     8.00   vse32.v	v16, (a0), v0.t
+ -      -      -      -      -      -      -      -      -      -      -     0.01   0.99    -      -      -     vmv1r.v	v0, v7
+ -      -      -      -     1.00    -      -      -      -      -      -      -      -      -      -      -     csrr	a0, vlenb
+ -      -      -      -      -      -      -     1.00    -      -      -      -      -      -      -      -     li	a2, 48
+ -      -      -      -      -     1.00    -      -      -      -      -      -      -      -      -      -     mul	a0, a0, a2
+ -      -      -      -      -      -     1.00    -      -      -      -      -      -      -      -      -     add	a0, a0, sp
+ -      -      -      -      -      -      -     1.00    -      -      -      -      -      -      -      -     addi	a0, a0, 16
+ -      -      -      -      -      -      -      -      -      -      -      -      -      -     8.00    -     vl8r.v	v16, (a0)
+ -      -      -      -      -      -      -      -      -      -      -     8.00    -      -      -      -     vmslt.vx	v8, v16, a3
+ -      -      -      -     1.00    -      -      -      -      -      -      -      -      -      -      -     addi	a0, a1, 768
+ -      -      -      -     1.00    -      -      -      -      -      -      -      -      -      -      -     csrr	a2, vlenb
+ -      -      -      -      -      -      -     1.00    -      -      -      -      -      -      -      -     li	a3, 168
+ -      -      -      -      -     1.00    -      -      -      -      -      -      -      -      -      -     mul	a2, a2, a3
+ -      -      -      -      -      -      -     1.00    -      -      -      -      -      -      -      -     add	a2, a2, sp
+ -      -      -      -      -      -     1.00    -      -      -      -      -      -      -      -      -     addi	a2, a2, 16
+ -      -      -      -      -      -      -      -      -      -      -      -      -      -     8.00    -     vl8r.v	v16, (a2)
+ -      -      -      -      -      -      -      -      -      -      -      -      -      -      -     8.00   vse32.v	v16, (a0), v0.t
+ -      -      -      -      -      -      -      -      -      -      -      -     1.00    -      -      -     vmv1r.v	v0, v8
+ -      -      -      -      -      -     1.00    -      -      -      -      -      -      -      -      -     addi	a0, a1, 896
+ -      -      -      -      -      -      -      -      -      -      -      -      -      -      -     8.00   vse32.v	v24, (a0), v0.t
+ -      -      -      -     1.00    -      -      -      -      -      -      -      -      -      -      -     csrr	a0, vlenb
+ -      -      -      -      -     1.00    -      -      -      -      -      -      -      -      -      -     li	a1, 176
+ -      -      -      -      -     1.00    -      -      -      -      -      -      -      -      -      -     mul	a0, a0, a1
+ -      -      -      -     1.00    -      -      -      -      -      -      -      -      -      -      -     add	sp, sp, a0
+ -      -      -      -      -      -      -     1.00    -      -      -      -      -      -      -      -     addi	sp, sp, 16
+ -      -      -      -      -      -     1.00    -      -      -      -      -      -      -      -      -     ret
+warning: found a return instruction in the input assembly sequence.
+note: program counter updates are ignored.

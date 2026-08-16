@@ -1,0 +1,73 @@
+; ModuleID = 'benchmarks/rvv_scalable/results/standardized-2026-08-09-v6/sum_b256/strip_only/unoptimized.ll'
+source_filename = "LLVMDialectModule"
+target datalayout = "e-m:e-p:64:64-i64:64-i128:128-n32:64-S128"
+target triple = "riscv64-unknown-linux-gnu"
+
+; Function Attrs: nofree norecurse nosync nounwind memory(argmem: readwrite)
+define void @sum_to_scalar(ptr nofree readonly captures(none) %0, ptr nofree writeonly captures(none) %1, i32 %2, i32 %3, i32 %4, i32 %5, i32 %6, i32 %7, i32 %8) local_unnamed_addr #0 align 128 {
+  %10 = shl i32 %3, 8
+  %11 = tail call i64 @llvm.vscale.i64()
+  %12 = shl i64 %11, 2
+  %13 = sext i32 %10 to i64
+  %14 = getelementptr [4 x i8], ptr %0, i64 %13
+  %15 = insertelement <vscale x 4 x i32> poison, i32 %10, i64 0
+  %16 = shufflevector <vscale x 4 x i32> %15, <vscale x 4 x i32> poison, <vscale x 4 x i32> zeroinitializer
+  %17 = tail call <vscale x 4 x i64> @llvm.stepvector.nxv4i64()
+  %18 = insertelement <vscale x 4 x i32> poison, i32 %2, i64 0
+  %19 = shufflevector <vscale x 4 x i32> %18, <vscale x 4 x i32> poison, <vscale x 4 x i32> zeroinitializer
+  br label %20
+
+20:                                               ; preds = %9, %20
+  %21 = phi <vscale x 4 x float> [ zeroinitializer, %9 ], [ %36, %20 ]
+  %22 = phi i64 [ 0, %9 ], [ %37, %20 ]
+  %23 = sub i64 256, %22
+  %24 = tail call i64 @llvm.umin.i64(i64 %23, i64 %12)
+  %25 = trunc i64 %24 to i32
+  %26 = insertelement <vscale x 4 x i64> poison, i64 %22, i64 0
+  %27 = shufflevector <vscale x 4 x i64> %26, <vscale x 4 x i64> poison, <vscale x 4 x i32> zeroinitializer
+  %28 = add <vscale x 4 x i64> %17, %27
+  %29 = trunc <vscale x 4 x i64> %28 to <vscale x 4 x i32>
+  %30 = add <vscale x 4 x i32> %16, %29
+  %31 = icmp slt <vscale x 4 x i32> %30, %19
+  %32 = getelementptr [4 x i8], ptr %14, i64 %22
+  %33 = tail call <vscale x 4 x float> @llvm.vp.load.nxv4f32.p0(ptr %32, <vscale x 4 x i1> %31, i32 %25)
+  %34 = select <vscale x 4 x i1> %31, <vscale x 4 x float> %33, <vscale x 4 x float> zeroinitializer
+  %35 = tail call <vscale x 4 x float> @llvm.vp.merge.nxv4f32(<vscale x 4 x i1> splat (i1 true), <vscale x 4 x float> %34, <vscale x 4 x float> zeroinitializer, i32 %25)
+  %36 = fadd <vscale x 4 x float> %21, %35
+  %37 = add i64 %22, %12
+  %38 = icmp slt i64 %37, 256
+  br i1 %38, label %20, label %39
+
+39:                                               ; preds = %20
+  %40 = tail call float @llvm.vector.reduce.fadd.nxv4f32(float 0.000000e+00, <vscale x 4 x float> %36)
+  store float %40, ptr %1, align 4
+  ret void
+}
+
+; Function Attrs: mustprogress nocallback nofree nosync nounwind speculatable willreturn memory(none)
+declare i64 @llvm.vscale.i64() #1
+
+; Function Attrs: mustprogress nocallback nocreateundeforpoison nofree nosync nounwind speculatable willreturn memory(none)
+declare float @llvm.vector.reduce.fadd.nxv4f32(float, <vscale x 4 x float>) #2
+
+; Function Attrs: mustprogress nocallback nocreateundeforpoison nofree nosync nounwind speculatable willreturn memory(none)
+declare i64 @llvm.umin.i64(i64, i64) #2
+
+; Function Attrs: mustprogress nocallback nofree nosync nounwind willreturn memory(none)
+declare <vscale x 4 x i64> @llvm.stepvector.nxv4i64() #3
+
+; Function Attrs: mustprogress nocallback nofree nosync nounwind willreturn memory(argmem: read)
+declare <vscale x 4 x float> @llvm.vp.load.nxv4f32.p0(ptr captures(none), <vscale x 4 x i1>, i32) #4
+
+; Function Attrs: mustprogress nocallback nofree nosync nounwind speculatable willreturn memory(none)
+declare <vscale x 4 x float> @llvm.vp.merge.nxv4f32(<vscale x 4 x i1>, <vscale x 4 x float>, <vscale x 4 x float>, i32) #1
+
+attributes #0 = { nofree norecurse nosync nounwind memory(argmem: readwrite) "target-features"="+m,+v,+zbb" }
+attributes #1 = { mustprogress nocallback nofree nosync nounwind speculatable willreturn memory(none) "target-features"="+m,+v,+zbb" }
+attributes #2 = { mustprogress nocallback nocreateundeforpoison nofree nosync nounwind speculatable willreturn memory(none) "target-features"="+m,+v,+zbb" }
+attributes #3 = { mustprogress nocallback nofree nosync nounwind willreturn memory(none) "target-features"="+m,+v,+zbb" }
+attributes #4 = { mustprogress nocallback nofree nosync nounwind willreturn memory(argmem: read) "target-features"="+m,+v,+zbb" }
+
+!llvm.module.flags = !{!0}
+
+!0 = !{i32 2, !"Debug Info Version", i32 3}

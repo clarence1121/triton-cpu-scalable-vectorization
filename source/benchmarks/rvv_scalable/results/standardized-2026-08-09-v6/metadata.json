@@ -1,0 +1,49 @@
+{
+  "schema_version": 2,
+  "generated_at": "2026-08-09T09:22:10.602368+00:00",
+  "source": {
+    "repository": "/local/clarence/triton-cpu",
+    "commit": "a00d6c44ec55906cf2e66107621265d410b5f6a0",
+    "branch": "main",
+    "tracked_diff_sha256": "e1bc99439e101bfa2ac829e69421af02bf1404361063a4a1096740bf3b303d4d",
+    "scalable_vectorize_source_sha256": "8240ea1df005eb83a7e626141608019cfda1aa4b1fb233df91989179053e9edd",
+    "benchmark_inputs_sha256": "f44e46d784eee73ae33a6057a291417851ba62e125d7ec570f474236af55c6f9",
+    "status": "M include/triton/Dialect/TritonCPU/IR/TritonCPUOps.td\n M lib/Analysis/AxisInfo.cpp\n M python/src/llvm.cc\n M third_party/cpu/backend/compiler.py\n M third_party/cpu/include/TritonToTritonCPU/Passes.h\n M third_party/cpu/include/TritonToTritonCPU/Passes.td\n M third_party/cpu/lib/TritonCPUToLLVM/MemoryOpToLLVM.cpp\n M third_party/cpu/lib/TritonToTritonCPU/CMakeLists.txt\n M third_party/cpu/lib/TritonToTritonCPU/ConvertMemoryOps.cpp\n M third_party/cpu/triton_cpu.cc\n?? .claude/\n?? benchmarks/\n?? dev_notes/\n?? python/test/unit/cpu/_bench_grid_reduction.py\n?? python/test/unit/cpu/_bench_mem_align.py\n?? python/test/unit/cpu/_bench_rmsnorm_vs_torch.py\n?? python/test/unit/cpu/_bench_vs_torch.py\n?? python/test/unit/cpu/test_rvv_scalable_add.py\n?? python/test/unit/cpu/test_scalable_vectorize_tripcount.py\n?? pytorch_contrib/\n?? test/TritonCPU/rvv-scalable-vector.md\n?? test/TritonCPU/rvv-scalable-vector.mlir\n?? test/TritonCPU/scalable-vectorize-2d.mlir\n?? test/TritonCPU/scalable-vectorize-correctness.mlir\n?? test/TritonCPU/scalable-vectorize-refused.mlir\n?? test/TritonCPU/scalable-vectorize-stages.mlir\n?? test/TritonCPU/scalable-vectorize.mlir\n?? third_party/cpu/lib/TritonToTritonCPU/ScalableVectorize.cpp"
+  },
+  "configuration": {
+    "target_triple": "riscv64-unknown-linux-gnu",
+    "target_features": "+m,+v,+zbb",
+    "mca_cpu": "sifive-p670",
+    "mca_iterations": 100,
+    "vlen_bits_for_dynamic_normalization": 128,
+    "min_elements": 4,
+    "f32_lanes_per_strip": 8
+  },
+  "tools": {
+    "triton_opt": {
+      "path": "/local/clarence/triton-cpu-build-rvv-standard/bin/triton-opt",
+      "version": "LLVM (http://llvm.org/):\n  LLVM version 23.0.0git\n  Optimized build with assertions.",
+      "sha256": "6a662314992d5b5bb870df36cd547d55c80e907399a0b93e4551cb8fb31e894f"
+    },
+    "mlir_translate": {
+      "path": "/local/clarence/.triton/llvm/llvm-62b7cf96-ubuntu-x64-2/bin/mlir-translate",
+      "version": "LLVM (http://llvm.org/):\n  LLVM version 23.0.0git\n  Optimized build with assertions.",
+      "sha256": "8dcfbecb5cb974bff20e290f921b39f925262a45d51658b4316b8c6e66eea796"
+    },
+    "opt": {
+      "path": "/local/clarence/llvm-upstream-build/bin/opt",
+      "version": "LLVM (http://llvm.org/):\n  LLVM version 24.0.0git\n  Optimized build with assertions.\n  Default target: x86_64-unknown-linux-gnu\n  Host CPU: raptorlake",
+      "sha256": "01a05822c356edf267bb61f704cfc701c356f6371e67a1f5460efe813f1eb8ce"
+    },
+    "llc": {
+      "path": "/local/clarence/llvm-upstream-build/bin/llc",
+      "version": "LLVM (http://llvm.org/):\n  LLVM version 24.0.0git\n  Optimized build with assertions.\n  Default target: x86_64-unknown-linux-gnu\n  Host CPU: raptorlake\n\n  Registered Targets:\n    riscv32   - 32-bit RISC-V\n    riscv32be - 32-bit big endian RISC-V\n    riscv64   - 64-bit RISC-V\n    riscv64be - 64-bit big endian RISC-V\n    x86       - 32-bit X86: Pentium-Pro and above\n    x86-64    - 64-bit X86: EM64T and AMD64",
+      "sha256": "0013ca80d909e0b20ad227dbf293eb66d478265b2120917fb5e09d8c5285169b"
+    },
+    "llvm_mca": {
+      "path": "/local/clarence/llvm-upstream-build/bin/llvm-mca",
+      "version": "LLVM (http://llvm.org/):\n  LLVM version 24.0.0git\n  Optimized build with assertions.\n  Default target: x86_64-unknown-linux-gnu\n  Host CPU: raptorlake\n\n  Registered Targets:\n    riscv32   - 32-bit RISC-V\n    riscv32be - 32-bit big endian RISC-V\n    riscv64   - 64-bit RISC-V\n    riscv64be - 64-bit big endian RISC-V\n    x86       - 32-bit X86: Pentium-Pro and above\n    x86-64    - 64-bit X86: EM64T and AMD64",
+      "sha256": "ad507a9f7bceece5f019632b93fe9f14fa29824c9e848e3eff59c22111881bb1"
+    }
+  }
+}
